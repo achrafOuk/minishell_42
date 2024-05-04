@@ -1,0 +1,77 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/05/04 17:17:22 by aoukouho         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+void f()
+{
+    system("leaks a.out");
+}
+
+void print_tree(t_tree *tree)
+{
+    if (tree == NULL)
+    {
+        return ;
+    }
+    print_tree(tree->left);
+    printf("token:%s\n", tree->token.str);
+    print_tree(tree->right);
+}
+
+void show_tree(t_tree *tree, int level)
+{
+    if (tree == NULL)
+    {
+        return ;
+    }
+    level+= 10;
+    show_tree(tree->left, level);
+    int i = 0;
+    while (i < level)
+    {
+        printf(" ");
+        i++;
+    }
+    printf("%s\n", tree->token.str);
+    show_tree(tree->right, level);
+}
+
+void print_list(t_token *tokens)
+{
+    while (tokens)
+    {
+        printf("%s %d\n", tokens->str, tokens->index);
+        tokens = tokens->next;
+    }
+}
+
+int main() 
+{
+    char *msg;
+    char *input;
+    t_token *tokens;
+    t_tree *tree;
+
+    //atexit(f);
+    msg = "aoukouho@minishell$ ";
+    input = readline(msg);
+    while (input)
+    {
+        tokens = get_tokens(input);
+        tree = build_tree(tokens);
+        show_tree(tree, 0);
+        free(input); 
+        input = readline(msg);
+    }
+    return 0;
+}
