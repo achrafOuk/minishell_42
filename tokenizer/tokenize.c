@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   tokenize.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/02 13:18:47 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/04 16:17:33 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/06 11:19:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokenizer.h"
+#include "../clean_memory/clean_memory.h"
 
 int	identify(char *str)
 {
@@ -39,7 +40,7 @@ t_token	*create_token(char *str, int i)
 	if (!token)
 		return (0);
 	token->index = i;
-	token->str = str;
+	token->str = ft_strdup(str);
 	token->type = identify(str);
 	token->next = NULL;
 	token->prev = NULL;

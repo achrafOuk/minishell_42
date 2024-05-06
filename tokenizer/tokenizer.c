@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:42:19 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/04 15:23:08 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/06 11:30:48 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokenizer.h"
+#include "../clean_memory/clean_memory.h"
 
-t_token *get_tokens(char *prompt) 
+t_token *get_tokens(char *prompt)
 {
     char **lex;
     char **s;
@@ -25,5 +26,6 @@ t_token *get_tokens(char *prompt)
     if (!s)
         return (NULL);
 	tokens = tokenize(s);
+    free_2d(s);
     return (tokens);
 }

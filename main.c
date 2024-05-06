@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/04 17:17:22 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/06 11:31:50 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ int main()
     t_token *tokens;
     t_tree *tree;
 
-    //atexit(f);
+    atexit(f);
     msg = "aoukouho@minishell$ ";
     input = readline(msg);
     while (input)
@@ -70,7 +70,8 @@ int main()
         tokens = get_tokens(input);
         tree = build_tree(tokens);
         show_tree(tree, 0);
-        free(input); 
+        free(input);
+        free_tokens(tokens);
         input = readline(msg);
     }
     return 0;

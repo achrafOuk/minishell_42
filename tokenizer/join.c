@@ -3,14 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   join.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:12:14 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/04 15:18:12 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/06 11:05:31 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokenizer.h"
+#include "../clean_memory/clean_memory.h"
+#include "../utils/minishell_utils.h"
 
 char	*double_this(char c, int *i)
 {
@@ -38,7 +40,7 @@ char	**join_specials(char	**str)
 		return (0);
 	res = malloc(sizeof(char *) * (count_tokens(str) + 1));
 	if (!res)
-		return (0);
+		return (free_2d(str), (char **)0);
 	while (j < count_tokens(str))
 	{
 		if (is_contain(' ', str[i]) || is_contain('	', str[i]))
@@ -48,9 +50,10 @@ char	**join_specials(char	**str)
 		else if (check_double_token(str, i))
 			res[j++] = double_this(str[i][0], &i);
 		else
-			res[j++] = str[i++];
+			res[j++] = ft_strdup(str[i++]);
 	}
 	res[j] = 0;
+	free_2d(str);
 	return (res);
 }
 
