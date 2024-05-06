@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/06 11:31:50 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/06 16:07:36 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,12 @@ int main()
     input = readline(msg);
     while (input)
     {
+        add_history(input);
+        if (!check_unclosed(input))
+            return (free(input), write(2, "syntax error\n", 14), -1);
         tokens = get_tokens(input);
+        if (is_syntax_error(&tokens))
+            return (free(input), free_tokens(tokens), write(2, "syntax error\n", 14), -1);
         tree = build_tree(tokens);
         show_tree(tree, 0);
         free(input);

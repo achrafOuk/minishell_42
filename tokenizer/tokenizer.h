@@ -12,14 +12,16 @@
 enum e_types
 {
 	WORD = 0,
-	PIPE = 1,
+	ENV = 1,
 	OUT_RID = 2,
 	IN_RID = 3,
 	HERE_DOC = 4,
 	APPEND = 5,
-	ENV = 6,
+	PIPE = 6,
 	OR = 7,
-	AND = 8
+	AND = 8,
+	CLOSED_BRAC = 9,
+	OPEN_BRAC = 10
 };
 
 typedef struct s_token

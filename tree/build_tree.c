@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   build_tree.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 15:35:07 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/04 17:16:56 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/06 11:46:45 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tree.h"
-
 
 t_tree  *create_tree_tokens(t_token *tokens)
 {
@@ -26,7 +25,7 @@ t_tree  *create_tree_tokens(t_token *tokens)
     head = tokens;
     while (head)
     {
-        if (!ft_strcmp(head->str, "||") || !ft_strcmp(head->str, "&&"))
+        if (head->type == OR || head->type == AND)
         {
             tree = insert(tree, *head);
             if (head->next)
@@ -37,7 +36,7 @@ t_tree  *create_tree_tokens(t_token *tokens)
     head = tokens;
     while (head)
     {
-        if (!ft_strcmp(head->str, "|"))
+        if (head->type == PIPE)
         {
             tree = insert(tree, *head);
             if (head->next)

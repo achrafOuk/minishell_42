@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/02 13:18:47 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/06 11:19:07 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/06 12:47:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,10 @@ int	identify(char *str)
 		return (OUT_RID);
 	else if (!ft_strncmp(str, "|"))
 		return (PIPE);
+	else if (!ft_strncmp(str, "("))
+		return (OPEN_BRAC);
+	else if (is_contain('$' ,str))
+		return (ENV);
 	return (WORD);
 }
 
