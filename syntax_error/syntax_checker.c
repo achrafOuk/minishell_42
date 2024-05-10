@@ -44,11 +44,11 @@ int	is_syntax_error(t_token **tokens)
 		else if (toks->type == PIPE)
 			errs += (is_between(toks->next->type, toks->prev->type, 7, 9));
 		else if (is_between(toks->type, 0, 2, 3))
-			return (is_between(0, toks->next->type, 5, 9));
+			errs += (is_between(0, toks->next->type, 2, 10));
 		else if (toks->type == HERE_DOC)
-			errs += (is_between(toks->next->type, 0, 2, 9));
+			errs += (is_between(toks->next->type, 0, 2, 10));
 		else if (toks->type == APPEND)
-			errs += (is_between(toks->next->type, 0, 5, 9));
+			errs += (is_between(toks->next->type, 0, 2, 10));
 		else if (toks->type == AND)
 			errs += (is_between(toks->next->type, toks->prev->type, 8, 9));
 		else if (toks->type == OR)

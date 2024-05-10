@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/10 10:38:00 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/10 10:54:33 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,12 @@ int	main()
 			if (is_syntax_error(&tokens))
 				(write(2, "syntax error\n", 14));
 			else
+			{
 				cmds = parse_tokens(&tokens);
 				tree = build_tree(tokens);
 				show_tree(tree, 0);
-				free_tokens(tokens);
+				free_tokens(tokens);	
+			}
 		}
 		else
 			(write(2, "syntax error\n", 14));
