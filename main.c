@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/06 16:07:36 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/10 10:38:00 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,70 +14,74 @@
 
 void f()
 {
-    system("leaks a.out");
+	system("leaks a.out");
 }
 
-void print_tree(t_tree *tree)
+void	print_tree(t_tree *tree)
 {
-    if (tree == NULL)
-    {
-        return ;
-    }
-    print_tree(tree->left);
-    printf("token:%s\n", tree->token.str);
-    print_tree(tree->right);
+	if (tree == NULL)
+	{
+		return ;
+	}
+	print_tree(tree->left);
+	printf("token:%s\n", tree->token.str);
+	print_tree(tree->right);
 }
 
-void show_tree(t_tree *tree, int level)
+void	show_tree(t_tree *tree, int level)
 {
-    if (tree == NULL)
-    {
-        return ;
-    }
-    level+= 10;
-    show_tree(tree->left, level);
-    int i = 0;
-    while (i < level)
-    {
-        printf(" ");
-        i++;
-    }
-    printf("%s\n", tree->token.str);
-    show_tree(tree->right, level);
+	if (tree == NULL)
+		return ;
+	level+= 10;
+	show_tree(tree->left, level);
+	int i = 0;
+	while (i < level)
+	{
+		printf(" ");
+		i++;
+	}
+	printf("%s\n", tree->token.str);
+	show_tree(tree->right, level);
 }
 
 void print_list(t_token *tokens)
 {
-    while (tokens)
-    {
-        printf("%s %d\n", tokens->str, tokens->index);
-        tokens = tokens->next;
-    }
+	while (tokens)
+	{
+		printf("%s %d\n", tokens->str, tokens->index);
+		tokens = tokens->next;
+	}
 }
 
-int main() 
+int	main()
 {
-    char *msg;
-    char *input;
-    t_token *tokens;
-    t_tree *tree;
+	char	*msg;
+	char	*input;
+	t_token	*tokens;
+	t_tree	*tree;
+	t_cmd	*cmds;
 
-    atexit(f);
-    msg = "aoukouho@minishell$ ";
-    input = readline(msg);
-    while (input)
-    {
-        add_history(input);
-        if (!check_unclosed(input))
-            return (free(input), write(2, "syntax error\n", 14), -1);
-        tokens = get_tokens(input);
-        if (is_syntax_error(&tokens))
-            return (free(input), free_tokens(tokens), write(2, "syntax error\n", 14), -1);
-        tree = build_tree(tokens);
-        show_tree(tree, 0);
-        free(input);
-        free_tokens(tokens);
-        input = readline(msg);
-    }
-    return 0;
+	atexit(f);
+	msg = "aoukouho@minishell$ ";
+	input = readline(msg);
+	while (input)
+	{
+		add_history(input);
+		if (check_unclosed(input))
+		{
+			tokens = get_tokens(input);
+			if (is_syntax_error(&tokens))
+				(write(2, "syntax error\n", 14));
+			else
+				cmds = parse_tokens(&tokens);
+				tree = build_tree(tokens);
+				show_tree(tree, 0);
+				free_tokens(tokens);
+		}
+		else
+			(write(2, "syntax error\n", 14));
+		free(input);
+		input = readline(msg);
+	}
+	return 0;
 }

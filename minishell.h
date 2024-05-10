@@ -7,6 +7,6 @@
 # include "clean_memory/clean_memory.h"
 # include "tree/tree.h"
 # include "syntax_error/syntax_error.h"
-
+# include "parser/parser.h"
 
 #endif

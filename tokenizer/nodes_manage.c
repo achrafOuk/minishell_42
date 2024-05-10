@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   nodes_manage.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:42:03 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/04 15:18:28 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/09 16:51:54 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,4 +40,14 @@ void	lst_add_back(t_token **head, t_token *new_node)
 	node = get_last_node(head);
 	node->next = new_node;
 	node->next->prev = node;
+}
+
+void	del_token(t_token *token)
+{
+	if (!token)
+		return ;
+	free(token->str);
+	token->str = NULL;
+	free(token);
+	return ;
 }
