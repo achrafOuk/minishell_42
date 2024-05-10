@@ -1,6 +1,6 @@
 #include "../minishell.h"
 
-t_cmd	*create_token_cmd(t_token *token)
+t_cmd	*create_token_cmd(int type)
 {
 	t_cmd	*cmd;
 
@@ -8,7 +8,7 @@ t_cmd	*create_token_cmd(t_token *token)
 	if (!cmd)
 		return (0);
 	cmd->str = NULL;
-	cmd->type = token->type;
+	cmd->type = type;
 	cmd->redirections = NULL;
 	cmd->next = NULL;
 	return (cmd);
@@ -47,11 +47,12 @@ char	**get_args(t_token **token)
 	res = malloc((count_args(&toks) + 2) * sizeof(char *));
 	if (!res)
 		return (0);
-	res[i++] = ft_strdup(toks->str);
+	if (toks->type < 2)
+		res[i++] = ft_strdup(toks->str);
 	toks = toks->next;
-	while (toks && !is_between(toks->type, 0, 6, 8))
+	while (toks && !is_between(toks->type, 0, 6, 10))
 	{
-		if ((toks->prev->type < 2) && (!is_between(toks->type, 0, 2, 5)))
+		if ((toks->prev->type < 2) && (!is_between(toks->type, 0, 2, 10)))
 			res[i++] = ft_strdup(toks->str);
 		toks = toks->next;
 	}
@@ -81,23 +82,28 @@ t_cmd	*parse_tokens(t_token **tokens)
 	if (!*tokens || !tokens)
 		return (0);
 	toks = (*tokens);
-	cmds = create_token_cmd(toks);
+	cmds = create_token_cmd(-1);
 	tmp = cmds;
 	while (toks)
 	{
-		tmp->str = get_args(&toks);
-		while (toks && (toks->type < 6 || toks->type > 8))
+		if (toks->type > 5)
+			lst_add_back_cmd(&tmp, create_token_cmd(toks->type));
+		else
 		{
-			if (toks->type >= 2 && toks->type <= 5)
-				lst_add_back_red(&tmp->redirections, create_rid(toks));
-			toks = toks->next;
-		}
-		if (toks)
-		{
-			lst_add_back_cmd(&tmp, create_token_cmd(toks));
-			toks = toks->next;
+			lst_add_back_cmd(&tmp, create_token_cmd(toks->type));
+			tmp = tmp->next;
+			tmp->str = get_args(&toks);
+			while (toks->next && (toks->type < 6))
+			{
+				if (toks->type >= 2 && toks->type <= 5)
+					lst_add_back_red(&tmp->redirections, create_rid(toks));
+				toks = toks->next;
+			}
+			if (toks->type > 2)
+				lst_add_back_cmd(&tmp, create_token_cmd(toks->type));
 		}
 		tmp = tmp->next;
+		toks = toks->next;
 	}
-	return (cmds);
+	return (cmds->next);
 }

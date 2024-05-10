@@ -40,8 +40,8 @@ int	is_syntax_error(t_token **tokens)
 	while (toks->next)
 	{
 		if (toks->type == OPEN_BRAC)
-			errs += (is_between(toks->next->type, toks->prev->type, 5, 9));
-		else if (toks->type == PIPE)
+			errs += (is_between(toks->next->type, 0, 5, 9));
+		else if (toks->type == PIPE && toks->prev->type != CLOSED_BRAC)
 			errs += (is_between(toks->next->type, toks->prev->type, 7, 9));
 		else if (is_between(toks->type, 0, 2, 3))
 			errs += (is_between(0, toks->next->type, 2, 10));
@@ -49,9 +49,9 @@ int	is_syntax_error(t_token **tokens)
 			errs += (is_between(toks->next->type, 0, 2, 10));
 		else if (toks->type == APPEND)
 			errs += (is_between(toks->next->type, 0, 2, 10));
-		else if (toks->type == AND)
+		else if (toks->type == AND && toks->prev->type != CLOSED_BRAC)
 			errs += (is_between(toks->next->type, toks->prev->type, 8, 9));
-		else if (toks->type == OR)
+		else if (toks->type == OR && toks->prev->type != CLOSED_BRAC)
 			errs += (is_between(toks->next->type, toks->prev->type, 8, 9));
 		toks = toks->next;
 	}

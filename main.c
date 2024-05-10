@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/10 10:54:33 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/10 16:11:42 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,32 @@ void print_list(t_token *tokens)
 	}
 }
 
+void	show_cmds(t_cmd *cmds)
+{
+	int	i;
+
+	i = 0;
+	if (!cmds)
+		return ;
+	while (cmds)
+	{
+		i = 0;
+		printf("SEPARATOR: {%d}\n", cmds->type);
+		printf("CMDS: [");
+		while (cmds->str && cmds->str[i])
+			printf(" %s ,", cmds->str[i++]);
+		printf("]\n");
+		printf("REDIRECTIONS: [");
+		while (cmds->redirections)
+		{
+			printf("{%s , %d} - ", cmds->redirections->file_name, cmds->redirections->token);
+			cmds->redirections = cmds->redirections->next;
+		}
+		printf("]\n\n=============\n\n");
+		cmds = cmds->next;
+	}
+}
+
 int	main()
 {
 	char	*msg;
@@ -75,13 +101,14 @@ int	main()
 			else
 			{
 				cmds = parse_tokens(&tokens);
-				tree = build_tree(tokens);
-				show_tree(tree, 0);
-				free_tokens(tokens);	
+				show_cmds(cmds);
+				// tree = build_tree(tokens);
+				// show_tree(tree, 0);
+				free_tokens(tokens);
 			}
 		}
 		else
-			(write(2, "syntax error\n", 14));
+			(write(2, "syntex error\n", 14));
 		free(input);
 		input = readline(msg);
 	}
