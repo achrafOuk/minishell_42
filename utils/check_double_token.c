@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   check_double_token.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:53:10 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/04 15:21:11 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/10 16:55:52 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell_utils.h"
 
-int  is_contain(char c, char *str)
+int	is_contain(char c, char *str)
 {
 	int	i;
 

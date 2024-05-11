@@ -40,7 +40,7 @@ int	is_syntax_error(t_token **tokens)
 	while (toks->next)
 	{
 		if (toks->type == OPEN_BRAC)
-			errs += (is_between(toks->next->type, 0, 5, 9));
+			errs += (is_between(toks->next->type, 0, 6, 9) + toks->prev->type == 9);
 		else if (toks->type == PIPE && toks->prev->type != CLOSED_BRAC)
 			errs += (is_between(toks->next->type, toks->prev->type, 7, 9));
 		else if (is_between(toks->type, 0, 2, 3))
@@ -58,13 +58,13 @@ int	is_syntax_error(t_token **tokens)
 	return (is_between(toks->type, 0, 2, 8) + errs);
 }
 
-int	check_unclosed(char	*str)
+int	closed_quotes(char *str)
 {
 	int		i;
 	char	c;
 
-	i = -1;
-	while (str[++i])
+	i = 0;
+	while (str[i])
 	{
 		if (str[i] == 39 || str[i] == 34)
 		{
@@ -72,18 +72,27 @@ int	check_unclosed(char	*str)
 			while (str[i] != c && str[i])
 				i++;
 			if (str[i] != c)
-				return (0);
+				return (1);
 		}
-		else if (str[i] == '(')
-		{
-			i++;
-			while (str[i] != ')' && str[i])
-				i++;
-			if (str[i] != ')')
-				return (0);
-		}
-		else if (str[i] == ')')
-			return (0);
+		i++;
 	}
-	return (1);
+	return (0);
+}
+
+int	closed_paranthesis(char	*str)
+{
+	int		i;
+	int		count;
+
+	i = 0;
+	count = 0;
+	while (str[i])
+	{
+		if (str[i] == '(')
+			count++;
+		else if (str[i] == ')')
+			count--;
+		i++;
+	}
+	return (count);
 }

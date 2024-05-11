@@ -44,7 +44,7 @@ char	*get_quoted_string(char **str, int *indx, char quote);
 
 
 t_token	*get_last_node(t_token **head);
-void	lst_add_back(t_token **head,	t_token *new_node);
+void	lst_add_back(t_token **head, t_token *new_node);
 void	del_token(t_token *token);
 
 int		identify(char *str);

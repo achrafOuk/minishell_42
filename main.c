@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/10 16:11:42 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/11 11:25:51 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,7 @@ int	main()
 	while (input)
 	{
 		add_history(input);
-		if (check_unclosed(input))
+		if (!closed_quotes(input) && !closed_paranthesis(input))
 		{
 			tokens = get_tokens(input);
 			if (is_syntax_error(&tokens))
