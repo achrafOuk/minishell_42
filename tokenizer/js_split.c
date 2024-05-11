@@ -3,44 +3,39 @@
 /*                                                        :::      ::::::::   */
 /*   js_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/01 15:52:51 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/04 14:59:42 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/11 18:44:43 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokenizer.h"
 
-static int	is_separator(char c, char *sep)
+static int	is_inside_q(char *str, int i, char *sep)
 {
-	int	i;
+	int	dq;
+	int	sq;
 
-	i = 0;
-	while (sep[i])
+	dq = 0;
+	sq = 0;
+	if (!str || !is_contain(str[i], sep))
+		return (0);
+	while (i--)
 	{
-		if (sep[i] == c)
-			return (1);
-		i++;
+		dq += (str[i] == '\"');
+		sq += (str[i] == '\'');
 	}
+	if (dq % 2 == 1 || sq % 2 == 1)
+		return (1);
 	return (0);
 }
 
-static void	*free2d(char **arr)
+int	is_separator(char *str, char *sep, int i)
 {
-	size_t	i;
-
-	i = 0;
-	if (arr)
-	{
-		while (arr[i])
-		{
-			free(arr[i]);
-			i++;
-		}
-		free(arr);
-	}
-	return (0);
+	if (!str)
+		return (0);
+	return (is_contain(str[i], sep) && !is_inside_q(str, i, sep));
 }
 
 static char	*give_me_space(char c)
@@ -63,20 +58,20 @@ static int	count(char *str, char *sep)
 	i = 0;
 	while (str[i])
 	{
-		while (is_separator(str[i], sep) && str[i] != '\0')
+		while (is_separator(str, sep, i) && str[i] != '\0')
 		{
 			i++;	
 			c++;
 		}
-		if (!is_separator(str[i], sep) && str[i] != '\0')
+		if (!is_separator(str, sep, i) && str[i] != '\0')
 			c++;
-		while (!is_separator(str[i], sep) && str[i] != '\0')
+		while (!is_separator(str, sep, i) && str[i] != '\0')
 			i++;
 	}
 	return (c);
 }
 
-static char	*get_word(const char *s, char *sep, int indx)
+static char	*get_word(char *str, char *sep, int indx)
 {
 	int		i;
 	int		j;
@@ -86,7 +81,7 @@ static char	*get_word(const char *s, char *sep, int indx)
 	j = 0;
 	i = indx;
 	count = 0;
-	while (s[i] != '\0' && !is_separator(s[i], sep))
+	while (str[i] != '\0' && !is_separator(str, sep, i))
 	{
 		i++;
 		count++;
@@ -95,9 +90,9 @@ static char	*get_word(const char *s, char *sep, int indx)
 	word = malloc(count + 1);
 	if (!word)
 		return (NULL);
-	while (s[i] != '\0' && !is_separator(s[i], sep))
+	while (str[i] != '\0' && !is_separator(str, sep, i))
 	{
-		word[j] = s[i];
+		word[j] = str[i];
 		i++;
 		j++;
 	}
@@ -120,21 +115,17 @@ char	**js_split(char *str, char *sep)
 		return (0);
 	while (str[i])
 	{
-		while (is_separator(str[i], sep) && str[i] != '\0')
+		while (is_separator(str, sep, i) && str[i] != '\0')
 		{
-			res[j] = give_me_space(str[i]);
-			if (!res[j++])
-				return (free2d(res));
+			res[j++] = give_me_space(str[i]);
 			i++;
 		}
-		if (!is_separator(str[i], sep) && str[i] != '\0')
+		if (!is_separator(str, sep, i) && str[i] != '\0')
 		{
-			res[j] = get_word(str, sep, i);
-			if (!res[j++])
-				return (free2d(res));
+			res[j++] = get_word(str, sep, i);
 			i++;
 		}
-		while (!is_separator(str[i], sep) && str[i] != '\0')
+		while (!is_separator(str, sep, i) && str[i] != '\0')
 			i++;
 	}
 	res[j] = 0;

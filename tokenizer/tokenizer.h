@@ -38,9 +38,7 @@ int		count_tokens(char **str);
 char	*double_this(char c, int *i);
 int		check_double_token(char **str, int i);
 char	**join_specials(char	**str);
-int		quotes_skip(char **str, int *indx, char *quote);
 int		is_contain(char c, char *str);
-char	*get_quoted_string(char **str, int *indx, char quote);
 
 
 t_token	*get_last_node(t_token **head);

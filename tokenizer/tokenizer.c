@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:42:19 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/10 16:58:28 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/11 18:53:10 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ t_token	*get_tokens(char *prompt)
 	char	**s;
 	t_token	*tokens;
 
-	lex = js_split(prompt, " 	'\"()><|&");
+	lex = js_split(prompt, " 	()><|&");
 	if (!lex)
 		return (NULL);
 	s = join_specials(lex);

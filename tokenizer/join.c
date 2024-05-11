@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:12:14 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/06 15:52:26 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/11 18:51:06 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,8 @@ char	**join_specials(char	**str)
 		return (free_2d(str), (char **)0);
 	while (j < count_tokens(str))
 	{
-		if (is_contain(' ', str[i]) || is_contain('	', str[i]))
+		if (is_contain(str[i][0], " 	"))
 			i++;
-		else if (is_contain(39, str[i]) || is_contain(34, str[i]))
-			res[j++] = get_quoted_string(str, &i, str[i][0]);
 		else if (check_double_token(str, i))
 			res[j++] = double_this(str[i][0], &i);
 		else
@@ -55,24 +53,6 @@ char	**join_specials(char	**str)
 	res[j] = 0;
 	free_2d(str);
 	return (res);
-}
-
-int	quotes_skip(char **str, int *indx, char *quote)
-{
-	int	i;
-
-	i = *indx + 1;
-	if (!str[i])
-		return (1);
-	while (!is_contain(quote[0], str[i]))
-		i++;
-	if (str[i])
-	{
-		*indx = i;
-		return (0);
-	}
-	*indx = i;
-	return (1);
 }
 
 int	count_tokens(char **str)
@@ -87,12 +67,9 @@ int	count_tokens(char **str)
 	while (str[i])
 	{
 		count++;
-		if ((is_contain(' ', str[i]) || is_contain('	', str[i])) && i++)
-			count--;
-		else if (is_contain(39, str[i]) || is_contain(34, str[i]))
+		if (is_contain(str[i][0], " 	"))
 		{
-			if (quotes_skip(str, &i, str[i]))
-				return (-1);
+			count--;
 			i++;
 		}
 		else if (check_double_token(str, i))
@@ -101,25 +78,4 @@ int	count_tokens(char **str)
 			i++;
 	}
 	return (count);
-}
-
-char	*get_quoted_string(char **str, int *indx, char quote)
-{
-	char	*res;
-	int		i;
-
-	i = *indx;
-	if (!is_contain(quote, str[i]))
-		return (0);
-	res = NULL;
-	res = ft_strjoin(res, str[i]);
-	i++;
-	while (!is_contain(quote, str[i]))
-	{
-		res = ft_strjoin(res, str[i]);
-		i++;
-	}
-	res = ft_strjoin(res, str[i]);
-	*indx = i + 1;
-	return (res);
 }
