@@ -6,11 +6,21 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/01 15:52:51 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/11 18:44:43 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/13 11:30:10 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokenizer.h"
+
+static int	check_quoted_q(char *str, int i)
+{
+	int	w;
+
+	w = 0;
+	while (i--)
+		w += (str[i] == '\"');
+	return (w % 2 != 0);
+}
 
 static int	is_inside_q(char *str, int i, char *sep)
 {
@@ -24,7 +34,8 @@ static int	is_inside_q(char *str, int i, char *sep)
 	while (i--)
 	{
 		dq += (str[i] == '\"');
-		sq += (str[i] == '\'');
+		if (str[i] == '\'')
+			sq += !check_quoted_q(str, i);
 	}
 	if (dq % 2 == 1 || sq % 2 == 1)
 		return (1);
@@ -35,7 +46,7 @@ int	is_separator(char *str, char *sep, int i)
 {
 	if (!str)
 		return (0);
-	return (is_contain(str[i], sep) && !is_inside_q(str, i, sep));
+	return (is_contain(str[i], sep) && !is_inside_q(str, i , sep));
 }
 
 static char	*give_me_space(char c)

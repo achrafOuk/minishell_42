@@ -28,7 +28,7 @@ int	first_check(t_token **tokens, int *n)
 		return (1);
 	return (2);
 }
-
+// (ls) -la shouldn't work
 int	is_syntax_error(t_token **tokens)
 {
 	t_token	*toks;
