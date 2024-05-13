@@ -2,6 +2,7 @@
 # define MINSHELL_UTILS_H
 # include <stdlib.h>
 
+int		is_between(int num1, int num2, int min, int max);
 int		ft_strncmp(const char *s1, const char *s2);
 char	*ft_strjoin(char *s1, char *s2);
 int		check_double_token(char **str, int i);

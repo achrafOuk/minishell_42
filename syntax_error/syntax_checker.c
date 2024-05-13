@@ -1,58 +1,46 @@
 #include "syntax_error.h"
 
-int	is_between(int num1, int num2, int min, int max)
+int	check_token(int tok, int next, int prev)
 {
-	if (num2 && num1)
-		return ((num1 >= min && num1 <= max) || (num2 >= min && num2 <= max));
-	else if (num1 && (num2 == 0))
-		return (num1 >= min && num1 <= max);
-	else if ((num1 == 0) && num2)
-		return (num2 >= min && num2 <= max);
-	else
-		return (0);
+	if (tok == OPEN_BRAC && prev != -1)
+		return (is_between(next, 0, 6, 9) + (prev < 2));
+	else if (is_between(tok, 0, 2, 3))
+		return (is_between(0, next, 2, 10));
+	else if (tok == HERE_DOC)
+		return (is_between(next, 0, 2, 10));
+	else if (tok == APPEND)
+		return (is_between(next, 0, 2, 10));
+	else if (tok == PIPE && prev != CLOSED_BRAC)
+		return (is_between(next, prev, 7, 10) + prev == -1);
+	else if (tok == AND && prev != CLOSED_BRAC)
+		return (is_between(next, prev, 8, 10) + prev == -1);
+	else if (tok == OR && prev != CLOSED_BRAC)
+		return (is_between(next, prev, 8, 10) + prev == -1);
+	else if (tok == CLOSED_BRAC && prev != CLOSED_BRAC)
+		return ((next < 2) + is_between(prev, 0, 6, 10));
+	return (0);
 }
 
-int	first_check(t_token **tokens, int *n)
-{
-	t_token	*toks;
-
-	*n = 0;
-	if (!*tokens || !tokens)
-		return (0);
-	toks = *tokens;
-	if (is_between(toks->type, 0, 6, 9))
-		return (-1);
-	else if (is_between(toks->type, 0, 2, 5) && !(*tokens)->next)
-		return (-1);
-	if (!(*tokens)->next)
-		return (1);
-	return (2);
-}
-// (ls) -la shouldn't work
 int	is_syntax_error(t_token **tokens)
 {
 	t_token	*toks;
 	int		errs;
+	int		prev;
+	int		next;
 
-	if (first_check(tokens, &errs) != 2)
-		return (first_check(tokens, &errs) < 0);
-	toks = (*tokens)->next;
+	errs = 0;
+	prev = -1;
+	next = -1;
+	toks = *tokens;
+	if (toks->type == OPEN_BRAC)
+		errs += is_between(toks->next->type, 0, 6, 9);
 	while (toks->next)
 	{
-		if (toks->type == OPEN_BRAC)
-			errs += (is_between(toks->next->type, 0, 6, 9) + toks->prev->type == 9);
-		else if (toks->type == PIPE && toks->prev->type != CLOSED_BRAC)
-			errs += (is_between(toks->next->type, toks->prev->type, 7, 9));
-		else if (is_between(toks->type, 0, 2, 3))
-			errs += (is_between(0, toks->next->type, 2, 10));
-		else if (toks->type == HERE_DOC)
-			errs += (is_between(toks->next->type, 0, 2, 10));
-		else if (toks->type == APPEND)
-			errs += (is_between(toks->next->type, 0, 2, 10));
-		else if (toks->type == AND && toks->prev->type != CLOSED_BRAC)
-			errs += (is_between(toks->next->type, toks->prev->type, 8, 9));
-		else if (toks->type == OR && toks->prev->type != CLOSED_BRAC)
-			errs += (is_between(toks->next->type, toks->prev->type, 8, 9));
+		if (toks->prev)
+			prev = toks->prev->type;
+		if (toks->next)
+			next = toks->next->type;
+		errs += check_token(toks->type, next, prev);
 		toks = toks->next;
 	}
 	return (is_between(toks->type, 0, 2, 8) + errs);
