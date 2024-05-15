@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenize.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/02 13:18:47 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/10 17:00:53 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/14 16:44:35 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ t_token	*create_token(char *str, int i)
 	if (!token)
 		return (0);
 	token->index = i;
+	token->is_visited = 0;
 	token->str = ft_strdup(str);
 	token->type = identify(str);
 	token->next = NULL;

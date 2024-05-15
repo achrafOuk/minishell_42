@@ -29,6 +29,7 @@ typedef struct s_token
 	char			*str;
 	enum e_types	type;
 	int				index;
+	int				is_visited;
 	struct s_token	*next;
 	struct s_token	*prev;
 }	t_token;
