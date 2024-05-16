@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 18:11:59 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/16 11:45:07 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/16 19:05:40 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,9 +48,8 @@ void	find_pipe_im(t_tree **tree, t_cmd *token, int inside_paratesis)
 	count_parantesis = 0;
 	while (token)
 	{
-		if (token->type == OPEN_BRAC)
-			count_parantesis++;
-		else if (token->type == CLOSED_BRAC)
+		count_parantesis += (token->type == OPEN_BRAC);
+		if (token->type == CLOSED_BRAC)
 		{
 			count_parantesis--;
 			if (inside_paratesis && !count_parantesis)
@@ -68,7 +67,6 @@ void	find_pipe_im(t_tree **tree, t_cmd *token, int inside_paratesis)
 		}
 		token = token->next;
 	}
-
 }
 
 t_cmd *find_unvisited_parantesis(t_cmd *tokens)

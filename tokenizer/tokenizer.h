@@ -12,7 +12,6 @@
 enum e_types
 {
 	WORD = 0,
-	ENV = 1,
 	OUT_RID = 2,
 	IN_RID = 3,
 	HERE_DOC = 4,
@@ -40,16 +39,12 @@ char	*double_this(char c, int *i);
 int		check_double_token(char **str, int i);
 char	**join_specials(char	**str);
 int		is_contain(char c, char *str);
-
-
 t_token	*get_last_node(t_token **head);
 void	lst_add_back(t_token **head, t_token *new_node);
 void	del_token(t_token *token);
-
 int		identify(char *str);
 t_token	*create_token(char *str, int i);
 t_token	*tokenize(char **str);
-
 t_token *get_tokens(char *prompt);
 
 #endif

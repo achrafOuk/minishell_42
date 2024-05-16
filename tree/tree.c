@@ -6,39 +6,39 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/30 19:37:15 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/15 18:40:01 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/16 19:07:23 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tree.h"
 
-t_tree *create_node(t_cmd *token)
+t_tree	*create_node(t_cmd *token)
 {
-    t_tree *node;
+	t_tree	*node;
 
-    node = malloc(sizeof(t_tree));
-    if (node)
-    {
-        node->token = token;
-        node->right = NULL;
-        node->left = NULL;
-    }
-    return (node);
+	node = malloc(sizeof(t_tree));
+	if (node)
+	{
+		node->token = token;
+		node->right = NULL;
+		node->left = NULL;
+	}
+	return (node);
 }
 
-t_tree *insert(t_tree *tree, t_cmd *token)
+t_tree	*insert(t_tree *tree, t_cmd *token)
 {
-    if (tree == NULL)
-    {
-        return (create_node(token));
-    }
-    if (tree->token->index < token->index)
-    {
-        tree->right = insert(tree->right, token);
-    }
-    else
-    {
-        tree->left = insert(tree->left, token);
-    }
-    return (tree);
+	if (tree == NULL)
+	{
+		return (create_node(token));
+	}
+	if (tree->token->index < token->index)
+	{
+		tree->right = insert(tree->right, token);
+	}
+	else
+	{
+		tree->left = insert(tree->left, token);
+	}
+	return (tree);
 }

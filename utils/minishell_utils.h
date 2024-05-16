@@ -11,5 +11,6 @@ char	*ft_strdup(char *s);
 int		ft_strlen(char *s);
 int		is_contain(char c, char *str);
 char	*ft_strstr(char *str, char *to_find);
+int		is_inside_q(char *str, int i);
 
 #endif
