@@ -1,4 +1,4 @@
-#include "../minishell.h"
+#include "parser.h"
 
 t_cmd	*create_token_cmd(int type)
 {
@@ -11,6 +11,8 @@ t_cmd	*create_token_cmd(int type)
 	cmd->type = type;
 	cmd->redirections = NULL;
 	cmd->next = NULL;
+	cmd->is_visited = 0;
+	cmd->index = 0;
 	return (cmd);
 }
 

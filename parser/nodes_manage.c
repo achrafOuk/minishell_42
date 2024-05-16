@@ -1,4 +1,4 @@
-#include "../minishell.h"
+#include "parser.h"
 
 t_cmd	*get_last_node_cmd(t_cmd **head)
 {
@@ -22,10 +22,12 @@ void	lst_add_back_cmd(t_cmd **head, t_cmd *new_node)
 		return ;
 	if (!*head)
 	{
+		new_node->index = 0;
 		*head = new_node;
 		return ;
 	}
 	node = get_last_node_cmd(head);
+	new_node->index = node->index + 1;
 	node->next = new_node;
 	node->next->prev = node;
 }

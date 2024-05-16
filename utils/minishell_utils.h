@@ -1,6 +1,7 @@
 #ifndef MINSHELL_UTILS_H
 # define MINSHELL_UTILS_H
 # include <stdlib.h>
+# include <stdio.h>
 
 int		is_between(int num1, int num2, int min, int max);
 int		ft_strncmp(const char *s1, const char *s2);
