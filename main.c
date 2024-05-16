@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/15 18:21:49 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/16 11:47:53 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,12 +24,9 @@ void	show_tree(t_tree *tree, int level)
 		printf(" ");
 		i++;
 	}
-	printf("token:%s %d\n", tree->token->str, tree->token->type);
+	printf("token:%s %d\n", tree->token->str[0], tree->token->type);
 	show_tree(tree->left, level);
 }
-
-//secondary function
-// printf("|");
 
 void print_list(t_token *tokens)
 {
@@ -71,7 +68,8 @@ void printTree(t_tree* root, int level, char prefix[]) {
         for (int i = 0; i < level; i++) {
             printf("    ");
         }
-        printf("%s%s\n", prefix, root->token->str);
+		if (root->token->str)
+        	printf("%s%s\n", prefix, root->token->str[0]);
         printTree(root->left, level + 1, "/ ");
         printTree(root->right, level + 1, "\\ ");
     }
@@ -79,29 +77,19 @@ void printTree(t_tree* root, int level, char prefix[]) {
 
 void draw_tree_hor2(t_tree *tree, int depth, char *path, int right)
 {
-    // stopping condition
     if (tree== NULL)
         return;
-
-    // increase spacing
     depth++;
-
-    // start with right t_tree*
     draw_tree_hor2(tree->right, depth, path, 1);
-
     if(depth > 1)
     {
-        // set | draw map
         path[depth-2] = 0;
 
         if(right)
             path[depth-2] = 1;
     }
-
     if(tree->left)
         path[depth-1] = 1;
-
-    // print root after spacing
     printf("\n");
 
     for(int i=0; i<depth-1; i++)
@@ -119,10 +107,10 @@ void draw_tree_hor2(t_tree *tree, int depth, char *path, int right)
       else
           printf("*");
     }
-
-    printf("%s\n", tree->token->str);
-
-    // vertical 5rs below
+	if (tree->token->type < 2)
+		printf("%s\n", tree->token->str[0]);
+	else
+    	printf("%d\n", tree->token->type);
     for(int i=0; i<depth; i++)
     {
       if(path[i])
@@ -133,8 +121,6 @@ void draw_tree_hor2(t_tree *tree, int depth, char *path, int right)
       for(int j=1; j<5; j++)
           printf(" ");
     }
-
-    // go to left t_tree*
     draw_tree_hor2(tree->left, depth, path, 0);
 }
 
@@ -173,8 +159,9 @@ int	main()
 				else
 				{
 					cmds = parse_tokens(&tokens);
-					fill_tree(&tree, tokens);
+					fill_tree(&tree, cmds);
 					draw_tree_hor(tree);
+					printf("\n");
 					free_tokens(tokens);
 				}
 			}
