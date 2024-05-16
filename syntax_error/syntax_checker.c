@@ -10,12 +10,12 @@ int	check_token(int tok, int next, int prev)
 		return (is_between(next, 0, 2, 10));
 	else if (tok == APPEND)
 		return (is_between(next, 0, 2, 10));
-	else if (tok == PIPE && prev != CLOSED_BRAC)
-		return (is_between(next, prev, 7, 10) + prev == -1);
-	else if (tok == AND && prev != CLOSED_BRAC)
-		return (is_between(next, prev, 8, 10) + prev == -1);
-	else if (tok == OR && prev != CLOSED_BRAC)
-		return (is_between(next, prev, 8, 10) + prev == -1);
+	else if (tok == PIPE)
+		return (is_between(next, prev, 6, 8) + (prev == -1));
+	else if (tok == AND)
+		return (is_between(next, prev, 6, 8) + (prev == -1));
+	else if (tok == OR)
+		return (is_between(next, prev, 6, 8) + (prev == -1));
 	else if (tok == CLOSED_BRAC && prev != CLOSED_BRAC)
 		return ((next < 2) + is_between(prev, 0, 6, 10));
 	return (0);
@@ -31,6 +31,8 @@ int	is_syntax_error(t_token **tokens)
 	errs = 0;
 	prev = -1;
 	next = -1;
+	if (!*tokens || !tokens)
+		return (0);
 	toks = *tokens;
 	if (toks->type == OPEN_BRAC)
 		errs += is_between(toks->next->type, 0, 6, 9);
