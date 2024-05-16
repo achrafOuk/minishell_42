@@ -122,7 +122,7 @@ void draw_tree_hor(t_tree *tree)
     draw_tree_hor2(tree, 0, path, 0);
 }
 
-int	main()
+int	main(int argc, char **argv, char **env)
 {
 	char	*msg;
 	char	*input;
@@ -133,7 +133,7 @@ int	main()
 	//atexit(f);
 	msg = "aoukouho@minishell$ ";
 	input = readline(msg);
-	while (input)
+	/*while (input)
 	{
 		add_history(input);
 		tree = NULL;
@@ -158,6 +158,7 @@ int	main()
 			(write(2, "syntax error\n", 14));
 		free(input);
 		input = readline(msg);
-	}
+	}*/
+	print_env(env);
 	return 0;
 }
