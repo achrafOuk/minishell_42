@@ -12,7 +12,64 @@
 
 #include "tree.h"
 
-t_cmd	*find_unvisited_parantesis(t_cmd *tokens)
+void	find_logical_operators_im(t_tree **tree, t_cmd *token, int inside_paratesis)
+{
+	int count_parantesis;
+
+	count_parantesis = 0;
+	while (token)
+	{
+		if (token->type == OPEN_BRAC)
+			count_parantesis++;
+		else if (token->type == CLOSED_BRAC)
+		{
+			count_parantesis--;
+			if (inside_paratesis && !count_parantesis)
+				return ;
+		}
+		else if (!token->is_visited && (token->type == AND || token->type == OR))
+		{
+			if ((!count_parantesis && !inside_paratesis) || (count_parantesis == 1 && inside_paratesis))
+			{
+				token->is_visited = 1;
+				*tree = insert(*tree, token);
+				if (!*tree)
+					return ;
+			}
+		}
+		token = token->next;
+	}
+}
+
+void	find_pipe_im(t_tree **tree, t_cmd *token, int inside_paratesis)
+{
+	int	count_parantesis;
+
+	count_parantesis = 0;
+	while (token)
+	{
+		count_parantesis += (token->type == OPEN_BRAC);
+		if (token->type == CLOSED_BRAC)
+		{
+			count_parantesis--;
+			if (inside_paratesis && !count_parantesis)
+				return ;
+		}
+		else if (!token->is_visited && (token->type == PIPE))
+		{
+			if ((!count_parantesis && !inside_paratesis) || (count_parantesis == 1 && inside_paratesis))
+			{
+				token->is_visited = 1;
+				*tree = insert(*tree, token);
+				if (!*tree)
+					return ;
+			}
+		}
+		token = token->next;
+	}
+}
+
+t_cmd *find_unvisited_parantesis(t_cmd *tokens)
 {
 	while (tokens)
 	{

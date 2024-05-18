@@ -17,7 +17,7 @@ int	check_token(int tok, int next, int prev)
 	else if (tok == OR)
 		return (is_between(next, prev, 6, 8) + (prev == -1));
 	else if (tok == CLOSED_BRAC && prev != CLOSED_BRAC)
-		return ((next < 2) + is_between(prev, 0, 6, 10));
+		return ((next == 0) + is_between(prev, 0, 6, 10));
 	return (0);
 }
 
@@ -45,6 +45,8 @@ int	is_syntax_error(t_token **tokens)
 		errs += check_token(toks->type, next, prev);
 		toks = toks->next;
 	}
+	if (toks->type && toks->prev->type)
+		errs += check_token(toks->type, -1, toks->prev->type);
 	return (is_between(toks->type, 0, 2, 8) + errs);
 }
 
@@ -78,9 +80,9 @@ int	closed_paranthesis(char	*str)
 	count = 0;
 	while (str[i])
 	{
-		if (str[i] == '(')
+		if (str[i] == '(' && !is_inside_q(str, i))
 			count++;
-		else if (str[i] == ')')
+		else if (str[i] == ')' && !is_inside_q(str, i))
 			count--;
 		i++;
 	}

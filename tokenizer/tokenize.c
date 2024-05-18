@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenize.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/02 13:18:47 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/14 16:44:35 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/16 17:06:37 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,6 @@ int	identify(char *str)
 		return (OPEN_BRAC);
 	else if (!ft_strncmp(str, ")"))
 		return (CLOSED_BRAC);
-	else if (is_contain('$', str))
-		return (ENV);
 	return (WORD);
 }
 
