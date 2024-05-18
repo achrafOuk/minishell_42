@@ -6,30 +6,33 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/16 15:30:28 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/18 15:37:46 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-int cd(char *path)
+int	cd(char *path)
 {
-    char *pwd;
+	char	*pwd;
+	char	*msg;
 
-    pwd = path;
-    if (!pwd)
-    {
-        pwd = getenv("HOME");
-        if (!pwd)
-        {
-            printf("cd: HOME not set");
-            return (1);
-        }
-    }
-    if (chdir(pwd) == -1)
-    {
-        printf("cd: no such file or directory: %s",pwd);
-        return (1);
-    }
-    return (0);
+	pwd = path;
+	if (!pwd)
+	{
+		pwd = getenv("HOME");
+		if (!pwd)
+		{
+			ft_error("cd: NOME is not set");
+			return (1);
+		}
+	}
+	if (chdir(pwd) == -1)
+	{
+		msg = ft_strjoin("cd: no such file or direcory", pwd);
+		ft_error(msg);
+		free_str(msg);
+		return (1);
+	}
+	return (0);
 }

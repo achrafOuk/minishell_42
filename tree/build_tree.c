@@ -3,14 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   build_tree.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 18:11:59 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/16 11:45:07 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/18 14:43:36 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tree.h"
+
+int	check_token_type(t_cmd *token, int type)
+{
+	if (type == 1)
+		return	(token->type == AND || token->type == OR);
+	return	(token->type == PIPE);
+}
 
 void	find_logical_operators_im(t_tree **tree, t_cmd *token, int inside_paratesis)
 {
@@ -19,9 +26,8 @@ void	find_logical_operators_im(t_tree **tree, t_cmd *token, int inside_paratesis
 	count_parantesis = 0;
 	while (token)
 	{
-		if (token->type == OPEN_BRAC)
-			count_parantesis++;
-		else if (token->type == CLOSED_BRAC)
+		count_parantesis += (token->type == OPEN_BRAC);
+		if (token->type == CLOSED_BRAC)
 		{
 			count_parantesis--;
 			if (inside_paratesis && !count_parantesis)

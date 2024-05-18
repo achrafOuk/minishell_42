@@ -130,13 +130,12 @@ int	main(int argc, char **argv, char **env)
 	t_tree	*tree;
 	t_cmd	*cmds;
 
-	//atexit(f);
 	msg = "aoukouho@minishell$ ";
 	input = readline(msg);
-	/*while (input)
+	while (input)
 	{
 		add_history(input);
-		tree = NULL;
+		/*tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
 		{
 			tokens = get_tokens(input);
@@ -147,18 +146,21 @@ int	main(int argc, char **argv, char **env)
 				else
 				{
 					cmds = parse_tokens(&tokens);
-					fill_tree(&tree, cmds);
-					draw_tree_hor(tree);
+					show_cmds(cmds);
+					//fill_tree(&tree, cmds);
+					//draw_tree_hor(tree);
 					printf("\n");
 					free_tokens(tokens);
+					free(tree);
 				}
 			}
 		}
 		else
-			(write(2, "syntax error\n", 14));
+			(write(2, "syntax error\n", 14));*/
+		cd(input);
+		pwd();
 		free(input);
 		input = readline(msg);
-	}*/
-	print_env(env);
+	}
 	return 0;
 }

@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:05 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/16 15:36:56 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/18 15:30:29 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 static int	is_a_valid_option(char *str)
 {
-	int i;
+	int	i;
 
 	if (str[0] != '-' || str[1] != 'n')
 		return (0);
@@ -28,11 +28,10 @@ static int	is_a_valid_option(char *str)
 	return (1);
 }
 
-int echo(char **input)
+int	echo(char **input)
 {
-
-	int has_newline;
-	int i;
+	int	has_newline;
+	int	i;
 
 	has_newline = 1;
 	i = 0;
@@ -43,7 +42,7 @@ int echo(char **input)
 	}
 	while (input && input[i])
 	{
-		printf("%s",input[i] );
+		printf("%s", input[i]);
 		if (input [i + 1])
 		{
 			printf(" ");
