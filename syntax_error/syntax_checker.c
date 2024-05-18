@@ -46,7 +46,7 @@ int	is_syntax_error(t_token **tokens)
 		errs += check_token(toks->type, next, prev);
 		toks = toks->next;
 	}
-	if (toks->type && toks->prev->type)
+	if (toks->type && toks->prev)
 		errs += check_token(toks->type, -1, toks->prev->type);
 	return (is_between(toks->type, 0, 2, 8) + errs);
 }
