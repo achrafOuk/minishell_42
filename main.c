@@ -152,6 +152,7 @@ int	main(int argc, char **argv, char **env)
 					printf("\n");
 					free_tokens(tokens);
 					free(tree);
+					free_cmd(&cmds);
 				}
 			}
 		}
