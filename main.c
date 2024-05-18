@@ -122,7 +122,7 @@ void draw_tree_hor(t_tree *tree)
     draw_tree_hor2(tree, 0, path, 0);
 }
 
-int	main()
+int	main(int argc, char **argv, char **env)
 {
 	char	*msg;
 	char	*input;
@@ -130,13 +130,12 @@ int	main()
 	t_tree	*tree;
 	t_cmd	*cmds;
 
-	//atexit(f);
 	msg = "aoukouho@minishell$ ";
 	input = readline(msg);
 	while (input)
 	{
 		add_history(input);
-		tree = NULL;
+		/*tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
 		{
 			tokens = get_tokens(input);
@@ -147,15 +146,17 @@ int	main()
 				else
 				{
 					cmds = parse_tokens(&tokens);
-					fill_tree(&tree, cmds);
-					draw_tree_hor(tree);
+					show_cmds(cmds);
+					//fill_tree(&tree, cmds);
+					//draw_tree_hor(tree);
 					printf("\n");
 					free_tokens(tokens);
+					free(tree);
 				}
 			}
 		}
 		else
-			(write(2, "syntax error\n", 14));
+			(write(2, "syntax error\n", 14));*/
 		free(input);
 		input = readline(msg);
 	}

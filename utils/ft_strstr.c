@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_strstr.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/05/18 16:04:29 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/05/18 16:04:43 by aoukouho         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../minishell.h"
 
 char	*ft_strstr(char *str, char *to_find)
@@ -11,7 +23,7 @@ char	*ft_strstr(char *str, char *to_find)
 		return (0);
 	while (str[i])
 	{
-		while (str[i +j] && (str[i + j] == to_find[j]))
+		while (str[i + j] && (str[i + j] == to_find[j]))
 			j++;
 		if (j == ft_strlen(to_find))
 			break ;
