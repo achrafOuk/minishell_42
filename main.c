@@ -157,8 +157,6 @@ int	main(int argc, char **argv, char **env)
 		}
 		else
 			(write(2, "syntax error\n", 14));*/
-		cd(input);
-		pwd();
 		free(input);
 		input = readline(msg);
 	}

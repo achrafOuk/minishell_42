@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strjoin.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:48:47 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/06 11:47:00 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/18 17:07:33 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,5 @@ char	*ft_strjoin(char *s1, char *s2)
 		j++;
 	}
 	res[i + j] = 0;
-	free(s1);
 	return (res);
 }

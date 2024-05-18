@@ -6,20 +6,21 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 14:09:02 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 14:10:55 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/18 16:40:14 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell_utils.h"
 
-void    ft_error(char *msg)
+void	ft_error(char *msg)
 {
-    int i;
+	int	i;
 
-    i = 0;
-    while (msg && msg[i])
-    {
-        write(1, &msg[i], 2);
-    }
-    write(1, "\n", 2);
+	i = 0;
+	while (msg && msg[i])
+	{
+		write(2, &msg[i], 1);
+		i++;
+	}
+	write(1, "\n", 2);
 }
