@@ -16,8 +16,9 @@ int	check_token(int tok, int next, int prev)
 		return (is_between(next, prev, 6, 8) + (prev == -1));
 	else if (tok == OR)
 		return (is_between(next, prev, 6, 8) + (prev == -1));
-	else if (tok == CLOSED_BRAC && prev != CLOSED_BRAC)
-		return ((next == 0) + is_between(prev, 0, 6, 10));
+	else if (tok == CLOSED_BRAC)
+		return ((next == 0 || next == OPEN_BRAC)
+			+ (is_between(prev, 0, 6, 10) && prev != CLOSED_BRAC));
 	return (0);
 }
 

@@ -135,7 +135,7 @@ int	main(int argc, char **argv, char **env)
 	while (input)
 	{
 		add_history(input);
-		/*tree = NULL;
+		tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
 		{
 			tokens = get_tokens(input);
@@ -147,8 +147,8 @@ int	main(int argc, char **argv, char **env)
 				{
 					cmds = parse_tokens(&tokens);
 					show_cmds(cmds);
-					//fill_tree(&tree, cmds);
-					//draw_tree_hor(tree);
+					fill_tree(&tree, cmds);
+					draw_tree_hor(tree);
 					printf("\n");
 					free_tokens(tokens);
 					free(tree);
@@ -156,7 +156,7 @@ int	main(int argc, char **argv, char **env)
 			}
 		}
 		else
-			(write(2, "syntax error\n", 14));*/
+			(write(2, "syntax error\n", 14));
 		free(input);
 		input = readline(msg);
 	}
