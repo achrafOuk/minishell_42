@@ -3,31 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strncmp.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:37:18 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/04 14:52:14 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/16 15:08:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell_utils.h"
 
-int	ft_strncmp(const char *s1, const char *s2)
+int	ft_strncmp(char *s1, char *s2)
 {
 	int	i;
-	int	r;
 
 	i = 0;
-	if (!s2 || !s1)
-		return (1);
-	while (s1[i] || s2[i])
+	while (s1[i] != '\0' && s2[i] != '\0')
 	{
-		r = s1[i] - s2[i];
-		if (r > 0)
-			return (1);
-		if (r < 0)
-			return (-1);
+		if (s1[i] - s2[i] != 0)
+		{
+			return (s1[i] - s2[i]);
+		}
 		i++;
 	}
-	return (0);
+	return (s1[i] - s2[i]);
 }

@@ -1,0 +1,22 @@
+#include "minishell_utils.h"
+
+int	is_valid_ident(char *str)
+{
+	int	i;
+
+	i = 0;
+	if (!str)
+		return (1);
+	if ((str[0] >= '0' && str[0] <= '9') || str[0] == '=')
+		return (0);
+	while (str[i])
+	{
+		if (!(str[i] >= '0' && str[i] <= '9'
+			|| str[i] >= 'a' && str[i] <= 'z'
+			|| str[i] >= 'A' && str[i] <= 'Z'
+			|| str[i] == '=' || str[i] == '_'))
+			return (0);
+		i++;
+	}
+	return (1);
+}

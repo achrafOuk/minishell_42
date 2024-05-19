@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:30:21 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/11 11:25:51 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/19 17:19:09 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,16 +79,19 @@ void	show_cmds(t_cmd *cmds)
 	}
 }
 
-int	main()
+int	main(int argc, char **argv, char **env)
 {
 	char	*msg;
 	char	*input;
 	t_token	*tokens;
 	t_tree	*tree;
+	t_env	*exp;
 	t_cmd	*cmds;
 
-	atexit(f);
 	msg = "aoukouho@minishell$ ";
+	exp = dup_env(env);
+	re_order(exp);
+	env_print(&exp);
 	input = readline(msg);
 	while (input)
 	{
@@ -101,9 +104,9 @@ int	main()
 			else
 			{
 				cmds = parse_tokens(&tokens);
-				show_cmds(cmds);
-				// tree = build_tree(tokens);
-				// show_tree(tree, 0);
+				// if (cmds && cmds->str && cmds->str[0])
+				// 	export_func(exp, cmds->str);
+				// env_print(exp);
 				free_tokens(tokens);
 			}
 		}

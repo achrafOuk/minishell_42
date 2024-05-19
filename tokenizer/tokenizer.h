@@ -1,13 +1,13 @@
 #ifndef TOKENIZER_H
 # define TOKENIZER_H
 
+# include "../minishell.h"
 # include <readline/readline.h>
 # include <readline/history.h>
 # include <signal.h>
 # include <stdio.h>
 # include <unistd.h>
 # include <stdlib.h>
-# include "../utils/minishell_utils.h"
 
 enum e_types
 {

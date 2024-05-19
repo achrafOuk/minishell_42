@@ -11,6 +11,7 @@ typedef struct s_cmd
 {
 	char			**str;
 	int				type;
+	int				index;
 	t_redirection	*redirections;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
