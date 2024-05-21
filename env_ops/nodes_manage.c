@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:42:03 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/19 13:22:45 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/21 17:06:46 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expander.h"
+#include "env_ops.h"
 
 t_env	*get_last_node_env(t_env **head)
 {
@@ -31,9 +31,22 @@ t_env	*create_env(char *str)
 	t_env	*node;
 
 	node = malloc(sizeof(struct s_env));
-	if (!node)
+	if (!node || !str)
 		return (0);
 	node->en = ft_strdup(str);
+	node->next = NULL;
+	return (node);
+}
+
+t_env	*create_env_pair(t_val_var pair)
+{
+	t_env	*node;
+
+	node = malloc(sizeof(struct s_env));
+	if (!node)
+		return (0);
+	node->en = ft_strjoin(pair.var, "=", 1);
+	node->en = ft_strjoin(node->en, pair.val, 3);
 	node->next = NULL;
 	return (node);
 }

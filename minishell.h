@@ -8,12 +8,18 @@ typedef	struct s_env
 	struct s_env	*next;
 }	t_env;
 
+typedef	struct s_val_var
+{
+	char	*val;
+	char	*var;
+}	t_val_var;
+
 # include "tokenizer/tokenizer.h"
 # include "utils/minishell_utils.h"
 # include "clean_memory/clean_memory.h"
 # include "tree/tree.h"
 # include "syntax_error/syntax_error.h"
 # include "parser/parser.h"
-# include "expander/expander.h"
+# include "env_ops/env_ops.h"
 
 #endif

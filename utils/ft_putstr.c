@@ -1,6 +1,6 @@
 #include "minishell_utils.h"
 
-void	ft_putstr(char *str, int fd)
+void	ft_putstr(char *str)
 {
 	int	i;
 
@@ -9,7 +9,7 @@ void	ft_putstr(char *str, int fd)
 		return ;
 	while (str[i])
 	{
-		write(fd, &str[i], 1);
+		write(1, &str[i], 1);
 		i++;
 	}	
 }

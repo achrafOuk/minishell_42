@@ -10,6 +10,8 @@ void	re_order(t_env **env)
 	en = *env;
 	tmp = en;
 	swaped = 1;
+	if (!env || !*env)
+		return ;
 	while (swaped)
 	{
 		en = tmp;

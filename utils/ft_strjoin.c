@@ -6,34 +6,49 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:48:47 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/16 15:06:21 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/21 16:48:49 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell_utils.h"
 
-char	*ft_strjoin(char *s1, char *s2)
+static char	*free_string(char **s1, char **s2, int freed)
 {
-	char	*res;
-	int		i;
-	int		j;
-
-	i = -1;
-	j = 0;
-	if (!s1)
-		return (ft_strdup(s2));
-	if (!s2)
-		return (ft_strdup(s1));
-	res = malloc(ft_strlen(s1) + ft_strlen(s2) + 1);
-	if (!res)
-		return (NULL);
-	while (s1[++i])
-		res[i] = s1[i];
-	while (s2[j])
+	if (s1 && *s1 && (freed == 1 || freed == 3))
 	{
-		res[i + j] = s2[j];
-		j++;
+		free(*s1);
+		*s1 = NULL;
 	}
-	res[i + j] = 0;
-	return (res);
+	if (s2 && *s2 && (freed > 1))
+	{
+		free(*s2);
+		*s2 = NULL;
+	}
+	return (NULL);
+}
+
+char	*ft_strjoin(char *s1, char *s2, int freed)
+{
+	char	*result;
+	size_t	i;
+	size_t	j;
+	size_t	len_s1;
+	size_t	len_s2;
+
+	if (!s1 && !s2)
+		return (ft_strdup(""));
+	len_s1 = ft_strlen(s1);
+	len_s2 = ft_strlen(s2);
+	result = malloc(len_s1 + len_s2 + 1);
+	if (result == NULL)
+		return (NULL);
+	i = -1;
+	while (++i < len_s1)
+		result[i] = s1[i];
+	j = 0;
+	while (j < len_s2)
+		result[i++] = s2[j++];
+	result[i] = '\0';
+	free_string(&s1, &s2, freed);
+	return (result);
 }
