@@ -6,7 +6,7 @@
 /*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/19 19:09:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/21 20:15:34 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/22 17:30:16 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ char    *clean_text(char    *expression)
     }
     return (expression);
 }
+
 int find_end_of_expanding(char  *expression, int index)
 {
     int i;
@@ -49,9 +50,21 @@ int find_end_of_expanding(char  *expression, int index)
 
 int is_expandable(char  *expression, int index)
 {
-    while (index > 0 && expression[index] != ' ')
-        index--;
-    return (expression[index + 1] != '\'');
+    char    quate;
+    int i;
+
+    i = 0;
+    quate = 0;
+    while (i < index)
+    {
+        while (expression[i] != '\'' && expression[i] != '"' && i < index)
+            i++;
+       quate =  expression[i++];
+       while (expression[i] != quate && i < index)
+            i++;
+        i++;
+    }
+    return (quate != '\'');
 }
 
 char    *resplace_expading(t_exanding   *expading,char    *expression, int expandable)
@@ -60,14 +73,12 @@ char    *resplace_expading(t_exanding   *expading,char    *expression, int expan
     char    *substr;
     char    *expand;
     int     start;
-    int     expandit;
     int     end;
     int     i;
 
     result = NULL;
     i = 0;
     start = 0;
-    expandit = 0;
     end = 0;
     while(expression[i])
     {

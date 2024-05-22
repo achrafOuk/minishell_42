@@ -30,17 +30,6 @@ void    insert_expanding(t_exanding   **expanders,t_exanding    *node)
     head->next = node;
 }
 
-void    init_expading_list(t_exanding   **expanders)
-{
-    t_exanding  *first_node;
-
-    first_node = create_expander_node("0", "bash");
-    if (first_node == NULL)
-        return ;
-    insert_expanding(expanders, first_node);
-}
-
-
 char    *replace_value(char *expading)
 {
     return "random_value";
