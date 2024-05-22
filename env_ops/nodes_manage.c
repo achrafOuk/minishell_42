@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:42:03 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/21 17:06:46 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/22 11:41:54 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,4 +64,14 @@ void	lst_add_back_env(t_env **head, t_env *new_node)
 	}
 	node = get_last_node_env(head);
 	node->next = new_node;
+}
+
+void	delete_env(t_env *env)
+{
+	if (env)
+	{
+		free(env->en);
+		free(env);
+	}
+	env = NULL;
 }

@@ -20,7 +20,8 @@ void		ft_swap(char **s1, char **s2);
 int			is_valid_ident(char *str);
 int			is_inside_q(char *str, int i);
 t_val_var	env_pair(char *env_line);
-char	*get_var(char *str);
-char	*get_val(char *str);
+char		*get_var(char *str);
+char		*get_val(char *str);
+int			is_valid_ident_unset(char *str);
 
 #endif

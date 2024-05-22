@@ -31,8 +31,11 @@ int	export_print(t_env **env)
 	while (en)
 	{
 		pair = env_pair(en->en);
-		ft_putstr("declare -x ");
-		ft_putstr(pair.var);
+		if (ft_strlen(en->en))
+		{
+			ft_putstr("declare -x ");
+			ft_putstr(pair.var);
+		}
 		if (is_contain('=', en->en))
 		{
 			ft_putstr("=\"");
@@ -64,23 +67,49 @@ t_env	*dup_env(char **env)
 	return (res);
 }
 
-void	f()
+void	search_and_destroy(t_env **env, char *arg)
 {
-	system("leaks export");
+	t_env	*tmp;
+	t_env	*en;
+
+	if (!env || !arg)
+		return ;
+	en = *env;
+	if (en && ft_strstr(en->en, arg))
+	{
+		tmp = en;
+		en = tmp->next;
+		delete_env(tmp);
+	}
+	while (en->next && !ft_strstr(en->next->en, arg))
+		en = en->next;
+	if (en->next)
+	{
+		tmp = en->next;
+		en->next = tmp->next;
+		delete_env(tmp);
+	}
 }
 
-int main(int ac, char **av, char **env)
+int	unset(t_env **env, char **args)
 {
-	t_env *exp;
+	int		i;
+	int		err;
 
-	atexit(f);
-	exp = dup_env(env);
-	// export_func(&exp, av);
-	while (exp)
+	i = 0;
+	if (!env || !args || !args[0])
+		return (1);
+	while (args[i])
 	{
-		free(exp->en);
-		exp = exp->next;
+		if (is_valid_ident_unset(args[i]))
+			search_and_destroy(env, args[i]);
+		else
+		{
+			ft_putstr("inavlid identifier ");
+			ft_putstr(args[i]);
+			ft_putstr("\n");
+		}
+		i++;
 	}
-	
-	// export_print(&exp);
+	return (1);
 }

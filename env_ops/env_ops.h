@@ -11,6 +11,7 @@ void	lst_add_back_env(t_env **head, t_env *new_node);
 t_env	*create_env(char *str);
 t_env	*create_env_pair(t_val_var pair);
 t_env	*dup_env(char **env);
+void	delete_env(t_env *env);
 
 int		env_print(t_env **env);
 int		export_print(t_env **env);

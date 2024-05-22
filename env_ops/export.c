@@ -41,7 +41,7 @@ char	*find_env_val(t_env **env, char *to_find)
 	t_env	*en;
 
 	if (!env || !*env)
-		return (0);
+		return (NOT_FOUND);
 	en = *env;
 	find = ft_strjoin(to_find, "=", 1);
 	if (!find)
