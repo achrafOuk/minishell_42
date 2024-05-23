@@ -146,9 +146,11 @@ int	main(int argc, char **argv, char **env)
 				else
 				{
 					cmds = parse_tokens(&tokens);
-					show_cmds(cmds);
-					fill_tree(&tree, cmds);
-					draw_tree_hor(tree);
+					//show_cmds(cmds);
+					//fill_tree(&tree, cmds);
+					//draw_tree_hor(tree);
+					printf("%s", resplace_expading(input, 0));
+
 					printf("\n");
 					free_tokens(tokens);
 					free(tree);

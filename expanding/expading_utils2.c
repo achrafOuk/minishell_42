@@ -6,7 +6,7 @@
 /*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/19 19:09:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/22 17:30:16 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/23 14:47:48 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,36 +67,31 @@ int is_expandable(char  *expression, int index)
     return (quate != '\'');
 }
 
-char    *resplace_expading(t_exanding   *expading,char    *expression, int expandable)
+char    *resplace_expading(char    *expression, int isHereDoc)
 {
-    char    *result;
-    char    *substr;
-    char    *expand;
-    int     start;
-    int     end;
-    int     i;
+    t_exanding  t_expand;
 
-    result = NULL;
-    i = 0;
-    start = 0;
-    end = 0;
-    while(expression[i])
+    init_expanding_data(&t_expand);
+    while(expression[t_expand.i])
     {
-        if (expression[i] == '$' && is_expandable(expression, i))
+        if (expression[t_expand.i] == '$' && is_valid_expander(expression[t_expand.i + 1]))
         {
-            end = i - 1;
-            substr = ft_substr(expression, start, end - start + 1);
-            result = ft_strjoin(result, substr);
-            end = find_end_of_expanding(expression, i + 1);
-            expand = ft_substr(expression, i + 1, end - i);
-            expand = replace_value(expand);
-            result = ft_strjoin(result, expand);
-            start = end + 1;
-            end = -1;
+            if (is_expandable(expression, t_expand.i) || isHereDoc)
+            {
+                t_expand.end = t_expand.i - 1;
+                t_expand.substr = ft_substr(expression, t_expand.start, t_expand.end - t_expand.start + 1);
+                t_expand.result = ft_strjoin(t_expand.result,t_expand.substr);
+                t_expand.end = find_end_of_expanding(expression, t_expand.i + 1);
+                t_expand.expand = ft_substr(expression, t_expand.i + 1, t_expand.end - t_expand.i);
+                t_expand.expand = replace_value(t_expand.expand);
+                t_expand.result = ft_strjoin(t_expand.result, t_expand.expand);
+                t_expand.start =t_expand. end + 1;
+                t_expand.end = -1;
+            }
         }
-        i++;
+        t_expand.i++;
     }
-    substr = ft_substr(expression, start, i - 1 - start + 1);
-    result = ft_strjoin(result, substr);
-    return (result);
+    t_expand.substr = ft_substr(expression,t_expand. start, t_expand.i - 1 - t_expand.start + 1);
+    t_expand.result = ft_strjoin(t_expand.result,t_expand. substr);
+    return (t_expand.result);
 }

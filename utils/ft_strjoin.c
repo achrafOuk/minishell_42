@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:48:47 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 17:07:33 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/20 14:20:24 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,7 @@ char	*ft_strjoin(char *s1, char *s2)
 		res[i + j] = s2[j];
 		j++;
 	}
+	free(s1);
 	res[i + j] = 0;
 	return (res);
 }
