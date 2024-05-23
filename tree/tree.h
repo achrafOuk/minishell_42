@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tree.h                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 16:07:45 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 16:24:15 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/23 19:03:11 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,9 +23,8 @@ typedef struct s_tree
 	struct s_tree	*left;
 }	t_tree;
 
-void	print_tree(t_tree *tree);
-t_tree	*create_node(t_cmd *token);
-t_tree	*insert(t_tree *tree, t_cmd *token);
-void	fill_tree(t_tree **tree, t_cmd *tokens);
-void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type);
+t_tree	*create_node(t_cmd *token, t_gc **gc);
+t_tree	*insert(t_tree *tree, t_cmd *token, t_gc **gc);
+void	fill_tree(t_tree **tree, t_cmd *tokens, t_gc **gc);
+void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type, t_gc **gc);
 #endif

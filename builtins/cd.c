@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 17:07:51 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/23 15:47:35 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,9 +29,8 @@ int	cd(char *path)
 	}
 	if (chdir(pwd) == -1)
 	{
-		msg = ft_strjoin("cd: no such file or direcory", pwd);
+		msg = ft_strjoin("cd: no such file or direcory", pwd, 0);
 		ft_error(msg);
-		free_str(msg);
 		return (1);
 	}
 	return (0);

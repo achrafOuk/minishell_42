@@ -1,14 +1,6 @@
 #ifndef TOKENIZER_H
 # define TOKENIZER_H
 
-# include <readline/readline.h>
-# include <readline/history.h>
-# include <signal.h>
-# include <stdio.h>
-# include <unistd.h>
-# include <stdlib.h>
-# include "../utils/minishell_utils.h"
-
 enum e_types
 {
 	WORD = 0,
@@ -33,18 +25,19 @@ typedef struct s_token
 	struct s_token	*prev;
 }	t_token;
 
-char	**js_split(char *str, char *sep);
+# include "../minishell.h"
+
+char	**js_split(char *str, char *sep, t_gc **gc);
 int		count_tokens(char **str);
-char	*double_this(char c, int *i);
+char	*double_this(char c, int *i, t_gc **gc);
 int		check_double_token(char **str, int i);
-char	**join_specials(char	**str);
+char	**join_specials(char	**str, t_gc **gc);
 int		is_contain(char c, char *str);
 t_token	*get_last_node(t_token **head);
 void	lst_add_back(t_token **head, t_token *new_node);
-void	del_token(t_token *token);
 int		identify(char *str);
-t_token	*create_token(char *str, int i);
-t_token	*tokenize(char **str);
-t_token *get_tokens(char *prompt);
+t_token	*create_token(char *str, int i, t_gc **gc);
+t_token	*tokenize(char **str, t_gc **gc);
+t_token	*get_tokens(char *prompt, t_gc **gc);
 
 #endif

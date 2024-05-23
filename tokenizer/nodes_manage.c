@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:42:03 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/10 10:43:46 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/23 15:29:38 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,14 +40,4 @@ void	lst_add_back(t_token **head, t_token *new_node)
 	node = get_last_node(head);
 	node->next = new_node;
 	node->next->prev = node;
-}
-
-void	del_token(t_token *token)
-{
-	if (!token)
-		return ;
-	free(token->str);
-	token->str = NULL;
-	free(token);
-	return ;
 }
