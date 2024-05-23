@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   find_operations.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 16:14:02 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 16:23:58 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/23 18:58:32 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	check_token_type(t_cmd *token, int is_logical_op)
 	return (token->type == PIPE);
 }
 
-void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type)
+void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type, t_gc **gc)
 {
 	int	paratesis_n;
 
@@ -38,7 +38,7 @@ void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type)
 			if ((!paratesis_n && !in_pars) || (paratesis_n == 1 && in_pars))
 			{
 				token->is_visited = 1;
-				*tree = insert(*tree, token);
+				*tree = insert(*tree, token, gc);
 				if (!*tree)
 					return ;
 			}

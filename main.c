@@ -121,7 +121,10 @@ void draw_tree_hor(t_tree *tree)
     //initial depth is 0
     draw_tree_hor2(tree, 0, path, 0);
 }
-
+void	f()
+{
+	system("leaks a.out");
+}
 int	main(int argc, char **argv, char **env)
 {
 	char	*msg;
@@ -129,35 +132,36 @@ int	main(int argc, char **argv, char **env)
 	t_token	*tokens;
 	t_tree	*tree;
 	t_cmd	*cmds;
+	t_gc	*garb;
 
 	msg = "aoukouho@minishell$ ";
 	input = readline(msg);
+	garb = NULL;
+	atexit(f);
 	while (input)
 	{
 		add_history(input);
 		tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
 		{
-			tokens = get_tokens(input);
+			tokens = get_tokens(input, &garb);
 			if (tokens)
 			{
 				if (is_syntax_error(&tokens))
 					(write(2, "syntax error\n", 14));
 				else
 				{
-					cmds = parse_tokens(&tokens);
+					cmds = parse_tokens(&tokens, &garb);
 					show_cmds(cmds);
-					fill_tree(&tree, cmds);
+					fill_tree(&tree, cmds, &garb);
 					draw_tree_hor(tree);
 					printf("\n");
-					free_tokens(tokens);
-					free(tree);
-					free_cmd(&cmds);
 				}
 			}
 		}
 		else
 			(write(2, "syntax error\n", 14));
+		clean_all_memory(&garb);
 		free(input);
 		input = readline(msg);
 	}
