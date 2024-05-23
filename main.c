@@ -153,7 +153,7 @@ int	main(int argc, char **argv, char **env)
 				{
 					cmds = parse_tokens(&tokens, &garb);
 					show_cmds(cmds);
-					fill_tree(&tree, cmds);
+					fill_tree(&tree, cmds, &garb);
 					draw_tree_hor(tree);
 					printf("\n");
 				}
@@ -162,7 +162,6 @@ int	main(int argc, char **argv, char **env)
 		else
 			(write(2, "syntax error\n", 14));
 		clean_all_memory(&garb);
-		printf("input:%p\n", input);
 		free(input);
 		input = readline(msg);
 	}
