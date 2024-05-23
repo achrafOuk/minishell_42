@@ -111,5 +111,5 @@ int	unset(t_env **env, char **args)
 		}
 		i++;
 	}
-	return (err);
+	return (err > 0);
 }
