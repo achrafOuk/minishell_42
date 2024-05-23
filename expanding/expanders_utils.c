@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expanders_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/23 15:18:14 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 15:18:16 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/23 18:18:33 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,14 @@ void    init_expanding_data(t_exanding  *t_expand)
     t_expand->end = 0;
 }
 
-int is_valid_expander(char  expading)
+int is_valid_expander(char  *expading)
 {
-    return  ((expading == '?' || ft_isdigit(expading) || ft_isalpha(expading)));
+    int result;
+
+    result = 0;
+    if (!expading)
+        return (result);
+    if (expading[0] == '$')
+        result = 1;
+    return  (result && (expading[1] == '?' || ft_isdigit(expading[1]) || ft_isalpha(expading[1])));
 }
