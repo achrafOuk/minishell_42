@@ -60,14 +60,17 @@ char	*find_env_val(t_env **env, char *to_find)
 int	export_func(t_env **env, char **args)
 {
 	int			i;
+	int			err;
 	t_val_var	pair;
 
 	i = -1;
+	err = 0;
 	if (!args || !args[0])
 		return (0);
 	while (args[++i])
 	{
 		pair = env_pair(args[i]);
+		err += is_valid_ident(args[i]);
 		if (is_valid_ident(args[i]))
 		{
 			if (!find_and_replace_env(env, pair.var, args[i],
@@ -82,5 +85,5 @@ int	export_func(t_env **env, char **args)
 		else
 			printf("invalid identifier '%s'\n", args[i]);
 	}
-	return (1);
+	return (err > 0);
 }
