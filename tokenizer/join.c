@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:12:14 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/11 18:51:06 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/23 15:36:28 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 #include "../clean_memory/clean_memory.h"
 #include "../utils/minishell_utils.h"
 
-char	*double_this(char c, int *i)
+char	*double_this(char c, int *i, t_gc **gc)
 {
 	char	*res;
 
-	res = malloc(3);
+	res = su_malloc(3, gc);
 	if (!res)
 		return (0);
 	res[0] = c;
@@ -28,7 +28,7 @@ char	*double_this(char c, int *i)
 	return (res);
 }
 
-char	**join_specials(char	**str)
+char	**join_specials(char	**str, t_gc **gc)
 {
 	int		i;
 	int		j;
@@ -38,20 +38,19 @@ char	**join_specials(char	**str)
 	j = 0;
 	if (count_tokens(str) < 1)
 		return (0);
-	res = malloc(sizeof(char *) * (count_tokens(str) + 1));
+	res = su_malloc(sizeof(char *) * (count_tokens(str) + 1), gc);
 	if (!res)
-		return (free_2d(str), (char **)0);
+		return ((char **)0);
 	while (j < count_tokens(str))
 	{
 		if (is_contain(str[i][0], " 	"))
 			i++;
 		else if (check_double_token(str, i))
-			res[j++] = double_this(str[i][0], &i);
+			res[j++] = double_this(str[i][0], &i, gc);
 		else
-			res[j++] = ft_strdup(str[i++]);
+			res[j++] = ft_strdup(str[i++], gc);
 	}
 	res[j] = 0;
-	free_2d(str);
 	return (res);
 }
 

@@ -6,12 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/02 13:18:47 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/16 17:06:37 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/23 15:46:16 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "tokenizer.h"
-#include "../clean_memory/clean_memory.h"
 
 int	identify(char *str)
 {
@@ -36,23 +35,23 @@ int	identify(char *str)
 	return (WORD);
 }
 
-t_token	*create_token(char *str, int i)
+t_token	*create_token(char *str, int i, t_gc **gc)
 {
 	t_token	*token;
 
-	token = malloc(sizeof(struct s_token));
+	token = su_malloc(sizeof(struct s_token), gc);
 	if (!token)
 		return (0);
 	token->index = i;
 	token->is_visited = 0;
-	token->str = ft_strdup(str);
+	token->str = ft_strdup(str, gc);
 	token->type = identify(str);
 	token->next = NULL;
 	token->prev = NULL;
 	return (token);
 }
 
-t_token	*tokenize(char **str)
+t_token	*tokenize(char **str, t_gc **gc)
 {
 	int		i;
 	t_token	*res;
@@ -61,7 +60,7 @@ t_token	*tokenize(char **str)
 	res = NULL;
 	while (str[i])
 	{
-		lst_add_back(&res, create_token(str[i], i));
+		lst_add_back(&res, create_token(str[i], i, gc));
 		i++;
 	}
 	return (res);
