@@ -23,5 +23,6 @@ t_val_var	env_pair(char *env_line);
 char		*get_var(char *str);
 char		*get_val(char *str);
 int			is_valid_ident_unset(char *str);
+int			envcmp(char *env, char *str);
 
 #endif

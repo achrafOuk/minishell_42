@@ -16,7 +16,8 @@ void	delete_env(t_env *env);
 int		env_print(t_env **env);
 int		export_print(t_env **env);
 
-int		find_and_replace_env(t_env **env, char *to_find, char *replace, int mode);
+int		find_and_replace_env(t_env **env, char *to_find,
+			char *replace, int mode);
 char	*find_env_val(t_env **env, char *to_find);
 int		export_func(t_env **env, char **args);
 

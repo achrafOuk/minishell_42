@@ -43,8 +43,6 @@ int	export_print(t_env **env)
 			ft_putstr("\"");
 		}
 		ft_putstr("\n");
-		free(pair.val);
-		free(pair.var);
 		en = en->next;
 	}
 	return (1);
@@ -72,16 +70,16 @@ void	search_and_destroy(t_env **env, char *arg)
 	t_env	*tmp;
 	t_env	*en;
 
-	if (!env || !arg)
+	if (!env || !*env || !arg)
 		return ;
 	en = *env;
-	if (en && ft_strstr(en->en, arg))
+	if (en && envcmp(en->en, arg))
 	{
 		tmp = en;
 		en = tmp->next;
 		delete_env(tmp);
 	}
-	while (en->next && !ft_strstr(en->next->en, arg))
+	while (en->next && !envcmp(en->next->en, arg))
 		en = en->next;
 	if (en->next)
 	{
@@ -97,10 +95,12 @@ int	unset(t_env **env, char **args)
 	int		err;
 
 	i = 0;
+	err = 0;
 	if (!env || !args || !args[0])
-		return (1);
+		return (0);
 	while (args[i])
 	{
+		err += (!is_valid_ident_unset(args[i]));
 		if (is_valid_ident_unset(args[i]))
 			search_and_destroy(env, args[i]);
 		else
@@ -111,5 +111,5 @@ int	unset(t_env **env, char **args)
 		}
 		i++;
 	}
-	return (1);
+	return (err);
 }
