@@ -1,18 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_strdup.c                                        :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/05/04 14:51:36 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 11:12:20 by aerrfig          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "minishell_utils.h"
 
-char	*ft_strdup(char *s)
+char	*ft_strdup(char *s, t_gc **gc)
 {
 	char	*dest;
 	int		size;
@@ -20,7 +8,7 @@ char	*ft_strdup(char *s)
 
 	i = 0;
 	size = ft_strlen(s);
-	dest = (char *)malloc(size + 1);
+	dest = (char *)su_malloc(size + 1, gc);
 	if (!dest)
 		return (NULL);
 	while (s[i])

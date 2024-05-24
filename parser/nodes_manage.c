@@ -1,4 +1,4 @@
-#include "../minishell.h"
+#include "parser.h"
 
 t_cmd	*get_last_node_cmd(t_cmd **head)
 {

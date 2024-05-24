@@ -1,18 +1,6 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_strjoin.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/05/04 14:48:47 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/21 16:48:49 by aerrfig          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "minishell_utils.h"
 
-static char	*free_string(char **s1, char **s2, int freed)
+char	*ft_strjoin(char *s1, char *s2, t_gc **gc)
 {
 	if (s1 && *s1 && (freed == 1 || freed == 3))
 	{
@@ -27,28 +15,28 @@ static char	*free_string(char **s1, char **s2, int freed)
 	return (NULL);
 }
 
-char	*ft_strjoin(char *s1, char *s2, int freed)
+char	*ft_strjoin(char *s1, char *s2, t_gc **gc)
 {
-	char	*result;
-	size_t	i;
-	size_t	j;
-	size_t	len_s1;
-	size_t	len_s2;
+	char	*res;
+	int		i;
+	int		j;
 
-	if (!s1 && !s2)
-		return (ft_strdup(""));
-	len_s1 = ft_strlen(s1);
-	len_s2 = ft_strlen(s2);
-	result = malloc(len_s1 + len_s2 + 1);
-	if (result == NULL)
-		return (NULL);
 	i = -1;
-	while (++i < len_s1)
-		result[i] = s1[i];
 	j = 0;
-	while (j < len_s2)
-		result[i++] = s2[j++];
-	result[i] = '\0';
-	free_string(&s1, &s2, freed);
-	return (result);
+	if (!s1)
+		return (ft_strdup(s2, gc));
+	if (!s2)
+		return (ft_strdup(s1, gc));
+	res = su_malloc(ft_strlen(s1) + ft_strlen(s2) + 1, gc);
+	if (!res)
+		return (NULL);
+	while (s1[++i])
+		res[i] = s1[i];
+	while (s2[j])
+	{
+		res[i + j] = s2[j];
+		j++;
+	}
+	res[i + j] = 0;
+	return (res);
 }

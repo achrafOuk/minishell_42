@@ -1,3 +1,14 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/05/23 18:56:50 by aerrfig          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
@@ -14,6 +25,12 @@ typedef	struct s_val_var
 	char	*var;
 }	t_val_var;
 
+typedef struct gc
+{
+	void		*ptr;
+	struct gc	*next;
+}	t_gc;
+
 # include "tokenizer/tokenizer.h"
 # include "utils/minishell_utils.h"
 # include "clean_memory/clean_memory.h"
@@ -21,5 +38,14 @@ typedef	struct s_val_var
 # include "syntax_error/syntax_error.h"
 # include "parser/parser.h"
 # include "env_ops/env_ops.h"
+# include "builtins/builtins.h"
+#include <unistd.h>
+#include <dirent.h>
+#include <stdlib.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+# include <signal.h>
+# include <stdio.h>
 
 #endif
+

@@ -1,4 +1,4 @@
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 char	*ft_strstr(char *str, char *to_find)
 {
@@ -7,7 +7,7 @@ char	*ft_strstr(char *str, char *to_find)
 
 	i = 0;
 	j = 0;
-	if (!str || !to_find)
+	if (!str || !to_find || !to_find[0])
 		return (0);
 	while (str[i])
 	{
@@ -19,6 +19,6 @@ char	*ft_strstr(char *str, char *to_find)
 		i++;
 	}
 	if (j == ft_strlen(to_find))
-		return ((str + i + j));
+		return ((str + i - j));
 	return (0);
 }
