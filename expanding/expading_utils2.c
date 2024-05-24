@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expading_utils2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/19 19:09:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 18:22:38 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/24 12:30:38 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,13 +24,13 @@ int	is_end_of_expression(char c)
 	return (0);
 }
 
-char	*clean_text(char *expression)
+char	*clean_text(char *expression, t_gc **gc)
 {
 	char	*result;
 
 	if (expression && expression[0] == '"')
 	{
-		result = ft_substr(expression, 1, ft_strlen(expression) - 1);
+		result = ft_substr(expression, 1, ft_strlen(expression) - 1, gc);
 		free(expression);
 		return (result);
 	}
@@ -70,7 +70,7 @@ int	is_expandable(char *expression, int index)
 	return (quate != '\'');
 }
 
-char	*resplace_expading(char *exp, int isHereDoc)
+char	*resplace_expading(char *exp, int isHereDoc, t_gc **gc)
 {
 	t_exanding	val;
 
@@ -82,19 +82,19 @@ char	*resplace_expading(char *exp, int isHereDoc)
 			if (is_expandable(exp, val.i) || isHereDoc)
 			{
 				val.end = val.i - 1;
-				val.substr = ft_substr(exp, val.start, val.end - val.start + 1);
-				val.result = ft_strjoin(val.result, val.substr);
+				val.substr = ft_substr(exp, val.start, val.end - val.start + 1, gc);
+				val.result = ft_strjoin(val.result, val.substr, gc);
 				val.end = find_end_of_expanding(exp, val.i + 1);
-				val.expand = ft_substr(exp, val.i + 1, val.end - val.i);
+				val.expand = ft_substr(exp, val.i + 1, val.end - val.i, gc);
 				val.expand = replace_value(val.expand);
-				val.result = ft_strjoin(val.result, val.expand);
+				val.result = ft_strjoin(val.result, val.expand, gc);
 				val.start = val.end + 1;
 				val.end = -1;
 			}
 		}
 		val.i++;
 	}
-	val.substr = ft_substr(exp, val.start, val.i - val.start);
-	val.result = ft_strjoin(val.result, val.substr);
+	val.substr = ft_substr(exp, val.start, val.i - val.start, gc);
+	val.result = ft_strjoin(val.result, val.substr, gc);
 	return (val.result);
 }

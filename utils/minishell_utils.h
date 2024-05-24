@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 16:02:31 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 15:33:48 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/24 12:29:18 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,6 @@ int		is_contain(char c, char *str);
 char	*ft_strstr(char *str, char *to_find);
 void	ft_error(char *msg);
 int		is_inside_q(char *str, int i);
+char	*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc);
 
 #endif

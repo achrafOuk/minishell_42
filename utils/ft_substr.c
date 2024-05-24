@@ -3,15 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_substr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/03 17:59:27 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/22 17:20:36 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/24 12:27:21 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 #include "minishell_utils.h"
 
-char	*ft_substr(char *s, unsigned int start, size_t len)
+char	*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc)
 {
 	char	*substr;
 	size_t	i;
@@ -22,9 +23,9 @@ char	*ft_substr(char *s, unsigned int start, size_t len)
 		return (NULL);
 	s_len = ft_strlen(s);
 	if (start > s_len || len < 1)
-		return (ft_strdup(""));
+		return (ft_strdup("", gc));
 	if (start + len > s_len)
-		return (ft_strdup(s + start));
+		return (ft_strdup(s + start, gc));
 	substr = malloc(sizeof(char) * (len + 1));
 	if (substr == NULL)
 		return (NULL);
