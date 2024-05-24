@@ -13,6 +13,18 @@
 #ifndef MINISHELL_H
 # define MINISHELL_H
 
+typedef	struct s_env
+{
+	char			*en;
+	struct s_env	*next;
+}	t_env;
+
+typedef	struct s_val_var
+{
+	char	*val;
+	char	*var;
+}	t_val_var;
+
 typedef struct gc
 {
 	void		*ptr;
@@ -25,6 +37,7 @@ typedef struct gc
 # include "tree/tree.h"
 # include "syntax_error/syntax_error.h"
 # include "parser/parser.h"
+# include "env_ops/env_ops.h"
 # include "builtins/builtins.h"
 #include <unistd.h>
 #include <dirent.h>

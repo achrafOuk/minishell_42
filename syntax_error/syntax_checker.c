@@ -1,5 +1,7 @@
 #include "syntax_error.h"
 
+#include "syntax_error.h"
+
 int	check_token(int tok, int next, int prev)
 {
 	if (tok == OPEN_BRAC && prev != -1)

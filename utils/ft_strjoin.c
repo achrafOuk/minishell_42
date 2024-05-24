@@ -1,16 +1,19 @@
-/* ************************************************************************** */
-/*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   ft_strjoin.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/05/04 14:48:47 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 15:34:40 by aerrfig          ###   ########.fr       */
-/*                                                                            */
-/* ************************************************************************** */
-
 #include "minishell_utils.h"
+
+char	*ft_strjoin(char *s1, char *s2, t_gc **gc)
+{
+	if (s1 && *s1 && (freed == 1 || freed == 3))
+	{
+		free(*s1);
+		*s1 = NULL;
+	}
+	if (s2 && *s2 && (freed > 1))
+	{
+		free(*s2);
+		*s2 = NULL;
+	}
+	return (NULL);
+}
 
 char	*ft_strjoin(char *s1, char *s2, t_gc **gc)
 {

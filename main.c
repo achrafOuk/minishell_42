@@ -50,7 +50,6 @@ void	show_cmds(t_cmd *cmds)
 		cmds = cmds->next;
 	}
 }
-
 void printTree(t_tree* root, int level, char prefix[]) {
     if (root != NULL) {
         for (int i = 0; i < level; i++) {
@@ -131,10 +130,14 @@ int	main(int argc, char **argv, char **env)
 	char	*input;
 	t_token	*tokens;
 	t_tree	*tree;
+	t_env	*exp;
 	t_cmd	*cmds;
 	t_gc	*garb;
 
 	msg = "aoukouho@minishell$ ";
+	exp = dup_env(env);
+	re_order(exp);
+	env_print(&exp);
 	input = readline(msg);
 	garb = NULL;
 	atexit(f);

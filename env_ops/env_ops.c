@@ -1,0 +1,115 @@
+#include "env_ops.h"
+
+int	env_print(t_env **env)
+{
+	t_env	*en;
+
+	if (!env || !*env)
+		return (0);
+	en = *env;
+	while (en)
+	{
+		if (is_contain('=', en->en))
+		{
+			ft_putstr(en->en);
+			ft_putstr("\n");
+		}
+		en = en->next;
+	}
+	return (1);
+}
+
+int	export_print(t_env **env)
+{
+	t_env		*en;
+	t_val_var	pair;
+
+	if (!env || !*env)
+		return (0);
+	en = *env;
+	re_order(&en);
+	while (en)
+	{
+		pair = env_pair(en->en);
+		if (ft_strlen(en->en))
+		{
+			ft_putstr("declare -x ");
+			ft_putstr(pair.var);
+		}
+		if (is_contain('=', en->en))
+		{
+			ft_putstr("=\"");
+			ft_putstr(pair.val);
+			ft_putstr("\"");
+		}
+		ft_putstr("\n");
+		en = en->next;
+	}
+	return (1);
+}
+
+t_env	*dup_env(char **env)
+{
+	int		i;
+	t_env	*res;
+
+	i = 0;
+	res = NULL;
+	if (!env || !*env)
+		return (0);
+	while (env[i])
+	{
+		lst_add_back_env(&res, create_env(env[i]));
+		i++;
+	}
+	return (res);
+}
+
+void	search_and_destroy(t_env **env, char *arg)
+{
+	t_env	*tmp;
+	t_env	*en;
+
+	if (!env || !*env || !arg)
+		return ;
+	en = *env;
+	if (en && envcmp(en->en, arg))
+	{
+		tmp = en;
+		en = tmp->next;
+		delete_env(tmp);
+	}
+	while (en->next && !envcmp(en->next->en, arg))
+		en = en->next;
+	if (en->next)
+	{
+		tmp = en->next;
+		en->next = tmp->next;
+		delete_env(tmp);
+	}
+}
+
+int	unset(t_env **env, char **args)
+{
+	int		i;
+	int		err;
+
+	i = 0;
+	err = 0;
+	if (!env || !args || !args[0])
+		return (0);
+	while (args[i])
+	{
+		err += (!is_valid_ident_unset(args[i]));
+		if (is_valid_ident_unset(args[i]))
+			search_and_destroy(env, args[i]);
+		else
+		{
+			ft_putstr("inavlid identifier ");
+			ft_putstr(args[i]);
+			ft_putstr("\n");
+		}
+		i++;
+	}
+	return (err > 0);
+}
