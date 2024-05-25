@@ -34,6 +34,13 @@ void	*su_malloc(int size, t_gc **gc)
 	void	*ptr;
 	t_gc	*g;
 
+	if (!gc)
+	{
+		ptr = malloc(size);
+		if (!ptr)
+			return (0);
+		return (ptr);
+	}
 	ptr = malloc(size);
 	if (!ptr)
 		return (clean_all_memory(gc), (void *)NULL);

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 18:56:50 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/24 16:39:11 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,8 @@ typedef struct gc
 # include "parser/parser.h"
 # include "env_ops/env_ops.h"
 # include "builtins/builtins.h"
+# include "env_ops/env_ops.h"
+# include "expanding/exanding.h"
 #include <unistd.h>
 #include <dirent.h>
 #include <stdlib.h>

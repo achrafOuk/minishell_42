@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/19 19:09:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/24 12:30:38 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/25 12:45:53 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ char	*clean_text(char *expression, t_gc **gc)
 	if (expression && expression[0] == '"')
 	{
 		result = ft_substr(expression, 1, ft_strlen(expression) - 1, gc);
-		free(expression);
 		return (result);
 	}
 	return (expression);
@@ -70,7 +69,7 @@ int	is_expandable(char *expression, int index)
 	return (quate != '\'');
 }
 
-char	*resplace_expading(char *exp, int isHereDoc, t_gc **gc)
+char	*resplace_expading(char *exp, int isHereDoc, t_gc **gc, t_env **env)
 {
 	t_exanding	val;
 
@@ -86,7 +85,9 @@ char	*resplace_expading(char *exp, int isHereDoc, t_gc **gc)
 				val.result = ft_strjoin(val.result, val.substr, gc);
 				val.end = find_end_of_expanding(exp, val.i + 1);
 				val.expand = ft_substr(exp, val.i + 1, val.end - val.i, gc);
-				val.expand = replace_value(val.expand);
+				val.expand = find_env_val(env, val.expand, gc);
+				if ((int)val.expand <= 2)
+					return (val.expand);
 				val.result = ft_strjoin(val.result, val.expand, gc);
 				val.start = val.end + 1;
 				val.end = -1;

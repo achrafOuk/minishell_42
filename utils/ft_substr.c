@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/03 17:59:27 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/24 12:27:21 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/25 13:02:24 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ char	*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc)
 		return (ft_strdup("", gc));
 	if (start + len > s_len)
 		return (ft_strdup(s + start, gc));
-	substr = malloc(sizeof(char) * (len + 1));
+	substr = su_malloc(sizeof(char) * (len + 1), gc);
 	if (substr == NULL)
 		return (NULL);
 	i = start;

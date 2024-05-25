@@ -1,10 +1,10 @@
 #include "minishell_utils.h"
 
-void    ft_swap(char **s1, char **s2)
+void	ft_swap(char **s1, char **s2)
 {
-    char    *temp;
+	char	*temp;
 
-    temp = *s1;
-    *s1 = *s2;
-    *s2 = temp;
+	temp = *s1;
+	*s1 = *s2;
+	*s2 = temp;
 }

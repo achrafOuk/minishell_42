@@ -134,12 +134,11 @@ int	main(int argc, char **argv, char **env)
 	t_cmd	*cmds;
 	t_gc	*garb;
 
-	msg = "aoukouho@minishell$ ";
-	exp = dup_env(env);
-	re_order(exp);
-	env_print(&exp);
-	input = readline(msg);
 	garb = NULL;
+	msg = "aoukouho@minishell$ ";
+	exp = dup_env(env, &garb);
+	re_order(&exp);
+	input = readline(msg);
 	atexit(f);
 	while (input)
 	{
@@ -155,18 +154,26 @@ int	main(int argc, char **argv, char **env)
 				else
 				{
 					cmds = parse_tokens(&tokens, &garb);
-					show_cmds(cmds);
-					fill_tree(&tree, cmds, &garb);
-					draw_tree_hor(tree);
+					int i = 0;
+					while (cmds->str && cmds->str[i])
+					{
+						if (is_contain('$' ,cmds->str[i]))
+							printf("%s" ,resplace_expading(cmds->str[i], 0, &garb, &exp));
+						else
+							export_func(&exp, cmds->str, &garb);
+						i++;
+					}
+					// fill_tree(&tree, cmds, &garb);
+					// draw_tree_hor(tree);
 					printf("\n");
 				}
 			}
 		}
 		else
 			(write(2, "syntax error\n", 14));
-		clean_all_memory(&garb);
 		free(input);
 		input = readline(msg);
 	}
+	clean_all_memory(&garb);
 	return 0;
 }

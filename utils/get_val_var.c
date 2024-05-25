@@ -1,6 +1,6 @@
 #include "minishell_utils.h"
 
-char	*get_var(char *str)
+char	*get_var(char *str, t_gc **gc)
 {
 	int		i;
 	char	*var;
@@ -12,7 +12,7 @@ char	*get_var(char *str)
 		i++;
 	if (i == 0)
 		return (0);
-	var = malloc(i + 1);
+	var = su_malloc(i + 1, gc);
 	if (!var)
 		return (0);
 	i = 0;
@@ -25,7 +25,7 @@ char	*get_var(char *str)
 	return (var);
 }
 
-char	*get_val(char *str)
+char	*get_val(char *str, t_gc **gc)
 {
 	int		i;
 	int		g;
@@ -42,7 +42,7 @@ char	*get_val(char *str)
 		g++;
 	if (g == 0)
 		return (0);
-	val = malloc(g + 1);
+	val = su_malloc(g + 1, gc);
 	if (!val)
 		return (0);
 	g = 0;
@@ -55,11 +55,11 @@ char	*get_val(char *str)
 	return (val);
 }
 
-t_val_var	env_pair(char *env_line)
+t_val_var	env_pair(char *env_line, t_gc **gc)
 {
 	t_val_var	pair;
 
-	pair.var = get_var(env_line);
-	pair.val = get_val(env_line);
+	pair.var = get_var(env_line, gc);
+	pair.val = get_val(env_line, gc);
 	return (pair);
 }

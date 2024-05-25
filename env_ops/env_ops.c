@@ -19,7 +19,7 @@ int	env_print(t_env **env)
 	return (1);
 }
 
-int	export_print(t_env **env)
+int	export_print(t_env **env, t_gc **gc)
 {
 	t_env		*en;
 	t_val_var	pair;
@@ -30,7 +30,7 @@ int	export_print(t_env **env)
 	re_order(&en);
 	while (en)
 	{
-		pair = env_pair(en->en);
+		pair = env_pair(en->en, gc);
 		if (ft_strlen(en->en))
 		{
 			ft_putstr("declare -x ");
@@ -48,7 +48,7 @@ int	export_print(t_env **env)
 	return (1);
 }
 
-t_env	*dup_env(char **env)
+t_env	*dup_env(char **env, t_gc **gc)
 {
 	int		i;
 	t_env	*res;
@@ -59,7 +59,7 @@ t_env	*dup_env(char **env)
 		return (0);
 	while (env[i])
 	{
-		lst_add_back_env(&res, create_env(env[i]));
+		lst_add_back_env(&res, create_env(env[i], gc));
 		i++;
 	}
 	return (res);
@@ -77,7 +77,6 @@ void	search_and_destroy(t_env **env, char *arg)
 	{
 		tmp = en;
 		en = tmp->next;
-		delete_env(tmp);
 	}
 	while (en->next && !envcmp(en->next->en, arg))
 		en = en->next;
@@ -85,7 +84,6 @@ void	search_and_destroy(t_env **env, char *arg)
 	{
 		tmp = en->next;
 		en->next = tmp->next;
-		delete_env(tmp);
 	}
 }
 

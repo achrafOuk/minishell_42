@@ -2,21 +2,6 @@
 
 char	*ft_strjoin(char *s1, char *s2, t_gc **gc)
 {
-	if (s1 && *s1 && (freed == 1 || freed == 3))
-	{
-		free(*s1);
-		*s1 = NULL;
-	}
-	if (s2 && *s2 && (freed > 1))
-	{
-		free(*s2);
-		*s2 = NULL;
-	}
-	return (NULL);
-}
-
-char	*ft_strjoin(char *s1, char *s2, t_gc **gc)
-{
 	char	*res;
 	int		i;
 	int		j;

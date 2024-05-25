@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:42:03 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/23 11:22:49 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/25 12:56:43 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,27 +26,27 @@ t_env	*get_last_node_env(t_env **head)
 	return (node);
 }
 
-t_env	*create_env(char *str)
+t_env	*create_env(char *str, t_gc **gc)
 {
 	t_env	*node;
 
-	node = malloc(sizeof(struct s_env));
+	node = su_malloc(sizeof(struct s_env), gc);
 	if (!node || !str)
 		return (0);
-	node->en = ft_strdup(str);
+	node->en = ft_strdup(str, gc);
 	node->next = NULL;
 	return (node);
 }
 
-t_env	*create_env_pair(t_val_var pair)
+t_env	*create_env_pair(t_val_var pair, t_gc **gc)
 {
 	t_env	*node;
 
-	node = malloc(sizeof(struct s_env));
+	node = su_malloc(sizeof(struct s_env), gc);
 	if (!node)
 		return (0);
-	node->en = ft_strjoin(pair.var, "=", 1);
-	node->en = ft_strjoin(node->en, pair.val, 3);
+	node->en = ft_strjoin(pair.var, "=", gc);
+	node->en = ft_strjoin(node->en, pair.val, gc);
 	node->next = NULL;
 	return (node);
 }
@@ -64,14 +64,4 @@ void	lst_add_back_env(t_env **head, t_env *new_node)
 	}
 	node = get_last_node_env(head);
 	node->next = new_node;
-}
-
-void	delete_env(t_env *env)
-{
-	if (env)
-	{
-		free(env->en);
-		free(env);
-	}
-	env = NULL;
 }
