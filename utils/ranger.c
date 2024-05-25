@@ -2,7 +2,6 @@
 
 void	re_order(t_env **env)
 {
-	int		i;
 	int		swaped;
 	t_env	*en;
 	t_env	*tmp;

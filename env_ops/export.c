@@ -30,7 +30,6 @@ int	find_and_replace_env(t_env **env, char *to_find, char *replace, int mode, t_
 
 char	*find_env_val(t_env **env, char *to_find, t_gc **gc)
 {
-	int		i;
 	char	*res;
 	t_env	*en;
 	char	*val;

@@ -6,17 +6,12 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/23 15:18:14 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/24 12:35:21 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/25 14:58:12 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 #include "exanding.h"
-
-char	*replace_value(char *expading)
-{
-	return ("random_value");
-}
 
 void	init_expanding_data(t_exanding *t_expand)
 {
