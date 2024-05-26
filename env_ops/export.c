@@ -35,7 +35,7 @@ char	*find_env_val(t_env **env, char *to_find, t_gc **gc)
 	char	*val;
 
 	val = NULL;
-	res = NOT_FOUND;
+	res = NULL;
 	if (!env || !*env || !to_find)
 		return (res);
 	en = *env;
@@ -43,12 +43,12 @@ char	*find_env_val(t_env **env, char *to_find, t_gc **gc)
 		en = en->next;
 	if (en && envcmp(en->en, to_find))
 	{
-		res = FOUND_NO_VAL;
+		res = NULL;
 		if (is_contain('=' ,en->en))
 		{
 			val = get_val(en->en, gc);
 			if (!ft_strlen(val))
-				res = FOUND_EMPTY;
+				res = NULL;
 			else
 				res = val;
 		}
