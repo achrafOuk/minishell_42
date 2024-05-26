@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/19 19:09:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/25 12:45:53 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/26 12:46:08 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,6 +66,8 @@ int	is_expandable(char *expression, int index)
 			i++;
 		i++;
 	}
+	if (expression[i] != quate && quate != '\'')
+		quate = ' ';
 	return (quate != '\'');
 }
 
@@ -86,8 +88,7 @@ char	*resplace_expading(char *exp, int isHereDoc, t_gc **gc, t_env **env)
 				val.end = find_end_of_expanding(exp, val.i + 1);
 				val.expand = ft_substr(exp, val.i + 1, val.end - val.i, gc);
 				val.expand = find_env_val(env, val.expand, gc);
-				if ((int)val.expand <= 2)
-					return (val.expand);
+				//if ((int)val.expand <= 2) return (val.expand);
 				val.result = ft_strjoin(val.result, val.expand, gc);
 				val.start = val.end + 1;
 				val.end = -1;

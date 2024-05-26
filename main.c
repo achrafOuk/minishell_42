@@ -1,3 +1,4 @@
+#include "expanding/exanding.h"
 #include "minishell.h"
 
 void	show_tree(t_tree *tree, int level)
@@ -157,10 +158,15 @@ int	main(int argc, char **argv, char **env)
 					int i = 0;
 					while (cmds->str && cmds->str[i])
 					{
-						if (is_contain('$' ,cmds->str[i]))
-							printf("%s" ,resplace_expading(cmds->str[i], 0, &garb, &exp));
+						cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
+						cmds->str[i] = remove_quotes(cmds->str[i], &garb);
+						printf("result: %s\n",cmds->str[i]);
+						/*if (is_contain('$' ,cmds->str[i]))
+						{
+						    //remove_quotes(cmds->str[i], &garb);
+						}
 						else
-							export_func(&exp, cmds->str, &garb);
+							export_func(&exp, cmds->str, &garb);*/
 						i++;
 					}
 					// fill_tree(&tree, cmds, &garb);
