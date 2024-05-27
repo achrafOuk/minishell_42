@@ -6,21 +6,14 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:09 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 15:29:29 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/27 17:31:36 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-int	print_env(char **env)
+int	print_env(t_env **env)
 {
-	int	i;
-
-	i = 0;
-	while (env && env[i])
-	{
-		printf("%s\n", env[i]);
-		i++;
-	}
+	env_print(env);
 	return (0);
 }

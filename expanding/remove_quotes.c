@@ -6,59 +6,51 @@
 /*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/25 15:06:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/25 21:26:23 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/27 20:43:12 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-int is_quote(char   c)
+void	flag_range(int *arr, int len, int start, int end)
 {
-    return (c == '"' || c == '\'');
+	int	i;
+
+	i = start + 1;
+	while (i < len && i < end)
+	{
+		arr[i] = 1;
+		i++;
+	}
 }
 
-void    flag_range(int *arr,int len, int start, int end)
+int	*is_inside_quote(char *input, t_gc **gc, int len)
 {
-    int i;
+	int		i;
+	int		start;
+	int		end;
+	int		*flags;
+	char	quote;
 
-    i = start + 1;
-    while(i < len && i < end)
-    {
-        arr[i] = 1;
-        i++;
-    }
-}
-
-int *is_inside_quote(char    *input, t_gc **gc, int len)
-{
-    int     i;
-    int     start;
-    int     end;
-    char    quote;
-    int     *flags;
-
-    i = 0;
-    start = 0;
-    end = 0;
-    quote = ' ';
-    flags = ft_calloc(len, sizeof(int), gc);
-    while (flags && input[i])
-    {
-        start = i;
-        while (input[start] && !is_quote(input[start]))
-            start++;
-        if (input[start] != '\0')
-        {
-            end = start + 1;
-            quote = input[start];
-            while (input[end] && input[end] != quote)
-                end++;
-            i = end;
-            flag_range(flags ,len, start, end);
-        }
-        i++;
-    }
-    return (flags);
+	(1) && (i = 0, start = 0, end = 0, quote = ' ');
+	flags = ft_calloc(len, sizeof(int), gc);
+	while (flags && input[i])
+	{
+		start = i;
+		while (input[start] && !is_quote(input[start]))
+			start++;
+		if (input[start] != '\0')
+		{
+			end = start + 1;
+			quote = input[start];
+			while (input[end] && input[end] != quote)
+				end++;
+			i = end;
+			flag_range(flags, len, start, end);
+		}
+		i++;
+	}
+	return (flags);
 }
 
 int	count_reminders(char	*input, int	*arr)
@@ -79,7 +71,7 @@ int	count_reminders(char	*input, int	*arr)
 	return (result);
 }
 
-void	fill_result(char	*result,char	*input, int	*arr)
+void	fill_result(char	*result, char	*input, int	*arr)
 {
 	int	i;
 	int	j;
@@ -98,7 +90,7 @@ void	fill_result(char	*result,char	*input, int	*arr)
 	}
 }
 
-char	*remove_quotes(char	*str,t_gc **gc)
+char	*remove_quotes(char	*str, t_gc **gc)
 {
 	int		*flags;
 	char	*result;
@@ -110,7 +102,8 @@ char	*remove_quotes(char	*str,t_gc **gc)
 		return (result);
 	str_len = ft_strlen(str);
 	flags = is_inside_quote(str, gc, ft_strlen(str));
-	count_elm =	count_reminders(str, flags);
+	count_elm = count_reminders(str, flags);
+	count_elm = count_reminders(str, flags);
 	result = ft_calloc(str_len - count_elm + 1, sizeof(str), gc);
 	fill_result(result, str, flags);
 	return (result);
