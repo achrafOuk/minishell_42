@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/19 19:09:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/26 16:00:46 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/27 12:40:37 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,10 +64,12 @@ int	is_expandable(char *expression, int index)
 		quate = expression[i++];
 		while (i < index && expression[i] != quate)
 			i++;
+		if (expression[i] == quate)
+			quate = ' ';
 		i++;
 	}
-	if (expression[i] != quate && quate != '\'')
-		quate = ' ';
+	//printf("expression :%c\n", expression[i]);
+	// if (expression[i] != quate && quate != '\'') quate = ' ';
 	return (quate != '\'');
 }
 

@@ -165,7 +165,7 @@ int	main(int argc, char **argv, char **env)
 					int i = 0;
 					while (cmds->str && cmds->str[i])
 					{
-						cmds->str[i] = resplace_expading(cmds->str[i], 1, &garb, &exp);
+						cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
 						cmds->str[i] = remove_quotes(cmds->str[i], &garb);
 						printf("%s ",cmds->str[i]);
 						/*if (is_contain('$' ,cmds->str[i]))
