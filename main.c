@@ -1,3 +1,4 @@
+#include "expanding/exanding.h"
 #include "minishell.h"
 
 void	show_tree(t_tree *tree, int level)
@@ -23,6 +24,11 @@ void print_list(t_token *tokens)
 		printf("%s %d\n", tokens->str, tokens->index);
 		tokens = tokens->next;
 	}
+}
+
+void	free_array()
+{
+    system("leaks a.out");
 }
 
 void	show_cmds(t_cmd *cmds)
@@ -142,6 +148,8 @@ int	main(int argc, char **argv, char **env)
 	atexit(f);
 	while (input)
 	{
+		//printf("%d\n", ft_strlen(NULL));
+		//return 0;
 		add_history(input);
 		tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
@@ -157,14 +165,19 @@ int	main(int argc, char **argv, char **env)
 					int i = 0;
 					while (cmds->str && cmds->str[i])
 					{
-						if (is_contain('$' ,cmds->str[i]))
-							printf("%s" ,resplace_expading(cmds->str[i], 0, &garb, &exp));
+						cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
+						cmds->str[i] = remove_quotes(cmds->str[i], &garb);
+						printf("%s ",cmds->str[i]);
+						/*if (is_contain('$' ,cmds->str[i]))
+						{
+						    //remove_quotes(cmds->str[i], &garb);
+						}
 						else
-							export_func(&exp, cmds->str, &garb);
+							export_func(&exp, cmds->str, &garb);*/
 						i++;
 					}
-					// fill_tree(&tree, cmds, &garb);
-					// draw_tree_hor(tree);
+					fill_tree(&tree, cmds, &garb);
+					draw_tree_hor(tree);
 					printf("\n");
 				}
 			}

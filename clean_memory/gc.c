@@ -43,10 +43,10 @@ void	*su_malloc(int size, t_gc **gc)
 	}
 	ptr = malloc(size);
 	if (!ptr)
-		return (clean_all_memory(gc), (void *)NULL);
+		return (clean_all_memory(gc), (void *) NULL);
 	g = malloc(sizeof(struct gc));
 	if (!g)
-		return (clean_all_memory(gc), (void *)NULL);
+		return (clean_all_memory(gc), (void *) NULL);
 	g->ptr = ptr;
 	g->next = 0;
 	lst_add_back_gc(gc, g);

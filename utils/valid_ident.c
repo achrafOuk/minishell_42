@@ -12,9 +12,9 @@ int	is_valid_ident(char *str)
 	while (str[i] && (str[i] != '=' && str[i] != '+'))
 	{
 		if (!((str[i] >= '0' && str[i] <= '9')
-			|| (str[i] >= 'a' && str[i] <= 'z')
-			|| (str[i] >= 'A' && str[i] <= 'Z')
-			|| (str[i] == '=' || str[i] == '_')))
+				|| (str[i] >= 'a' && str[i] <= 'z')
+				|| (str[i] >= 'A' && str[i] <= 'Z')
+				|| (str[i] == '=' || str[i] == '_')))
 			return (0);
 		i++;
 	}
@@ -40,9 +40,9 @@ int	is_valid_ident_unset(char *str)
 	while (str[i])
 	{
 		if (!((str[i] >= '0' && str[i] <= '9')
-			|| (str[i] >= 'a' && str[i] <= 'z')
-			|| (str[i] >= 'A' && str[i] <= 'Z')
-			|| str[i] == '_'))
+				|| (str[i] >= 'a' && str[i] <= 'z')
+				|| (str[i] >= 'A' && str[i] <= 'Z')
+				|| str[i] == '_'))
 			return (0);
 		i++;
 	}

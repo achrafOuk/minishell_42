@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 18:54:07 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/27 18:15:26 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,15 +17,16 @@
 # include <stdio.h>
 # include <dirent.h>
 # include <stdlib.h>
+# include "../minishell.h"
 
 typedef struct s_num
 {
-	unsigned long long	num;
+	long long	num;
 	int			is_flow;
 }	t_num;
 
 int	echo(char **input);
-int	print_env(char **env);
+int	print_env(t_env **env);
 int	pwd(void);
-int	cd(char	*path);
+int	cd(char *path, t_env	**env, t_gc **gc);
 #endif
