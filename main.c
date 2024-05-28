@@ -145,6 +145,8 @@ int	main(int argc, char **argv, char **env)
 	exp = dup_env(env, &garb);
 	re_order(&exp);
 	input = readline(msg);
+	(void)argc;
+	(void)argv;
 	atexit(f);
 	while (input)
 	{
