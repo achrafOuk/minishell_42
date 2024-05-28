@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 16:07:45 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 19:03:11 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/28 15:11:10 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,8 +23,14 @@ typedef struct s_tree
 	struct s_tree	*left;
 }	t_tree;
 
+typedef struct s_tree_data
+{
+	t_tree	**tree;
+	t_gc	**gc;
+}	t_tree_data;
+
 t_tree	*create_node(t_cmd *token, t_gc **gc);
 t_tree	*insert(t_tree *tree, t_cmd *token, t_gc **gc);
 void	fill_tree(t_tree **tree, t_cmd *tokens, t_gc **gc);
-void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type, t_gc **gc);
+void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type);
 #endif

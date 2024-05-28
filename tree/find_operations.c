@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 16:14:02 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 18:58:32 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/28 15:10:01 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static int	check_token_type(t_cmd *token, int is_logical_op)
 	return (token->type == PIPE);
 }
 
-void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type, t_gc **gc)
+void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type)
 {
 	int	paratesis_n;
 
@@ -38,8 +38,8 @@ void	find_operation(t_tree **tree, t_cmd *token, int in_pars, int type, t_gc **g
 			if ((!paratesis_n && !in_pars) || (paratesis_n == 1 && in_pars))
 			{
 				token->is_visited = 1;
-				*tree = insert(*tree, token, gc);
-				if (!*tree)
+				*data.tree = insert(*data.tree, token, data.gc);
+				if (!*data.tree)
 					return ;
 			}
 		}

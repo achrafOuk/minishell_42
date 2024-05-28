@@ -176,8 +176,8 @@ int	main(int argc, char **argv, char **env)
 							export_func(&exp, cmds->str, &garb);*/
 						i++;
 					}
-					// fill_tree(&tree, cmds, &garb);
-					// draw_tree_hor(tree);
+					fill_tree(&tree, cmds, &garb);
+					draw_tree_hor(tree);
 					printf("\n");
 				}
 			}
