@@ -11,8 +11,7 @@ t_env	*dup_env(char **env, t_gc **gc);
 int		env_print(t_env **env);
 int		export_print(t_env **env, t_gc **gc);
 
-int		find_and_replace_env(t_env **env, char *to_find,
-			char *replace, t_gc **gc);
+int		find_and_replace_env(t_env **env, char *to_find, char *replace, t_gc **gc);
 char	*find_env_val(t_env **env, char *to_find, t_gc **gc);
 int		export_func(t_env **env, char **args, t_gc **gc);
 

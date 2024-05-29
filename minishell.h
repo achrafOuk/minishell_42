@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/24 16:39:11 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/29 11:51:26 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,6 +30,30 @@ typedef struct gc
 	void		*ptr;
 	struct gc	*next;
 }	t_gc;
+
+enum e_types
+{
+	WORD = 0,
+	OUT_RID = 2,
+	IN_RID = 3,
+	HERE_DOC = 4,
+	APPEND = 5,
+	PIPE = 6,
+	OR = 7,
+	AND = 8,
+	CLOSED_BRAC = 9,
+	OPEN_BRAC = 10
+};
+
+typedef struct s_token
+{
+	char			*str;
+	enum e_types	type;
+	int				index;
+	int				is_visited;
+	struct s_token	*next;
+	struct s_token	*prev;
+}	t_token;
 
 # include "tokenizer/tokenizer.h"
 # include "utils/minishell_utils.h"

@@ -1,30 +1,6 @@
 #ifndef TOKENIZER_H
 # define TOKENIZER_H
 
-enum e_types
-{
-	WORD = 0,
-	OUT_RID = 2,
-	IN_RID = 3,
-	HERE_DOC = 4,
-	APPEND = 5,
-	PIPE = 6,
-	OR = 7,
-	AND = 8,
-	CLOSED_BRAC = 9,
-	OPEN_BRAC = 10
-};
-
-typedef struct s_token
-{
-	char			*str;
-	enum e_types	type;
-	int				index;
-	int				is_visited;
-	struct s_token	*next;
-	struct s_token	*prev;
-}	t_token;
-
 # include "../minishell.h"
 
 char	**js_split(char *str, char *sep, t_gc **gc);
