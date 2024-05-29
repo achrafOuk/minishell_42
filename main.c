@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/05/29 17:12:51 by aoukouho         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "expanding/exanding.h"
 #include "minishell.h"
 
@@ -128,7 +140,7 @@ void draw_tree_hor(t_tree *tree)
 }
 void	f()
 {
-	system("leaks a.out");
+	system("leaks minishell");
 }
 int	main(int argc, char **argv, char **env)
 {
@@ -169,17 +181,13 @@ int	main(int argc, char **argv, char **env)
 					{
 						cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
 						cmds->str[i] = remove_quotes(cmds->str[i], &garb);
-						printf("%s ",cmds->str[i]);
-						/*if (is_contain('$' ,cmds->str[i]))
-						{
-						    //remove_quotes(cmds->str[i], &garb);
-						}
-						else
-							export_func(&exp, cmds->str, &garb);*/
 						i++;
 					}
+					printf("-------------------\n");
 					fill_tree(&tree, cmds, &garb);
 					draw_tree_hor(tree);
+					printf("-------------------\n");
+					//travel_tree(tree,&exp,&garb, 0);
 					printf("\n");
 				}
 			}

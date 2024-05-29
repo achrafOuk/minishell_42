@@ -6,12 +6,20 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/24 16:39:11 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/29 16:40:30 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
+
+# include <unistd.h>
+# include <dirent.h>
+# include <stdlib.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+# include <signal.h>
+# include <stdio.h>
 
 typedef	struct s_env
 {
@@ -25,10 +33,10 @@ typedef	struct s_val_var
 	char	*var;
 }	t_val_var;
 
-typedef struct gc
+typedef struct s_gc
 {
 	void		*ptr;
-	struct gc	*next;
+	struct s_gc	*next;
 }	t_gc;
 
 # include "tokenizer/tokenizer.h"
@@ -41,13 +49,5 @@ typedef struct gc
 # include "builtins/builtins.h"
 # include "env_ops/env_ops.h"
 # include "expanding/exanding.h"
-#include <unistd.h>
-#include <dirent.h>
-#include <stdlib.h>
-# include <readline/readline.h>
-# include <readline/history.h>
-# include <signal.h>
-# include <stdio.h>
-
+# include "execution/execution.h"
 #endif
-

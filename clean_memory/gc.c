@@ -44,7 +44,7 @@ void	*su_malloc(int size, t_gc **gc)
 	ptr = malloc(size);
 	if (!ptr)
 		return (clean_all_memory(gc), (void *) NULL);
-	g = malloc(sizeof(struct gc));
+	g = malloc(sizeof(t_gc));
 	if (!g)
 		return (clean_all_memory(gc), (void *) NULL);
 	g->ptr = ptr;

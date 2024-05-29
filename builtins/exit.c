@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 18:31:16 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 18:51:34 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/29 14:01:19 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,17 +65,22 @@ t_num	ft_atoi(const char *str)
 	return ((t_num){res.num * sign, res.is_flow});
 }
 
-void	ft_exit(char *input)
+void	ft_exit(char **input)
 {
 	t_num			result;
 	unsigned char	exit_input;
 
-	if (!is_valid_string(input))
+	if (input[1] != NULL)
+	{
+		ft_error("exit: too many algorithms\n");
+		exit(255);
+	}
+	if (!is_valid_string(*input))
 	{
 		ft_error("exit: not a valid number\n");
 		exit(255);
 	}
-	result = ft_atoi(input);
+	result = ft_atoi(*input);
 	if (result.is_flow)
 	{
 		ft_error("numeric argument required\n");

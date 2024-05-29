@@ -28,6 +28,6 @@ int			is_valid_ident_unset(char *str);
 int			ft_isdigit(int c);
 int			ft_isalpha(int c);
 void		*ft_calloc(size_t count, size_t size, t_gc **gc);
-
-
+int		ft_strcmp(const char *s1, const char *s2);
+char		**ft_split(char  *s, char c, t_gc **gc);
 #endif
