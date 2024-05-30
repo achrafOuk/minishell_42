@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/29 17:08:55 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/05/30 14:45:25 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,12 +26,11 @@ int	is_builtin(t_cmd	*cmd)
 	builtins[5] = "export";
 	builtins[6] = "unset";
 	builtins[7] = NULL;
-	i = 0;
-	while (i < 7)
+	i = -1;
+	while (++i < 7)
 	{
 		if (!ft_strcmp(cmd->str[0],builtins[i]))
 			return (1);
-		i++;
 	}
 	return (0);
 }
@@ -43,6 +42,8 @@ t_cmd	*get_cmd_path(t_cmd	*cmd, t_env **env, t_gc **gc)
 	char	*cmd_path;
 	char	**paths;
 
+	if (cmd->str && !ft_strlen(cmd->str[0]))
+		return (cmd);
 	path = find_env_val(env, "PATH", gc);
 	paths = ft_split(path,':', gc);
 	i = -1;

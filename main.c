@@ -138,10 +138,8 @@ void draw_tree_hor(t_tree *tree)
     //initial depth is 0
     draw_tree_hor2(tree, 0, path, 0);
 }
-void	f()
-{
-	system("leaks minishell");
-}
+
+
 int	main(int argc, char **argv, char **env)
 {
 	char	*msg;
@@ -150,6 +148,7 @@ int	main(int argc, char **argv, char **env)
 	t_tree	*tree;
 	t_env	*exp;
 	t_cmd	*cmds;
+	t_cmd	*tmp;
 	t_gc	*garb;
 
 	garb = NULL;
@@ -159,11 +158,9 @@ int	main(int argc, char **argv, char **env)
 	input = readline(msg);
 	(void)argc;
 	(void)argv;
-	atexit(f);
+	/* atexit(f); */
 	while (input)
 	{
-		//printf("%d\n", ft_strlen(NULL));
-		//return 0;
 		add_history(input);
 		tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
@@ -176,19 +173,27 @@ int	main(int argc, char **argv, char **env)
 				else
 				{
 					cmds = parse_tokens(&tokens, &garb);
-					int i = 0;
-					while (cmds->str && cmds->str[i])
+					tmp = cmds;
+					while (cmds)
 					{
-						cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
-						cmds->str[i] = remove_quotes(cmds->str[i], &garb);
-						i++;
+						int i = 0;
+						while (cmds->str && cmds->str[i])
+						{
+							cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
+							cmds->str[i] = remove_quotes(cmds->str[i], &garb);
+							//printf("cmd: %s\n", cmds->str[i]);
+							i++;
+						}
+						//printf("------------------\n");
+						cmds = cmds->next;
 					}
-					printf("-------------------\n");
-					fill_tree(&tree, cmds, &garb);
-					draw_tree_hor(tree);
-					printf("-------------------\n");
-					//travel_tree(tree,&exp,&garb, 0);
-					printf("\n");
+					/* //printf("\n-------------------\n"); */
+					fill_tree(&tree, tmp, &garb); 
+					/* //draw_tree_hor(tree); */
+					/* draw_tree_hor(tree); */
+					/* //printf("\n-------------------\n"); */
+					printf("%d\n", travel_tree(tree,&exp,&garb, 0));
+					/* //printf("\n"); */
 				}
 			}
 		}
