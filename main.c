@@ -126,10 +126,22 @@ void draw_tree_hor(t_tree *tree)
     //initial depth is 0
     draw_tree_hor2(tree, 0, path, 0);
 }
-void	f()
-{
-	system("leaks minishell");
+void sig_handler(int status) {
+	(void)status;
+    rl_redisplay();
+    printf("\n");
+    rl_on_new_line();
+    rl_replace_line("", 0);
+    rl_redisplay();
 }
+
+void	sigq_handler(int s)
+{
+	(void)s;
+	rl_replace_line("", 0);
+	rl_redisplay();
+}
+
 int	main(int argc, char **argv, char **env)
 {
 	char	*msg;
@@ -144,11 +156,12 @@ int	main(int argc, char **argv, char **env)
 	garb = NULL;
 	msg = "aoukouho@minishell$ ";
 	exp = dup_env(env, &garb);
-	re_order(&exp);
+	rl_catch_signals = 0;
+	signal(SIGINT, sig_handler);
+	signal(SIGQUIT, sigq_handler);
 	input = readline(msg);
 	(void)argc;
 	(void)argv;
-	//atexit(f);
 	while (input)
 	{
 		add_history(input);
@@ -159,7 +172,7 @@ int	main(int argc, char **argv, char **env)
 			if (tokens)
 			{
 				if (is_syntax_error(&tokens))
-					(write(2, "syntax error\n", 14));
+					(write(2, "syntax error\n", 14), rl_replace_line("", 0));
 				else
 				{
 					cmds = parse_tokens(&tokens, &garb);
@@ -172,14 +185,13 @@ int	main(int argc, char **argv, char **env)
 							cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
 							cmds->str[i] = remove_spaces(cmds->str[i], &garb);
 							cmds->str[i] = remove_quotes(cmds->str[i], &garb);
-							printf("%s|", cmds->str[i]);
 							i++;
 						}
 						cmds = cmds->next;
 					}
 					cmds = cmds_t;
 					fill_tree(&tree, cmds, &garb);
-					// draw_tree_hor(tree);
+					draw_tree_hor(tree);
 					printf("\n");
 				}
 			}
