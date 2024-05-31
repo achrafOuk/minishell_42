@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/29 16:43:15 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/05/31 10:46:59 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,4 +74,3 @@ typedef struct s_token
 # include <stdio.h>
 
 #endif
-

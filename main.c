@@ -187,11 +187,22 @@ int	main(int argc, char **argv, char **env)
 							cmds->str[i] = remove_quotes(cmds->str[i], &garb);
 							i++;
 						}
+						if (cmds->str && !ft_strncmp(cmds->str[0], "export"))
+							export_func(&exp, cmds->str, &garb);
+						else if (cmds->str && !ft_strncmp(cmds->str[0], "unset"))
+							unset(&exp, cmds->str);
+						else
+						{
+							i = 0;
+							while (cmds->str && cmds->str[i])
+								printf("%s-", cmds->str[i++]);
+							printf("\n");
+						}
 						cmds = cmds->next;
 					}
 					cmds = cmds_t;
 					fill_tree(&tree, cmds, &garb);
-					draw_tree_hor(tree);
+					// draw_tree_hor(tree);
 					printf("\n");
 				}
 			}

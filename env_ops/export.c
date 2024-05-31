@@ -13,15 +13,13 @@ int	find_and_replace_env(t_env **env, char *to_find, char *replace, t_gc **gc)
 	{
 		if (is_valid_ident(replace) == 1
 			&& (!is_contain('=', en->en) + is_contain('=', replace)))
-		{
-			free(en->en);
 			en->en = ft_strdup(replace, gc);
-		}
 		else
 		{
 			if (!is_contain('=', en->en))
 				en->en = ft_strjoin(en->en, "=", gc);
-			en->en = ft_strjoin(en->en, get_val(replace, gc), gc);
+			if (ft_strlen(get_val(replace, gc)))
+				en->en = ft_strjoin(en->en, ft_strdup(get_val(replace, gc), gc), gc);
 		}
 		return (1);
 	}
@@ -63,8 +61,10 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 	int			err;
 	t_val_var	pair;
 
-	i = -1;
+	i = 0;
 	err = 0;
+	if (ft_2dlen(args) < 2)
+		export_print(env, gc);
 	while (args && args[++i])
 	{
 		pair = env_pair(args[i], gc);

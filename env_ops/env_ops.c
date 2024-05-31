@@ -92,7 +92,7 @@ int	unset(t_env **env, char **args)
 	int		i;
 	int		err;
 
-	i = 0;
+	i = 1;
 	err = 0;
 	if (!env || !args || !args[0])
 		return (0);
