@@ -6,11 +6,11 @@
 /*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 15:05:15 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/28 15:09:47 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/01 19:52:31 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tree.h"
+#include "../minishell.h"
 
 int	is_operation(t_cmd *token, int operation)
 {

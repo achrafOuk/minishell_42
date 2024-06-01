@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 int	ft_isdigit(int c)
 {

@@ -1,4 +1,4 @@
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 void	ft_putstr(char *str)
 {

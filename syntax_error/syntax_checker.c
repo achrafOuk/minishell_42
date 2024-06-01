@@ -1,6 +1,4 @@
-#include "syntax_error.h"
-
-#include "syntax_error.h"
+#include "../minishell.h"
 
 int	check_token(int tok, int next, int prev)
 {

@@ -6,11 +6,10 @@
 /*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/29 17:12:51 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/01 19:52:57 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "expanding/exanding.h"
 #include "minishell.h"
 
 void	show_tree(t_tree *tree, int level)
@@ -189,10 +188,12 @@ int	main(int argc, char **argv, char **env)
 					}
 					/* //printf("\n-------------------\n"); */
 					fill_tree(&tree, tmp, &garb); 
+					travel_tree(tree, &exp,&garb, 0);
+					draw_tree_hor(tree);
 					/* //draw_tree_hor(tree); */
-					/* draw_tree_hor(tree); */
+					/*  */
 					/* //printf("\n-------------------\n"); */
-					printf("%d\n", travel_tree(tree,&exp,&garb, 0));
+					//printf("%d\n", travel_tree(tree,&exp,&garb, 0));
 					/* //printf("\n"); */
 				}
 			}

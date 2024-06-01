@@ -6,12 +6,11 @@
 /*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/30 14:45:25 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/01 19:58:07 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-#include "../utils/minishell_utils.h"
 
 int	is_builtin(t_cmd	*cmd)
 {

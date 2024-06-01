@@ -10,9 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tokenizer.h"
-#include "../clean_memory/clean_memory.h"
-#include "../utils/minishell_utils.h"
+#include "../minishell.h"
 
 char	*double_this(char c, int *i, t_gc **gc)
 {

@@ -1,4 +1,4 @@
-#include "env_ops.h"
+#include "../minishell.h"
 
 int	find_and_replace_env(t_env **env, char *to_find, char *replace, t_gc **gc)
 {

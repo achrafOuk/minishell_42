@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 void	ft_error(char *msg)
 {

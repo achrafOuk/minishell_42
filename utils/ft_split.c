@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 static size_t	ft_count_words(char  *s, char c)
 {

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "env_ops.h"
+#include "../minishell.h"
 
 t_env	*get_last_node_env(t_env **head)
 {

@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 16:14:02 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/28 15:10:01 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/01 19:58:07 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tree.h"
+#include "../minishell.h"
 
 static int	check_token_type(t_cmd *token, int is_logical_op)
 {

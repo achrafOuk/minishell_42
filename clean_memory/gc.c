@@ -1,4 +1,4 @@
-#include "clean_memory.h"
+#include "../minishell.h"
 
 static t_gc	*get_last_node_gc(t_gc **head)
 {

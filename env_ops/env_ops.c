@@ -1,4 +1,4 @@
-#include "env_ops.h"
+#include "../minishell.h"
 
 int	env_print(t_env **env)
 {

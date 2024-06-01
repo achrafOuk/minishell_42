@@ -10,8 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tokenizer.h"
-#include "../clean_memory/clean_memory.h"
+#include "../minishell.h"
 
 t_token	*get_tokens(char *prompt, t_gc **gc)
 {

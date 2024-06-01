@@ -70,6 +70,8 @@ void	ft_exit(char **input)
 	t_num			result;
 	unsigned char	exit_input;
 
+	if (!input)
+		exit(0);
 	if (input[1] != NULL)
 	{
 		ft_error("exit: too many algorithms\n");

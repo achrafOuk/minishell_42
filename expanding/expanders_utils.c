@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "../minishell.h"
-#include "exanding.h"
 
 void	init_expanding_data(t_exanding *t_expand)
 {

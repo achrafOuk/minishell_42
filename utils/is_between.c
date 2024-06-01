@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "../minishell.h"
+
 int	is_between(int num1, int num2, int min, int max)
 {
 	if (num2 && num1)

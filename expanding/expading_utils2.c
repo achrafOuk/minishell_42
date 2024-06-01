@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "../minishell.h"
-#include "exanding.h"
 
 int	is_end_of_expression(char c)
 {
