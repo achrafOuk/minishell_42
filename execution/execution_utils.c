@@ -67,7 +67,7 @@ t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc)
 {
 	if (cmd == NULL)
 		return (cmd);
-	if (cmd->type != 0 || is_builtin(cmd))
+	if (cmd->type != WORD || is_builtin(cmd))
 		return (cmd);
 	else if (cmd->str && (cmd->str[0][0] == '.' || cmd->str[0][0] == '/'))
 		return (cmd);

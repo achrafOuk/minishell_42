@@ -138,7 +138,7 @@ void	clean_all_memory(t_gc **garb);
 typedef struct s_tree
 {
 	t_cmd			*token;
-	int			pipe;
+	int			*pipe;
 	struct s_tree	*right;
 	struct s_tree	*left;
 }	t_tree;
@@ -153,6 +153,7 @@ t_tree	*create_node(t_cmd *token, t_gc **gc);
 t_tree	*insert(t_tree *tree, t_cmd *token, t_gc **gc);
 void	fill_tree(t_tree **tree, t_cmd *tokens, t_gc **gc);
 void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type);
+//int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
 int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
 
 //  env-ops
@@ -211,6 +212,8 @@ int		is_quote(char c);
 
 //execution
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
-void	pipe_handler(t_tree *first, t_tree *second);
-
+void	pipe_handler(t_tree *first, t_tree *second, int fds[2]);
+void	run_single_cmd(t_cmd *cmd);
+void	first_child(t_cmd *cmd, int pipes[2]);
+void	second_child(t_cmd *cmd, int pipes[2]);
 #endif

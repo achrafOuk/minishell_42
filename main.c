@@ -160,7 +160,8 @@ int	main(int argc, char **argv, char **env)
 	/* atexit(f); */
 	while (input)
 	{
-		add_history(input);
+		if (input && ft_strcmp(input, "\n"))
+			add_history(input);
 		tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
 		{
@@ -189,7 +190,11 @@ int	main(int argc, char **argv, char **env)
 					/* //printf("\n-------------------\n"); */
 					fill_tree(&tree, tmp, &garb); 
 					travel_tree(tree, &exp,&garb, 0);
-					draw_tree_hor(tree);
+					if (tree && tree->token->type == WORD)
+						run_single_cmd(tree->token);
+					else 
+						draw_tree_hor(tree);
+					//draw_tree_hor(tree);
 					/* //draw_tree_hor(tree); */
 					/*  */
 					/* //printf("\n-------------------\n"); */

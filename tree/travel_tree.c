@@ -14,41 +14,51 @@
 #include "../minishell.h"
 #include <time.h>
 
-int	travel_right(t_tree	*tree, t_env **env, t_gc **gc, int	status)
+/*int	travel_right(t_tree	*tree, t_env **env, t_gc **gc, int	status)
 {
 	if (status != 0 && tree->token->type == OR)
 		status = travel_tree(tree->right,env, gc, !(status));
 	else if (status == 0 && tree->token->type == AND)
 		status = travel_tree(tree->right,env, gc, status);
-	else if (tree->token->type == PIPE)
+	return (status);
+}*/
+
+int	travel(t_tree	*tree, t_env **env, t_gc **gc, int status, int pipes[2])
+{
+	if (tree == NULL || status != 0)
+		return (close(pipes[0]), close(pipes[1]),status);
+	if (tree->token->type == PIPE)
 	{
-		if (status != 0)
-			status = 0;
-		status = travel_tree(tree->right,env, gc, status);
+		if (pipe(pipes) == -1)
+			return (1);
+		if (tree->left->token->type == PIPE)
+			travel(tree->left, env, gc,  status, pipes);
+		if (tree->right && tree->right->token->type == PIPE)
+			travel(tree->right, env, gc,  status, pipes);
+		if (tree->left->token->type == WORD && (tree->right && tree->right->token->type == WORD))
+			pipe_handler(tree->left, tree->right, pipes);
+		else if (tree->left->token->type == WORD && !tree->right)
+			first_child(tree->left->token, pipes);
+		(close(pipes[0]), close(pipes[1]));
 	}
 	return (status);
 }
 
+void	find_cmd(t_tree	*tree, t_env **env, t_gc **gc)
+{
+	if (!tree)
+		return ;
+	find_cmd(tree->left, env, gc);
+	tree->token = get_cmd(tree->token, env, gc);
+	find_cmd(tree->right, env, gc);
+}
+
 int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status)
 {
-	srand(time(NULL)); 
-	if (tree == NULL || status != 0)
-		return (status);
-	printf("travel:%d\n",tree->token->type == PIPE);
-	if (tree->token->type == PIPE)
-	{
-		pipe_handler(tree->right, tree->left);
-	}
-	status = travel_tree(tree->left,env, gc, status);
-	if (tree->token->type == WORD)
-	{
-		int r = 0;  
-		status = r;
-		tree->token = get_cmd(tree->token, env, gc);
-		printf("cmd:%s stauts:%d\n", tree->token->str[0], status);
-		return (status);
-	}
-	status = travel_right(tree, env, gc, status);
-	return (status);
+	int pipes[2];
+	find_cmd(tree, env, gc);
+	(void)status;
+	(void)pipes;
+	travel(tree, env, gc, status, pipes);
+	return (0);
 }
-	
