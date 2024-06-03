@@ -185,8 +185,8 @@ int	main(int argc, char **argv, char **env)
 						cmds = cmds->next;
 					}
 					fill_tree(&tree, tmp, &garb); 
+					draw_tree_hor(tree);
 					travel_tree(tree, &exp,&garb, 0);
-					//draw_tree_hor(tree);
 				}
 			}
 		}
