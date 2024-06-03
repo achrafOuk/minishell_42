@@ -19,8 +19,8 @@ void	ft_error(char *msg)
 	i = 0;
 	while (msg && msg[i])
 	{
-		write(2, &msg[i], 1);
+		write(STDERR, &msg[i], 1);
 		i++;
 	}
-	write(1, "\n", 2);
+	write(STDERR, "\n", 1);
 }

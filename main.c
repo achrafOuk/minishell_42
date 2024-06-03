@@ -157,10 +157,9 @@ int	main(int argc, char **argv, char **env)
 	input = readline(msg);
 	(void)argc;
 	(void)argv;
-	/* atexit(f); */
 	while (input)
 	{
-		if (input && ft_strcmp(input, "\n"))
+		if (ft_strcmp(input, "\n"))
 			add_history(input);
 		tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
@@ -181,33 +180,21 @@ int	main(int argc, char **argv, char **env)
 						{
 							cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
 							cmds->str[i] = remove_quotes(cmds->str[i], &garb);
-							//printf("cmd: %s\n", cmds->str[i]);
 							i++;
 						}
-						//printf("------------------\n");
 						cmds = cmds->next;
 					}
-					/* //printf("\n-------------------\n"); */
 					fill_tree(&tree, tmp, &garb); 
 					travel_tree(tree, &exp,&garb, 0);
-					if (tree && tree->token->type == WORD)
-						run_single_cmd(tree->token);
-					else 
-						draw_tree_hor(tree);
 					//draw_tree_hor(tree);
-					/* //draw_tree_hor(tree); */
-					/*  */
-					/* //printf("\n-------------------\n"); */
-					//printf("%d\n", travel_tree(tree,&exp,&garb, 0));
-					/* //printf("\n"); */
 				}
 			}
 		}
 		else
 			(write(2, "syntax error\n", 14));
-		free(input);
 		input = readline(msg);
 	}
 	clean_all_memory(&garb);
+	printf("exit\n");
 	return 0;
 }

@@ -21,6 +21,9 @@
 # include <signal.h>
 # include <stdio.h>
 # include <fcntl.h>
+#define STDIN 0
+#define STDOUT 1
+#define STDERR 2
 
 typedef	struct s_env
 {
@@ -138,7 +141,7 @@ void	clean_all_memory(t_gc **garb);
 typedef struct s_tree
 {
 	t_cmd			*token;
-	int			*pipe;
+	int	pipe[2];
 	struct s_tree	*right;
 	struct s_tree	*left;
 }	t_tree;

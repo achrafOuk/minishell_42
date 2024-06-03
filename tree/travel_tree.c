@@ -12,37 +12,6 @@
 
 
 #include "../minishell.h"
-#include <time.h>
-
-/*int	travel_right(t_tree	*tree, t_env **env, t_gc **gc, int	status)
-{
-	if (status != 0 && tree->token->type == OR)
-		status = travel_tree(tree->right,env, gc, !(status));
-	else if (status == 0 && tree->token->type == AND)
-		status = travel_tree(tree->right,env, gc, status);
-	return (status);
-}*/
-
-int	travel(t_tree	*tree, t_env **env, t_gc **gc, int status, int pipes[2])
-{
-	if (tree == NULL || status != 0)
-		return (close(pipes[0]), close(pipes[1]),status);
-	if (tree->token->type == PIPE)
-	{
-		if (pipe(pipes) == -1)
-			return (1);
-		if (tree->left->token->type == PIPE)
-			travel(tree->left, env, gc,  status, pipes);
-		if (tree->right && tree->right->token->type == PIPE)
-			travel(tree->right, env, gc,  status, pipes);
-		if (tree->left->token->type == WORD && (tree->right && tree->right->token->type == WORD))
-			pipe_handler(tree->left, tree->right, pipes);
-		else if (tree->left->token->type == WORD && !tree->right)
-			first_child(tree->left->token, pipes);
-		(close(pipes[0]), close(pipes[1]));
-	}
-	return (status);
-}
 
 void	find_cmd(t_tree	*tree, t_env **env, t_gc **gc)
 {
@@ -53,12 +22,108 @@ void	find_cmd(t_tree	*tree, t_env **env, t_gc **gc)
 	find_cmd(tree->right, env, gc);
 }
 
+void	first_child_im(t_cmd *cmd, int pipes[2])
+{
+	close(pipes[0]);
+	if (dup2(pipes[1], 1) == -1)
+		(ft_error("error duping"), exit(1));
+	close(pipes[1]);
+	if (execve(cmd->str[0],cmd->str ,NULL)  == -1)
+	{
+		ft_error("shell: error runnning the command");
+		exit (127);
+	}
+}
+
+void	second_child_im(t_cmd *cmd, int pipe[2], t_tree *old_pipe)
+{
+	/*if (old_pipe != NULL)
+	{
+		close(old_pipe->pipe[0]);
+		if (dup2(old_pipe->pipe[1], 1) == -1)
+			(ft_error("error duping"), exit(1));
+		close(old_pipe->pipe[1]);
+	}*/
+	close(pipe[1]);
+	if (dup2(pipe[0], 0) == -1)
+		(ft_error("error duping"), exit(1));
+	close(pipe[0]);
+	if (execve(cmd->str[0],cmd->str ,NULL)  == -1)
+	{
+		ft_error("shell: error runnning the command");
+		exit (127);
+	}
+}
+
+void	execute_pipes(t_tree *left, t_tree *right, t_tree *old_head, t_tree *tree)
+{
+	int pid;
+	int pid1;
+
+	 if (pipe(tree->pipe) == -1) 
+		 (ft_error("resource are unvalivable"), exit(1));
+	pid = fork();
+	if (pid == -1)
+		(ft_error("cannot create child"), exit(1));
+	if (pid == 0)
+	{
+		first_child_im(left->token, tree->pipe);
+	}
+	else
+	{
+		pid1 = fork();
+		if (pid1 == -1)
+			(ft_error("cannot create child"), exit(1));
+		if (pid1 == 0)
+			second_child_im(right->token, tree->pipe, old_head);
+		else
+		{
+			(close(tree->pipe[0]), close(tree->pipe[1]));
+			wait(NULL);
+			wait(NULL);
+		}
+	}
+}
+
+void	execute_cmds(t_tree *old_head, t_tree *tree)
+{
+	if (!tree)
+		return ;
+	if (tree->token->type == PIPE && tree->left->token->type == PIPE)
+	{
+		if (pipe(tree->pipe) == -1)
+			(ft_error("resource are unvalivable"), exit(1));
+		execute_cmds(tree, tree->left);
+		(close(tree->pipe[0]), close(tree->pipe[1]));
+	}
+	else if (tree->token->type == PIPE && tree->left->token->type == WORD && tree->right->token->type == WORD)
+		execute_pipes(tree->left, tree->right, old_head, tree);
+	/* else if (tree->token->type == PIPE && tree->right->token->type == PIPE) */
+	/* 	execute_cmds(tree, tree->right); */
+}
+
+void	close_pipes(t_tree *head)
+{
+	if (!head)
+		return ;
+	if (head->token->type == PIPE)
+		close(head->pipe[0]), close(head->pipe[1]);
+	close_pipes(head->left);
+	close_pipes(head->right);
+}
+
 int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status)
 {
 	int pipes[2];
-	find_cmd(tree, env, gc);
 	(void)status;
 	(void)pipes;
-	travel(tree, env, gc, status, pipes);
+	find_cmd(tree, env, gc);
+	if (!tree)
+		return (0);
+	if (tree->token->type == WORD)
+		run_single_cmd(tree->token);
+	else
+		execute_cmds(NULL, tree);
+	close_pipes(tree);
 	return (0);
 }

@@ -15,8 +15,10 @@
 int	run_cmd(t_cmd *cmd)
 {
 	if (execve(cmd->str[0],cmd->str ,NULL)  == -1)
+	{
+		ft_error("shell: error runnning the command");
 		return (127);
-	ft_error("error runnning the command");
+	}
 	return (0);
 }
 
@@ -58,10 +60,10 @@ void	pipe_handler(t_tree *first, t_tree *second, int fds[2])
 		}
 		if (pid1 == 0)
 			second_child(second->token, fds);
+		(close(fds[1]), close(fds[0]));
+		wait(NULL);
+		waitpid(pid1, NULL, 0);
 	}
-	(close(fds[1]), close(fds[0]));
-	wait(NULL);
-	waitpid(pid1, NULL, 0);
 }
 
 void	run_single_cmd(t_cmd *cmd)
