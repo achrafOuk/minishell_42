@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   2d_realloc.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/05 18:21:09 by aerrfig           #+#    #+#             */
+/*   Updated: 2024/06/05 18:21:11 by aerrfig          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../minishell.h"
 
 int	strlen_2d(char **ar)
@@ -15,7 +27,7 @@ int	strlen_2d(char **ar)
 char	**realloc_2d(char **arr, int size_add, t_gc **gc)
 {
 	char	**res;
-	int	i;
+	int		i;
 
 	i = 0;
 	if (!arr || !arr[0])

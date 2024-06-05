@@ -203,7 +203,7 @@ int	main(int argc, char **argv, char **env)
 							i = 0;
 							while (cmds->str && cmds->str[i])
 							{
-								printf("%s", cmds->str[i]);
+								printf("|%s| ", cmds->str[i]);
 								i++;
 							}
 							printf("\n");
@@ -222,7 +222,6 @@ int	main(int argc, char **argv, char **env)
 
 							// while (waitpid(pid, &stat_loc,0) != - 1);
 							// printf("stat_loc %d %d\n",stat_loc, pid);
-
 						}
 						cmds = cmds->next;
 					}

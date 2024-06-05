@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   remove_quotes.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/25 15:06:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/27 20:43:12 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/05 18:27:37 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,7 +64,8 @@ int	count_reminders(char	*input, int	*arr)
 		return (result);
 	while (input[i])
 	{
-		if (is_quote(input[i]) && arr[i] == 1)
+		if ((is_quote(input[i]) && arr[i] == 1)
+			|| !is_quote(input[i]))
 			result++;
 		i++;
 	}
@@ -88,6 +89,7 @@ void	fill_result(char	*result, char	*input, int	*arr)
 		}
 		i++;
 	}
+	result[j] = 0;
 }
 
 char	*remove_quotes(char	*str, t_gc **gc)
@@ -103,8 +105,7 @@ char	*remove_quotes(char	*str, t_gc **gc)
 	str_len = ft_strlen(str);
 	flags = is_inside_quote(str, gc, ft_strlen(str));
 	count_elm = count_reminders(str, flags);
-	count_elm = count_reminders(str, flags);
-	result = ft_calloc(str_len - count_elm + 1, sizeof(str), gc);
+	result = su_malloc(count_elm + 1, gc);
 	fill_result(result, str, flags);
 	return (result);
 }

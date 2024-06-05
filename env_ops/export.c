@@ -1,6 +1,18 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   export.c                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/05 16:56:35 by aerrfig           #+#    #+#             */
+/*   Updated: 2024/06/05 16:56:36 by aerrfig          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../minishell.h"
 
-int	find_and_replace_env(t_env **env, char *to_find, char *replace, t_gc **gc)
+int	find_and_rep_env(t_env **env, char *to_find, char *replace, t_gc **gc)
 {
 	t_env	*en;
 
@@ -70,10 +82,11 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 		err += is_valid_ident(args[i]);
 		if (is_valid_ident(args[i]))
 		{
-			if (!find_and_replace_env(env, env_pair(args[i], gc).var, args[i], gc))
+			if (!find_and_rep_env(env, env_pair(args[i], gc).var, args[i], gc))
 			{
 				if (is_contain('+', args[i]))
-					lst_add_back_env(env, create_env_pair(env_pair(args[i], gc), gc));
+					lst_add_back_env(env,
+						create_env_pair(env_pair(args[i], gc), gc));
 				else
 					lst_add_back_env(env, create_env(args[i], gc));
 			}

@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   wild_cards_exp.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/05 16:56:51 by aerrfig           #+#    #+#             */
+/*   Updated: 2024/06/05 17:13:26 by aerrfig          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../minishell.h"
 
 static int	check_se_wild(char *wild, char *str)
@@ -89,8 +101,9 @@ static int	expand_wild_cards_counter(char *wild, char *dir)
 			if (search_hiddens)
 				count += (find_wild(wild, files->d_name));
 			else
-				count += (find_wild(wild, files->d_name) * !(files->d_name[0] == '.'));
-			files = readdir(d);	
+				count += (find_wild(wild, files->d_name)
+						* !(files->d_name[0] == '.'));
+			files = readdir(d);
 		}
 		closedir(d);
 	}
@@ -102,23 +115,21 @@ char	**expand_wild_cards(char *wild, char *dir, t_gc **gc)
 	DIR				*d;
 	char			**res;
 	struct dirent	*files;
-	int				count;
 	int				i;
 
-	count = expand_wild_cards_counter(wild, dir);
-	i = 0;
-	if (count == 0)
+	i = expand_wild_cards_counter(wild, dir);
+	if (i == 0)
 		return (0);
-	res = su_malloc(sizeof(char *) * (count + 1), gc);
+	res = su_malloc(sizeof(char *) * (i + 1), gc);
+	i = 0;
 	d = opendir(dir);
 	if (d && res)
 	{
 		files = readdir(d);
 		while (files)
 		{
-			if (find_wild(wild, files->d_name) && wild[0] == '.')
-				res[i++] = ft_strdup(files->d_name, gc);
-			else if (find_wild(wild, files->d_name) && files->d_name[0] != '.')
+			if ((find_wild(wild, files->d_name) && wild[0] == '.')
+				|| (find_wild(wild, files->d_name) && files->d_name[0] != '.'))
 				res[i++] = ft_strdup(files->d_name, gc);
 			files = readdir(d);
 		}
