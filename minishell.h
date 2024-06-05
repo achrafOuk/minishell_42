@@ -6,12 +6,24 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/31 10:46:59 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:32:32 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef MINISHELL_H
 # define MINISHELL_H
+
+# include <unistd.h>
+# include <dirent.h>
+# include <stdlib.h>
+# include <signal.h>
+# include <stdio.h>
+# include <fcntl.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+#define STDIN 0
+#define STDOUT 1
+#define STDERR 2
 
 typedef	struct s_env
 {
@@ -25,12 +37,13 @@ typedef	struct s_val_var
 	char	*var;
 }	t_val_var;
 
-typedef struct gc
+typedef struct s_gc
 {
 	void		*ptr;
-	struct gc	*next;
+	struct s_gc	*next;
 }	t_gc;
 
+// tokens
 enum e_types
 {
 	WORD = 0,
@@ -55,22 +68,148 @@ typedef struct s_token
 	struct s_token	*prev;
 }	t_token;
 
-# include "tokenizer/tokenizer.h"
-# include "utils/minishell_utils.h"
-# include "clean_memory/clean_memory.h"
-# include "tree/tree.h"
-# include "syntax_error/syntax_error.h"
-# include "parser/parser.h"
-# include "env_ops/env_ops.h"
-# include "builtins/builtins.h"
-# include "env_ops/env_ops.h"
-# include "expanding/exanding.h"
-#include <unistd.h>
-#include <dirent.h>
-#include <stdlib.h>
-# include <readline/readline.h>
-# include <readline/history.h>
-# include <signal.h>
-# include <stdio.h>
+char	**js_split(char *str, char *sep, t_gc **gc);
+int		count_tokens(char **str);
+char	*double_this(char c, int *i, t_gc **gc);
+int		check_double_token(char **str, int i);
+char	**join_specials(char	**str, t_gc **gc);
+int		is_contain(char c, char *str);
+t_token	*get_last_node(t_token **head);
+void	lst_add_back(t_token **head, t_token *new_node);
+int		identify(char *str);
+t_token	*create_token(char *str, int i, t_gc **gc);
+t_token	*tokenize(char **str, t_gc **gc);
+t_token	*get_tokens(char *prompt, t_gc **gc);
+
+//parser
+typedef struct	s_redirection
+{
+	char					*file_name;
+	int						token;
+	struct s_redirection	*next;
+}	t_redirection;
+
+typedef struct s_cmd
+{
+	char			**str;
+	int				type;
+	int				index;
+	int				is_visited;
+	t_redirection	*redirections;
+	struct s_cmd	*next;
+	struct s_cmd	*prev;
+}	t_cmd;
+
+t_cmd			*get_last_node_cmd(t_cmd **head);
+void			lst_add_back_cmd(t_cmd **head, t_cmd *new_node);
+t_cmd			*parse_tokens(t_token **tokens, t_gc **gc);
+t_redirection	*get_last_node_red(t_redirection **head);
+void			lst_add_back_red(t_redirection **head, t_redirection *new_node);
+
+// utils
+int			is_between(int num1, int num2, int min, int max);
+int			ft_strncmp(char *s1, char *s2);
+char		*ft_strjoin(char *s1, char *s2, t_gc **gc);
+int			check_double_token(char **str, int i);
+char		*ft_strdup(char *s, t_gc **gc);
+int			ft_strlen(char *s);
+int			is_contain(char c, char *str);
+char		*ft_strstr(char *str, char *to_find);
+void		ft_error(char *msg);
+int			is_inside_q(char *str, int i);
+char		*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc);
+void		ft_swap(char **s1, char **s2);
+void		re_order(t_env **env);
+void		ft_putstr(char *str);
+int			envcmp(char *env, char *str);
+char		*get_var(char *str, t_gc **gc);
+char		*get_val(char *str, t_gc **gc);
+t_val_var	env_pair(char *env_line, t_gc **gc);
+int			is_valid_ident(char *str);
+int			is_valid_ident_unset(char *str);
+int			ft_isdigit(int c);
+int			ft_isalpha(int c);
+void		*ft_calloc(size_t count, size_t size, t_gc **gc);
+int		ft_strcmp(const char *s1, const char *s2);
+char		**ft_split(char  *s, char c, t_gc **gc);
+
+// gc
+void	*su_malloc(int size, t_gc **gc);
+void	clean_all_memory(t_gc **garb);
+
+// tree
+typedef struct s_tree
+{
+	t_cmd			*token;
+	int	pipe[2];
+	struct s_tree	*right;
+	struct s_tree	*left;
+}	t_tree;
+
+typedef struct s_tree_data
+{
+	t_tree	**tree;
+	t_gc	**gc;
+}	t_tree_data;
+
+t_tree	*create_node(t_cmd *token, t_gc **gc);
+t_tree	*insert(t_tree *tree, t_cmd *token, t_gc **gc);
+void	fill_tree(t_tree **tree, t_cmd *tokens, t_gc **gc);
+void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type);
+
+//  env-ops
+t_env	*get_last_node_env(t_env **head);
+void	lst_add_back_env(t_env **head, t_env *new_node);
+t_env	*create_env(char *str, t_gc **gc);
+t_env	*create_env_pair(t_val_var pair, t_gc **gc);
+t_env	*dup_env(char **env, t_gc **gc);
+int		unset(t_env **env, char **args);
+
+int		env_print(t_env **env);
+int		export_print(t_env **env, t_gc **gc);
+
+int		find_and_replace_env(t_env **env, char *to_find,
+			char *replace, t_gc **gc);
+char	*find_env_val(t_env **env, char *to_find, t_gc **gc);
+int		export_func(t_env **env, char **args, t_gc **gc);
+
+//builtins
+typedef struct s_num
+{
+	long long	num;
+	int			is_flow;
+}	t_num;
+
+int	echo(char **input);
+int	print_env(t_env **env);
+int	pwd(void);
+int	cd(char *path, t_env	**env, t_gc **gc);
+void	ft_exit(char *input);
+
+//syntax error
+
+int	is_syntax_error(t_token **tokens);
+int	closed_quotes(char *str);
+int	closed_paranthesis(char	*str);
+
+//expanding
+typedef struct s_exanding
+{
+	char	*result;
+	char	*substr;
+	char	*expand;
+	int		start;
+	int		end;
+	int		i;
+
+}	t_exanding;
+
+char	*resplace_expading(char *exp, int isHereDoc, t_gc **gc, t_env **env);
+void	init_expanding_data(t_exanding *t_expand);
+int		is_valid_expander(char *expading);
+char	*remove_quotes(char	*str, t_gc **gc);
+char	*remove_spaces(char *str, t_gc **gc);
+int		is_quote(char c);
+int		ft_2dlen(char **arr);
 
 #endif

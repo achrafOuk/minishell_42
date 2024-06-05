@@ -1,4 +1,4 @@
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 char	*get_var(char *str, t_gc **gc)
 {

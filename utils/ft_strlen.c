@@ -6,11 +6,9 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:47:53 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/10 16:55:20 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:20:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "minishell_utils.h"
 
 int	ft_strlen(char *s)
 {

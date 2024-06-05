@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:42:03 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/23 15:29:38 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:19:35 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tokenizer.h"
+#include "../minishell.h"
 
 t_token	*get_last_node(t_token **head)
 {

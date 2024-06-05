@@ -1,4 +1,4 @@
-#include "env_ops.h"
+#include "../minishell.h"
 
 int	find_and_replace_env(t_env **env, char *to_find, char *replace, t_gc **gc)
 {
@@ -19,7 +19,8 @@ int	find_and_replace_env(t_env **env, char *to_find, char *replace, t_gc **gc)
 			if (!is_contain('=', en->en))
 				en->en = ft_strjoin(en->en, "=", gc);
 			if (ft_strlen(get_val(replace, gc)))
-				en->en = ft_strjoin(en->en, ft_strdup(get_val(replace, gc), gc), gc);
+				en->en = ft_strjoin(en->en,
+						ft_strdup(get_val(replace, gc), gc), gc);
 		}
 		return (1);
 	}
@@ -59,7 +60,6 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 {
 	int			i;
 	int			err;
-	t_val_var	pair;
 
 	i = 0;
 	err = 0;
@@ -67,14 +67,13 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 		export_print(env, gc);
 	while (args && args[++i])
 	{
-		pair = env_pair(args[i], gc);
 		err += is_valid_ident(args[i]);
 		if (is_valid_ident(args[i]))
 		{
-			if (!find_and_replace_env(env, pair.var, args[i], gc))
+			if (!find_and_replace_env(env, env_pair(args[i], gc).var, args[i], gc))
 			{
 				if (is_contain('+', args[i]))
-					lst_add_back_env(env, create_env_pair(pair, gc));
+					lst_add_back_env(env, create_env_pair(env_pair(args[i], gc), gc));
 				else
 					lst_add_back_env(env, create_env(args[i], gc));
 			}

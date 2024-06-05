@@ -3,14 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isdigit.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/10/30 10:56:15 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/21 16:39:38 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/05 15:20:37 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "minishell_utils.h"
 
 int	ft_isdigit(int c)
 {

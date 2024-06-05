@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:42:03 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/25 12:56:43 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:18:45 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "env_ops.h"
+#include "../minishell.h"
 
 t_env	*get_last_node_env(t_env **head)
 {

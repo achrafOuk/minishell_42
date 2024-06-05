@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/03 17:59:27 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/25 13:02:24 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:21:18 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 char	*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc)
 {

@@ -1,4 +1,4 @@
-#include "clean_memory.h"
+#include "../minishell.h"
 
 static t_gc	*get_last_node_gc(t_gc **head)
 {
@@ -44,7 +44,7 @@ void	*su_malloc(int size, t_gc **gc)
 	ptr = malloc(size);
 	if (!ptr)
 		return (clean_all_memory(gc), (void *) NULL);
-	g = malloc(sizeof(struct gc));
+	g = malloc(sizeof(struct s_gc));
 	if (!g)
 		return (clean_all_memory(gc), (void *) NULL);
 	g->ptr = ptr;

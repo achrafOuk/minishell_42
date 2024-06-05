@@ -1,4 +1,4 @@
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 char	*ft_strdup(char *s, t_gc **gc)
 {

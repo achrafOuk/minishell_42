@@ -1,4 +1,4 @@
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 int	check_quoted_q(char *str, int i)
 {

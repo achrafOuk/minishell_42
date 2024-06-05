@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   build_tree2.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 15:05:15 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/28 15:09:47 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/05 15:19:48 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tree.h"
+#include "../minishell.h"
 
 int	is_operation(t_cmd *token, int operation)
 {

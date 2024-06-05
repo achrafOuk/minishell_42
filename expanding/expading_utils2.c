@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   expading_utils2.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/19 19:09:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/27 18:32:46 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/05 15:17:30 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-#include "exanding.h"
 
 int	is_end_of_expression(char c)
 {

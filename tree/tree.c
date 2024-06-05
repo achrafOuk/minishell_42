@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/04/30 19:37:15 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/23 18:58:06 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:19:55 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tree.h"
+#include "../minishell.h"
 
 t_tree	*create_node(t_cmd *token, t_gc **gc)
 {

@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 18:11:59 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/28 15:11:50 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/05 15:19:46 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tree.h"
+#include "../minishell.h"
 
 t_cmd	*find_unvisited_parantesis(t_cmd *tokens)
 {

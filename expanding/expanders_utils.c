@@ -6,12 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/23 15:18:14 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/25 14:58:12 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:17:28 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-#include "exanding.h"
 
 void	init_expanding_data(t_exanding *t_expand)
 {

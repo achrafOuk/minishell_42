@@ -6,11 +6,9 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:37:18 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/31 11:23:29 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:21:04 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-#include "minishell_utils.h"
 
 int	ft_strncmp(char *s1, char *s2)
 {

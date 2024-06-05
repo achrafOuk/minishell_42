@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/04 14:53:10 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/10 16:55:52 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:20:11 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell_utils.h"
+#include "../minishell.h"
 
 int	is_contain(char c, char *str)
 {

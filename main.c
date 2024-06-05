@@ -1,4 +1,3 @@
-#include "expanding/exanding.h"
 #include "minishell.h"
 
 void	show_tree(t_tree *tree, int level)
@@ -138,8 +137,14 @@ void sig_handler(int status) {
 void	sigq_handler(int s)
 {
 	(void)s;
-	rl_replace_line("", 0);
 	rl_redisplay();
+}
+void	sigd_handler(int s)
+{
+	(void)s;
+	rl_replace_line("aoukouho@minishell$ exit", 0);
+	rl_redisplay();
+	exit(0);
 }
 
 int	main(int argc, char **argv, char **env)
@@ -191,19 +196,37 @@ int	main(int argc, char **argv, char **env)
 							export_func(&exp, cmds->str, &garb);
 						else if (cmds->str && !ft_strncmp(cmds->str[0], "unset"))
 							unset(&exp, cmds->str);
+						else if (cmds->str && !ft_strncmp(cmds->str[0], "env"))
+							env_print(&exp);
 						else
 						{
 							i = 0;
 							while (cmds->str && cmds->str[i])
-								printf("%s-", cmds->str[i++]);
+							{
+								printf("%s", cmds->str[i]);
+								i++;
+							}
 							printf("\n");
+							// int pid = fork();
+							// int stat_loc;
+							// if (pid == -1)
+							// 	return (-1);
+							// if (pid == 0) //inside child process
+							// {
+							// 	if (execve(cmds->str[0], cmds->str, env) == -1)
+							// 	{
+							// 		write(2, "Error!",6);
+							// 		return (127);
+							// 	}
+							// }
+
+							// while (waitpid(pid, &stat_loc,0) != - 1);
+							// printf("stat_loc %d %d\n",stat_loc, pid);
+
 						}
 						cmds = cmds->next;
 					}
 					cmds = cmds_t;
-					fill_tree(&tree, cmds, &garb);
-					// draw_tree_hor(tree);
-					printf("\n");
 				}
 			}
 		}

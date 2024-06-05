@@ -6,13 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/03 18:12:14 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/05/23 15:36:28 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/05 15:19:09 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "tokenizer.h"
-#include "../clean_memory/clean_memory.h"
-#include "../utils/minishell_utils.h"
+#include "../minishell.h"
 
 char	*double_this(char c, int *i, t_gc **gc)
 {
