@@ -75,7 +75,6 @@ void	ft_exit(char **input)
 	if (input[1] != NULL)
 	{
 		ft_error("exit: too many algorithms\n");
-		exit(255);
 	}
 	if (!is_valid_string(*input))
 	{

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/01 19:51:52 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/04 17:43:48 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,7 +157,8 @@ t_tree	*insert(t_tree *tree, t_cmd *token, t_gc **gc);
 void	fill_tree(t_tree **tree, t_cmd *tokens, t_gc **gc);
 void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type);
 //int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
-int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
+//int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
+void	travel_tree(t_tree *tree, t_env **env, t_gc **gc);
 
 //  env-ops
 t_env	*get_last_node_env(t_env **head);
@@ -219,4 +220,7 @@ void	pipe_handler(t_tree *first, t_tree *second, int fds[2]);
 void	run_single_cmd(t_cmd *cmd);
 void	first_child(t_cmd *cmd, int pipes[2]);
 void	second_child(t_cmd *cmd, int pipes[2]);
+
+// execution utils
+int	is_builtin(t_cmd	*cmd);
 #endif
