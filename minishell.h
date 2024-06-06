@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/06 13:02:52 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/06 16:32:37 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,7 @@ int				ft_strncmp(char *s1, char *s2);
 char			*ft_strjoin(char *s1, char *s2, t_gc **gc);
 int				check_double_token(char **str, int i);
 char			*ft_strdup(char *s, t_gc **gc);
+char			*ft_itoa(int n, t_gc **gc);
 int				ft_strlen(char *s);
 int				is_contain(char c, char *str);
 char			*ft_strstr(char *str, char *to_find);

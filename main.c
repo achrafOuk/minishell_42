@@ -42,7 +42,8 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	while (input)
 	{
-		add_history(input);
+		if (ft_strlen(input))
+			add_history(input);
 		tree = NULL;
 		if (!closed_quotes(input) && !closed_paranthesis(input))
 		{
@@ -72,13 +73,12 @@ int	main(int argc, char **argv, char **env)
 								return (-1);
 							if (pid == 0) //inside child process
 							{
-								if (execve(cmds->str[0], cmds->str, env) == -1)
+								if (cmds->str && execve(cmds->str[0], cmds->str, env) == -1)
 								{
 									write(2, "Error!",6);
 									return (127);
 								}
 							}
-
 							while (waitpid(pid, &stat_loc,0) != - 1);
 							printf("stat_loc %d %d\n",stat_loc, pid);
 						}
