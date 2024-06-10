@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/06 16:32:37 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/10 12:19:29 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,16 @@
 # include <fcntl.h>
 # include <readline/readline.h>
 # include <readline/history.h>
+#include <sys/stat.h>
+
 # define STDIN 0
 # define STDOUT 1
 # define STDERR 2
+
+# define NOT_FOUND -1
+# define NO_PERMISSIONS -2
+# define IS_DIR -2
+# define OK_F 1
 
 typedef struct s_env
 {
@@ -87,6 +94,7 @@ typedef struct s_redirection
 	char					*file_name;
 	int						token;
 	struct s_redirection	*next;
+	int						fd;
 }	t_redirection;
 
 typedef struct s_cmd
@@ -112,7 +120,6 @@ int				ft_strncmp(char *s1, char *s2);
 char			*ft_strjoin(char *s1, char *s2, t_gc **gc);
 int				check_double_token(char **str, int i);
 char			*ft_strdup(char *s, t_gc **gc);
-char			*ft_itoa(int n, t_gc **gc);
 int				ft_strlen(char *s);
 int				is_contain(char c, char *str);
 char			*ft_strstr(char *str, char *to_find);
@@ -131,8 +138,6 @@ int				is_valid_ident_unset(char *str);
 int				ft_isdigit(int c);
 int				ft_isalpha(int c);
 void			*ft_calloc(size_t count, size_t size, t_gc **gc);
-int				ft_strcmp(const char *s1, const char *s2);
-char			**ft_split(char *s, char c, t_gc **gc);
 
 // gc
 void			*su_malloc(int size, t_gc **gc);
@@ -224,5 +229,10 @@ void			sigd_handler(int s);
 // visualization
 void			draw_tree_hor(t_tree *tree);
 void			show_cmds(t_cmd *cmds);
+
+// files and here_docs options
+void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp);
+int		check_write_perm(char *file);
+int		check_read_perm(char *file);
 
 #endif
