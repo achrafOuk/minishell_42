@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 15:01:17 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/10 12:19:21 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/11 15:16:56 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,7 +57,7 @@ void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp)
 			{
 				if (redir->token == HERE_DOC)
 					redir->fd = hd_open(remove_quotes(redir->file_name, gc),
-							!is_quote(redir->file_name[0]), gc, exp);
+							is_quote(redir->file_name[0]), gc, exp);
 				redir = redir->next;
 			}
 		}

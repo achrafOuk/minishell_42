@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/10 12:19:29 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/11 18:19:16 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,6 +31,8 @@
 # define NO_PERMISSIONS -2
 # define IS_DIR -2
 # define OK_F 1
+
+# define BUFFER_SIZE 2
 
 typedef struct s_env
 {
@@ -97,6 +99,12 @@ typedef struct s_redirection
 	int						fd;
 }	t_redirection;
 
+typedef struct s_io_fd
+{
+	int	out;
+	int	in;
+}	t_io_fd;
+
 typedef struct s_cmd
 {
 	char			**str;
@@ -104,6 +112,7 @@ typedef struct s_cmd
 	int				index;
 	int				is_visited;
 	t_redirection	*redirections;
+	struct s_io_fd	fd_io;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
 }	t_cmd;
@@ -138,6 +147,7 @@ int				is_valid_ident_unset(char *str);
 int				ft_isdigit(int c);
 int				ft_isalpha(int c);
 void			*ft_calloc(size_t count, size_t size, t_gc **gc);
+char			*ft_strchr(const char *s, int c);
 
 // gc
 void			*su_malloc(int size, t_gc **gc);
@@ -234,5 +244,7 @@ void			show_cmds(t_cmd *cmds);
 void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp);
 int		check_write_perm(char *file);
 int		check_read_perm(char *file);
+t_io_fd	get_io_files(t_redirection **rids);
+char	*get_next_line(int fd);
 
 #endif

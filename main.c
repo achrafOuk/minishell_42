@@ -59,51 +59,24 @@ int	main(int argc, char **argv, char **env)
 					open_all_here_docs(&cmds, &garb, &exp);
 					while (cmds)
 					{
-						while (cmds->redirections)
+						cmds->fd_io = get_io_files(&cmds->redirections);
+						int fd = cmds->fd_io.in;
+						if (fd != 0)
 						{
-							if (cmds->redirections->token == HERE_DOC)
-								printf("|%d|\n", cmds->redirections->fd);
-							cmds->redirections = cmds->redirections->next;
+							char *line = (char *)1;
+							while (line)
+							{
+								line = get_next_line(fd);
+								if (!line)
+									break;
+								write(cmds->fd_io.out, line, ft_strlen(line));
+								free(line);
+							}
 						}
-						
-						// if (cmds->str && !ft_strncmp(cmds->str[0], "export"))
-						// 	export_func(&exp, cmds->str, &garb);
-						// else if (cmds->str && !ft_strncmp(cmds->str[0], "unset"))
-						// 	unset(&exp, cmds->str);
-						// else if (cmds->str && !ft_strncmp(cmds->str[0], "env"))
-						// 	env_print(&exp);
-						// else
-						// {
-						// 	int i = 0;
-						// 	while (cmds->str && cmds->str[i])
-						// 	{
-						// 		execution_parsing(cmds, &garb, &exp);
-						// 		printf("|%s|\n", cmds->str[i]);
-						// 		i++;
-						// 	}
-							
-						// 	// int i = 0;
-						// 	// int pid = fork();
-						// 	// int stat_loc;
-						// 	// if (pid == -1)
-						// 	// 	return (-1);
-						// 	// if (pid == 0) //inside child process
-						// 	// {
-						// 	// 	if (cmds->str && execve(cmds->str[0], cmds->str, env) == -1)
-						// 	// 	{
-						// 	// 		write(2, "Error!",6);
-						// 	// 		return (127);
-						// 	// 	}
-						// 	// }
-						// 	// while (waitpid(pid, &stat_loc,0) != - 1);
-						// 	// printf("stat_loc %d %d\n",stat_loc, pid);
-						// }
 						cmds = cmds->next;
 					}
 					cmds = cmds_t;
 				}
-				// fill_tree(&tree, cmds, &garb);
-				// draw_tree_hor(tree);
 			}
 		}
 		else
