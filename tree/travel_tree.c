@@ -1,3 +1,4 @@
+
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
@@ -56,7 +57,7 @@ void	create_pipe(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
 	}
 }
 
-void	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
+int	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
 {
 	int pid;
 
@@ -74,6 +75,7 @@ void	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
 	{
 		wait(NULL);
 	}
+	return (0);
 }
 
 void	execute_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)

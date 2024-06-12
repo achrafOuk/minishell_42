@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/04 17:44:16 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/08 13:09:38 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -185,7 +185,7 @@ int	main(int argc, char **argv, char **env)
 						cmds = cmds->next;
 					}
 					fill_tree(&tree, tmp, &garb); 
-					travel_tree(tree, &exp, &garb);
+					//travel_tree(tree, &exp, &garb);
 					draw_tree_hor(tree);
 				}
 			}

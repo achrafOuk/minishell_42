@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/04 17:43:48 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/06 17:41:22 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -216,10 +216,9 @@ int		is_quote(char c);
 
 //execution
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
-void	pipe_handler(t_tree *first, t_tree *second, int fds[2]);
-void	run_single_cmd(t_cmd *cmd);
-void	first_child(t_cmd *cmd, int pipes[2]);
-void	second_child(t_cmd *cmd, int pipes[2]);
+void	execute_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc);
+int	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc);
+void	close_pipes_and_dup(int pipe[2], int dupped_pipe);
 
 // execution utils
 int	is_builtin(t_cmd	*cmd);

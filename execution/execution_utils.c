@@ -74,4 +74,3 @@ t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc)
 	cmd = get_cmd_path(cmd, env, gc);
 	return (cmd);
 }
-
