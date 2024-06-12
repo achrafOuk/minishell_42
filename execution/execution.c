@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:59:35 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 16:57:14 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 20:34:18 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc)
 	int status;
     if (!tree)
         return (0);
-    if (tree->token->type == WORD)
+    if (tree->token->type == WORD && tree->token->str && ft_strlen(tree->token->str[0]))
     {
         status = execute_single_cmd(tree, env, gc);
         return (status);

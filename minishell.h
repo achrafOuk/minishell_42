@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 16:06:58 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 19:18:16 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,7 @@ typedef struct s_cmd
 	int				index;
 	int				is_visited;
 	t_redirection	*redirections;
+	struct s_io_fd	fd_io;
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
 }	t_cmd;
@@ -258,6 +259,10 @@ t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
 int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
 int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
 void	close_pipes_and_dup(int pipe[2], int dupped_pipe);
+
+// files and here_docs options
+void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp);
+t_io_fd	get_io_files(t_redirection **rids);
 
 // execution utils
 e_builtins 	is_builtin(t_cmd	*cmd);

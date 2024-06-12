@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   export.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:35 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 14:47:00 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 20:30:11 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,9 +73,9 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 	int			i;
 	int			err;
 
-	i = 0;
+	i = -1;
 	err = 0;
-	if (ft_2dlen(args) < 2)
+	if (ft_2dlen(args) == 0)
 		export_print(env, gc);
 	while (args && args[++i])
 	{

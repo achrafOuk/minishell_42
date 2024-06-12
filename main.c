@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 16:11:31 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 20:13:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ int	main(int argc, char **argv, char **env)
 	t_cmd	*tmp;
 	t_cmd	*cmds_t;
 	t_gc	*garb;
+	t_io_fd	or_fd;
 
 	garb = NULL;
 	msg = "aoukouho@minishell$ ";
@@ -71,6 +72,21 @@ int	main(int argc, char **argv, char **env)
 					tmp = cmds;
 					while (cmds)
 					{
+						open_all_here_docs(&cmds, &garb, &exp);
+						cmds->fd_io = get_io_files(&cmds->redirections);
+						or_fd.in = dup(0);//3
+						or_fd.out = dup(1); // 4
+						printf("stdin:%d stdout:%d\n",cmds->fd_io.in, cmds->fd_io.out);
+						if (cmds->fd_io.in != 0)
+						{
+							dup2(cmds->fd_io.in, 0);
+							close(cmds->fd_io.in);
+						}
+						if (cmds->fd_io.out != 1)
+						{
+							dup2(cmds->fd_io.out, 1);
+							close(cmds->fd_io.out);
+						}
 						int i = 0;
 						while (cmds->str && cmds->str[i])
 						{
@@ -80,8 +96,12 @@ int	main(int argc, char **argv, char **env)
 						}
 						cmds = cmds->next;
 					}
-					fill_tree(&tree, tmp, &garb); 
+					fill_tree(&tree, tmp, &garb);
 					travel_tree(tree, &exp, &garb);
+					dup2(or_fd.in, 0);
+					dup2(or_fd.out, 1);
+					close(or_fd.in);
+					close(or_fd.out);
 					//draw_tree_hor(tree);
 				}
 			}

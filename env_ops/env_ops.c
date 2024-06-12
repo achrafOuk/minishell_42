@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   env_ops.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 14:47:00 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 20:31:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,9 +104,9 @@ int	unset(t_env **env, char **args)
 	int		i;
 	int		err;
 
-	i = 1;
+	i = 0;
 	err = 0;
-	if (!env || !args || !args[0])
+	if (!env || ft_2dlen(args) == 0)
 		return (0);
 	while (args[i])
 	{

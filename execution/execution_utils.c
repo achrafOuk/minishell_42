@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   execution_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/11 14:12:49 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 20:17:20 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc)
 		return (cmd);
 	if (cmd->type != WORD || is_builtin(cmd))
 		return (cmd);
-	else if (cmd->str && (cmd->str[0][0] == '.' || cmd->str[0][0] == '/'))
+	else if (cmd->str && cmd->str[0] && (cmd->str[0][0] == '.' || cmd->str[0][0] == '/'))
 		return (cmd);
 	cmd = get_cmd_path(cmd, env, gc);
 	return (cmd);

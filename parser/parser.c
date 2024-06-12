@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:59 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 14:47:00 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 20:12:32 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,10 @@ t_cmd	*create_token_cmd(int type, t_gc **gc)
 	if (!cmd)
 		return (0);
 	cmd->str = NULL;
-	cmd->type = type;
+	if (type == OR || type == AND || type == PIPE)
+		cmd->type = type;
+	else
+		cmd->type = WORD;
 	cmd->redirections = NULL;
 	cmd->next = NULL;
 	cmd->is_visited = 0;
