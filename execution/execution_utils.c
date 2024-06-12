@@ -6,13 +6,13 @@
 /*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/04 17:44:59 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/11 14:12:49 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-int	is_builtin(t_cmd	*cmd)
+e_builtins	is_builtin(t_cmd	*cmd)
 {
 	char *builtins[8];
 	int	i;
@@ -29,7 +29,7 @@ int	is_builtin(t_cmd	*cmd)
 	while (++i < 7)
 	{
 		if (!ft_strcmp(cmd->str[0],builtins[i]))
-			return (1);
+			return (i + 1);
 	}
 	return (0);
 }
@@ -73,4 +73,25 @@ t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc)
 		return (cmd);
 	cmd = get_cmd_path(cmd, env, gc);
 	return (cmd);
+}
+
+int	execute_builin(e_builtins builtin,t_cmd	*cmd, t_env **env, t_gc **gc)
+{
+	int status;
+
+	if (builtin == ECHO)
+		status = echo(cmd->str + 1);
+	if (builtin == CD)
+		status = cd(cmd->str[1], env, gc);
+	if (builtin == EXIT)
+		ft_exit(cmd->str + 1);
+	if (builtin == PWD)
+		status = pwd();
+	if (builtin == EXPORT)
+		status = export_func(env, cmd->str + 1, gc);
+	if (builtin == UNSET)
+		status = unset(env, cmd->str + 1);
+	if (builtin == ENV)
+		 print_env(env);
+	return (status);
 }

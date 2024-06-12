@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/06 17:41:22 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 16:06:58 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,14 +16,23 @@
 # include <unistd.h>
 # include <dirent.h>
 # include <stdlib.h>
-# include <readline/readline.h>
-# include <readline/history.h>
 # include <signal.h>
 # include <stdio.h>
 # include <fcntl.h>
+# include <sys/stat.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+
 #define STDIN 0
 #define STDOUT 1
 #define STDERR 2
+
+# define NOT_FOUND -1
+# define NO_PERMISSIONS -2
+# define IS_DIR -2
+# define OK_F 1
+
+# define BUFFER_SIZE 2
 
 typedef	struct s_env
 {
@@ -82,12 +91,19 @@ t_token	*tokenize(char **str, t_gc **gc);
 t_token	*get_tokens(char *prompt, t_gc **gc);
 
 //parser
-typedef struct	s_redirection
+typedef struct s_redirection
 {
 	char					*file_name;
 	int						token;
 	struct s_redirection	*next;
+	int						fd;
 }	t_redirection;
+
+typedef struct s_io_fd
+{
+	int	out;
+	int	in;
+}	t_io_fd;
 
 typedef struct s_cmd
 {
@@ -132,6 +148,7 @@ int			ft_isalpha(int c);
 void		*ft_calloc(size_t count, size_t size, t_gc **gc);
 int		ft_strcmp(const char *s1, const char *s2);
 char		**ft_split(char  *s, char c, t_gc **gc);
+char			*ft_strchr(const char *s, int c);
 
 // gc
 void	*su_malloc(int size, t_gc **gc);
@@ -182,11 +199,25 @@ typedef struct s_num
 	int			is_flow;
 }	t_num;
 
+typedef enum e_builtins
+{
+	NOT_BUILIN,
+	ECHO,
+	CD,
+	ENV,
+	EXIT,
+	PWD,
+	EXPORT,
+	UNSET
+} 	e_builtins;
+
+
 int	echo(char **input);
 int	print_env(t_env **env);
 int	pwd(void);
 int	cd(char *path, t_env	**env, t_gc **gc);
 void	ft_exit(char **input);
+int	unset(t_env **env, char **args);
 
 //syntax error
 
@@ -214,6 +245,14 @@ int		is_valid_expander(char *expading);
 char	*remove_quotes(char	*str, t_gc **gc);
 int		is_quote(char c);
 
+char			*resplace_expading(char *exp, int isHereDoc,
+					t_gc **gc, t_env **env);
+void			init_expanding_data(t_exanding *t_expand);
+int				is_valid_expander(char *expading);
+char			*remove_spaces(char *str, t_gc **gc);
+int				is_quote(char c);
+int				ft_2dlen(char **arr);
+
 //execution
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
 void	execute_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc);
@@ -221,5 +260,12 @@ int	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc);
 void	close_pipes_and_dup(int pipe[2], int dupped_pipe);
 
 // execution utils
-int	is_builtin(t_cmd	*cmd);
+e_builtins 	is_builtin(t_cmd	*cmd);
+int	execute_builin(e_builtins builtin,t_cmd	*cmd, t_env **env, t_gc **gc);
+void    execute_command(t_tree *tree, int *status);
+//singals
+void	sig_handler(int status);
+void	sigq_handler(int s);
+void	sigd_handler(int s);
+
 #endif

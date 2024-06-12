@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipeline.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 17:24:25 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/06 17:41:07 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 15:17:09 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,6 @@
 void	close_pipes_and_dup(int pipe[2], int dupped_pipe)
 {
 	int closed;
-	int dup_pipes;
 
 	if (!dupped_pipe)
 		(closed  = 0, dupped_pipe  = 1);

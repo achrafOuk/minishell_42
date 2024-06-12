@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   get_val_var.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/05 18:30:51 by aerrfig           #+#    #+#             */
+/*   Updated: 2024/06/12 14:43:14 by aoukouho         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../minishell.h"
 
 char	*get_var(char *str, t_gc **gc)
@@ -38,8 +50,7 @@ char	*get_val(char *str, t_gc **gc)
 	while (str[i] && str[i] != '=')
 		i++;
 	i += (str[i] == '=');
-	while (str[i + g])
-		g++;
+	g = ft_strlen((str + i + g));
 	if (g == 0)
 		return (0);
 	val = su_malloc(g + 1, gc);
