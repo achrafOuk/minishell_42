@@ -255,8 +255,8 @@ int				ft_2dlen(char **arr);
 
 //execution
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
-void	execute_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc);
-int	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc);
+int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
+int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
 void	close_pipes_and_dup(int pipe[2], int dupped_pipe);
 
 // execution utils
@@ -267,5 +267,7 @@ void    execute_command(t_tree *tree, int *status);
 void	sig_handler(int status);
 void	sigq_handler(int s);
 void	sigd_handler(int s);
-
+// visualization
+void			draw_tree_hor(t_tree *tree);
+void			show_cmds(t_cmd *cmds);
 #endif

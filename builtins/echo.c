@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:05 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/18 15:30:29 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 16:12:05 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,9 +49,9 @@ int	echo(char **input)
 		}
 		i++;
 	}
-	if (has_newline && i != 1)
+	if (has_newline)
 	{
 		printf("\n");
 	}
-	return (1);
+	return (0);
 }

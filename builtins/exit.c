@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 18:31:16 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/29 14:01:19 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 16:14:13 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,11 +70,12 @@ void	ft_exit(char **input)
 	t_num			result;
 	unsigned char	exit_input;
 
-	if (!input)
+	if (!input[0])
 		exit(0);
 	if (input[1] != NULL)
 	{
-		ft_error("exit: too many algorithms\n");
+		ft_error("exit: too many arguments\n");
+		return ;
 	}
 	if (!is_valid_string(*input))
 	{

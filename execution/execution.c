@@ -6,45 +6,60 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:59:35 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/11 14:29:35 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/12 16:57:14 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void    create_pipe(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
+int   	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
 {
-    int pid;
+    int pid[2];
+    int status;
 
     if (pipe(tree->pipe) == -1)
-        (ft_error("cannot create pipe"), exit(130));
-    pid = fork();
-    if (pid == -1)
-        (ft_error("cannot create pipe"), exit(130));
-    if (pid == 0)
     {
-        dprintf(2,"this is child\n");
+	ft_error("cannot create pipe");
+	return (1);
+    }
+    pid[0] = fork();
+    if (pid[0] == -1)
+    {
+	ft_error("fork failed: resource temporarily unavailable");
+	return (1);
+    }
+    if (pid[0] == 0)
+    {
         close(tree->pipe[0]);
         if (dup2(tree->pipe[1], 1) == -1)
-            (ft_error("cannot dup files"), exit(130));
+            (ft_error("cannot dup files"), exit(1));
         close(tree->pipe[1]);
-        execute_cmd(tree->left, tree, env, gc);
-        exit(0);
+        status = execute_cmd(tree->left, env, gc);
+	exit(status);
     }
-    else
-    {
-        dprintf(2,"this is parent\n");
-        close(tree->pipe[1]);
-        if (dup2(tree->pipe[0], 0) == -1)
-            (ft_error("cannot dup files"), exit(130));
-        close(tree->pipe[0]);
-        execute_cmd(tree->right, tree, env, gc);
-        while (waitpid(pid,NULL, 0) != -1)
-            ;
-    }
+	pid[1] = fork();
+	if (pid[1] == -1)
+		(ft_error("fork failed: resource temporarily unavailable") ,(close(tree->pipe[0]), close(tree->pipe[1])), exit(1));
+	if (pid[1] == 0)
+	{
+		close(tree->pipe[1]);
+		if (dup2(tree->pipe[0], 0) == -1)
+		    (ft_error("cannot dup files"), exit(1));
+		close(tree->pipe[0]);
+		status = execute_cmd(tree->right, env, gc);
+		exit(status);
+	}
+	(close(tree->pipe[0]), close(tree->pipe[1]));
+        waitpid(pid[0], NULL, 0);
+	waitpid(pid[1], &status, 0);
+	if (WIFEXITED(status))
+		status = WEXITSTATUS(status);
+	else
+		status = 1; 
+    return (status);
 }
 
-int	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
+int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc)
 {
     int status;
     int builtin_num;
@@ -59,19 +74,29 @@ int	execute_single_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
     return (status);
 }
 
-void    execute_cmd(t_tree *tree, t_tree *old_head, t_env **env, t_gc **gc)
+int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc)
 {
+	int status;
     if (!tree)
-        return ;
+        return (0);
     if (tree->token->type == WORD)
     {
-        execute_single_cmd(tree, old_head, env, gc);
-        return ;
+        status = execute_single_cmd(tree, env, gc);
+        return (status);
     }
     if (tree->token->type == PIPE)
-        create_pipe(tree, tree, env, gc);
+        create_pipe(tree, env, gc);
+    if (tree->token->type == AND || tree->token->type == OR)
+    {
+		status = execute_cmd(tree->left, env, gc);
+		if (tree->token->type == AND  && status == 0)
+			status = execute_cmd(tree->right, env, gc);
+		if (tree->token->type == OR  && status != 0)
+			status = execute_cmd(tree->right, env, gc);
+    }
     close(tree->pipe[0]);
     close(tree->pipe[1]);
+    return (status);
 }
 
 void    travel_tree(t_tree *tree, t_env **env, t_gc **gc)
@@ -83,7 +108,7 @@ void    travel_tree(t_tree *tree, t_env **env, t_gc **gc)
     stdout = dup(1);
     if (!tree)
         return ;
-    execute_cmd(tree, NULL, env, gc);
+    execute_cmd(tree, env, gc);
     if (dup2(stdin, 0) == -1)
 	    (ft_error("cannot dup files"), exit(130));
     close(stdin);
