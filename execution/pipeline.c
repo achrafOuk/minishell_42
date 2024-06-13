@@ -12,17 +12,15 @@
 
 #include "../minishell.h"
 
-void	close_pipes_and_dup(int pipe[2], int dupped_pipe)
+void	dup_fd(int origin_fd, int dupped_fd)
 {
-	int closed;
-
-	if (!dupped_pipe)
-		(closed  = 0, dupped_pipe  = 1);
-	else
-		(closed  = 1, dupped_pipe  = 0);
-	close(pipe[closed]);
-	if (dup2(pipe[dupped_pipe], dupped_pipe) == -1)
-		(ft_error("cannot dup files"), exit(130));
-	close(pipe[dupped_pipe]);
-
+	if (dupped_fd != origin_fd)
+	{
+		if (dup2(dupped_fd, origin_fd) == -1)
+		{
+			ft_error("error dupping");
+			return ;
+		}
+		close(dupped_fd);
+	}
 }

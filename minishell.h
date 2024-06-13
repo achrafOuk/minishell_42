@@ -258,7 +258,7 @@ int				ft_2dlen(char **arr);
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
 int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
 int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
-void	close_pipes_and_dup(int pipe[2], int dupped_pipe);
+void	dup_fd(int origin_fd, int dupped_fd);
 
 // files and here_docs options
 void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp);

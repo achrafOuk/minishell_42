@@ -52,11 +52,10 @@ int   	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
 	(close(tree->pipe[0]), close(tree->pipe[1]));
         waitpid(pid[0], NULL, 0);
 	waitpid(pid[1], &status, 0);
-    
 	if (!WIFEXITED(status))
 		status = 1;
-    else 
-        status = WEXITSTATUS(status);
+	else 
+		status = WEXITSTATUS(status);
     return (status);
 }
 
@@ -67,6 +66,9 @@ int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc)
 
     status = 0;
     tree->token = get_cmd(tree->token, env, gc);
+    tree->token->fd_io = get_io_files(&tree->token->redirections);
+    dup_fd(0,tree->token->fd_io.in);
+    dup_fd(1,tree->token->fd_io.out);
     builtin_num = is_builtin(tree->token); 
     if (builtin_num)
 	    status = execute_builin(builtin_num,tree->token, env, gc);

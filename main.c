@@ -42,7 +42,6 @@ int	main(int argc, char **argv, char **env)
 	t_cmd	*cmds;
 	t_cmd	*tmp;
 	t_gc	*garb;
-	t_io_fd	or_fd;
 
 	garb = NULL;
 	msg = "aoukouho@minishell$ ";
@@ -69,7 +68,7 @@ int	main(int argc, char **argv, char **env)
 				{
 					cmds = parse_tokens(&tokens, &garb);
 					tmp = cmds;
-					while (cmds)
+					/*while (cmds)
 					{
 						open_all_here_docs(&cmds, &garb, &exp);
 						cmds->fd_io = get_io_files(&cmds->redirections);
@@ -94,13 +93,9 @@ int	main(int argc, char **argv, char **env)
 							i++;
 						}
 						cmds = cmds->next;
-					}
+					}*/
 					fill_tree(&tree, tmp, &garb);
 					travel_tree(tree, &exp, &garb);
-					dup2(or_fd.in, 0);
-					dup2(or_fd.out, 1);
-					close(or_fd.in);
-					close(or_fd.out);
 					//draw_tree_hor(tree);
 				}
 			}
