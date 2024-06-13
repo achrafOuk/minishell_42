@@ -14,7 +14,7 @@
 
 void	execute_command(t_tree *tree, int *status)
 {
-	int pid;
+	int	pid;
 
 	pid = fork();
 	if (pid == -1)
@@ -32,11 +32,11 @@ void	execute_command(t_tree *tree, int *status)
 	{
 		close(tree->pipe[0]);
 		close(tree->pipe[1]);
-		while (waitpid(pid ,status, 0) != -1)
+		while (waitpid(pid, status, 0) != -1)
 			;
-	   if (!WIFEXITED(*status))
+		if (!WIFEXITED(*status))
 			*status = 1;
-	   else 
+		else
 			*status = WEXITSTATUS(*status);
 	}
 }

@@ -132,7 +132,7 @@ char		*ft_strdup(char *s, t_gc **gc);
 int			ft_strlen(char *s);
 int			is_contain(char c, char *str);
 char		*ft_strstr(char *str, char *to_find);
-void		ft_error(char *msg);
+int		ft_error(char *msg);
 int			is_inside_q(char *str, int i);
 char		*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc);
 void		ft_swap(char **s1, char **s2);
@@ -256,8 +256,10 @@ int				ft_2dlen(char **arr);
 
 //execution
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
+int   	create_pipe(t_tree *tree, t_env **env, t_gc **gc);
 int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
 int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
+
 void	dup_fd(int origin_fd, int dupped_fd);
 
 // files and here_docs options
