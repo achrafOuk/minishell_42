@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 20:13:07 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/13 15:49:17 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,6 @@ int	main(int argc, char **argv, char **env)
 	t_env	*exp;
 	t_cmd	*cmds;
 	t_cmd	*tmp;
-	t_cmd	*cmds_t;
 	t_gc	*garb;
 	t_io_fd	or_fd;
 

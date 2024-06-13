@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:59:35 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 20:34:18 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/13 13:09:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,10 +52,11 @@ int   	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
 	(close(tree->pipe[0]), close(tree->pipe[1]));
         waitpid(pid[0], NULL, 0);
 	waitpid(pid[1], &status, 0);
-	if (WIFEXITED(status))
-		status = WEXITSTATUS(status);
-	else
-		status = 1; 
+    
+	if (!WIFEXITED(status))
+		status = 1;
+    else 
+        status = WEXITSTATUS(status);
     return (status);
 }
 
@@ -77,6 +78,8 @@ int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc)
 int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc)
 {
 	int status;
+
+    status = 0;
     if (!tree)
         return (0);
     if (tree->token->type == WORD && tree->token->str && ft_strlen(tree->token->str[0]))
@@ -85,13 +88,18 @@ int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc)
         return (status);
     }
     if (tree->token->type == PIPE)
-        create_pipe(tree, env, gc);
+        status = create_pipe(tree, env, gc);
+    
+    if (tree->token->type == WORD)
+        printf("%d-%s\n", status, tree->token->str[0]);
+            
     if (tree->token->type == AND || tree->token->type == OR)
     {
 		status = execute_cmd(tree->left, env, gc);
-		if (tree->token->type == AND  && status == 0)
-			status = execute_cmd(tree->right, env, gc);
-		if (tree->token->type == OR  && status != 0)
+        if (tree->left->token->type == WORD)
+            printf("%d-%s\n", status, tree->left->token->str[0]);
+		if ((tree->token->type == AND  && status == 0)
+            || (tree->token->type == OR  && status != 0))
 			status = execute_cmd(tree->right, env, gc);
     }
     close(tree->pipe[0]);

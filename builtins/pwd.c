@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:14 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 16:12:38 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/13 12:39:37 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int	pwd(void)
 {
 	char	*current_dir;
 
-	current_dir = getcwd(NULL, sizeof(current_dir));
+	current_dir = getcwd(NULL, 0);
 	printf("%s\n", current_dir);
 	free(current_dir);
 	return (0);
