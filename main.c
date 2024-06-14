@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/13 19:49:03 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/14 17:14:48 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,17 +69,6 @@ int	main(int argc, char **argv, char **env)
 					cmds = parse_tokens(&tokens, &garb);
 					open_all_here_docs(&cmds, &garb, &exp);
 					tmp = cmds;
-					while (cmds)
-					{
-						int i = 0;
-						while (cmds->str && cmds->str[i])
-						{
-							cmds->str[i] = resplace_expading(cmds->str[i], 0, &garb, &exp);
-							cmds->str[i] = remove_quotes(cmds->str[i], &garb);
-							i++;
-						}
-						cmds = cmds->next;
-					}
 					fill_tree(&tree, tmp, &garb);
 					travel_tree(tree, &exp, &garb);
 				}

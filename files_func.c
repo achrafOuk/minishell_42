@@ -6,17 +6,44 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/14 12:14:17 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/14 17:15:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
+char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp)
+{
+	char	*file;
+	int		i;
+	int		words;
+
+	i = -1;
+	words = 0;
+	if (!file_name)
+		return (0);
+	file = resplace_expading(file_name, 0, gc, exp);
+	file = remove_quotes(file, gc);
+	i = 0;
+	while (file && file[i])
+	{
+		while (file[i] && (file[i] == ' ' || file[i] == '\t'))
+			i++;
+		if (file[i])
+			words++;
+		while (file[i] && file[i] != ' ' && file[i] != '\t')
+			i++;
+	}
+	if (words != 1)
+		return (0);
+	return (file);
+}
+
 int	check_write_perm(char *file)
 {
 	struct stat	file_opt;
 
-	if (!ft_strlen(file))
+	if (!ft_strlen(file) || access(file, F_OK))
 		return (NOT_FOUND);
 	stat(file, &file_opt);
 	if (file_opt.st_mode < 32000)
@@ -106,9 +133,7 @@ t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp)
 	t_redirection	*curr;
 	t_io_fd			fd_io;
 
-	fd_io.in = 0;
-	fd_io.out = 1;
-	fd_io.err = 0;
+	fd_io = (t_io_fd) {.in = 0, .out = 1, .err = 0};
 	last_inp = NULL;
 	last_out = NULL;
 	if (!rids || !*rids)
@@ -116,6 +141,9 @@ t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp)
 	curr = *rids;
 	while (curr)
 	{
+		curr->file_name = detect_inavlid_red(curr->file_name, gc, exp);
+		if (!curr->file_name)
+			return (ft_error("ambigious redirect"), fd_io.err = 1, fd_io);
 		if ((curr->token == HERE_DOC || curr->token == IN_RID)
 			&& check_read_perm(curr->file_name, &fd_io.err, curr->token) > 0)
 			last_inp = curr;
