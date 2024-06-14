@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/11 19:09:34 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/14 12:14:17 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,53 +16,68 @@ int	check_write_perm(char *file)
 {
 	struct stat	file_opt;
 
-	if (access(file, F_OK) != 0)
+	if (!ft_strlen(file))
 		return (NOT_FOUND);
 	stat(file, &file_opt);
 	if (file_opt.st_mode < 32000)
-		return (ft_error("Is a directory") ,IS_DIR);
+		return (IS_DIR);
 	else
 	{
 		if (access(file, W_OK) == 0)
 			return (OK_F);
-		return (ft_error("permission denied"), NO_PERMISSIONS);
+		return (NO_PERMISSIONS);
 	}
 }
 
-int	check_read_perm(char *file)
+int	check_read_perm(char *file, int	*err, int type)
 {
 	struct stat	file_opt;
 
+	*err = 0;
+	if (type == HERE_DOC)
+		return (1);
 	if (access(file, F_OK) != 0)
-		return (ft_error("No such file or directory") ,NOT_FOUND);
+		return (ft_error("No such file or directory"), *err = 1, NOT_FOUND);
 	stat(file, &file_opt);
 	if (access(file, R_OK) == 0)
 		return (OK_F);
 	else
-		return (ft_error("permission denied"), NO_PERMISSIONS);
+		return (ft_error("permission denied"), *err = 1, NO_PERMISSIONS);
 }
 
-int	create_file(char *file_name)
+int	create_file(char *file_name, int *err, int type)
 {
 	int	fd;
 	int	stat;
 
+	*err = 0;
 	stat = check_write_perm(file_name);
 	if (stat == IS_DIR)
-		return (ft_error("is a directory\n"), -1);
+		return (ft_error("is a directory"), *err = 1, -1);
 	else if (stat == NO_PERMISSIONS)
-		return (ft_error("permission denied"), -1);
-	fd = open(file_name, O_TRUNC | O_CREAT | O_RDWR, 0644);
-	if (fd < 0)
-		return (ft_error("cannot create file"), -1);
-	close(fd);
+		return (ft_error("permission denied"), *err = 1, -1);
+	if (type == OUT_RID && (stat == 1 || stat == -1))
+	{
+		fd = open(file_name, O_TRUNC | O_CREAT | O_RDWR, 0644);
+		if (fd < 0)
+			return (ft_error("cannot create file"), *err = 1, -1);
+		close(fd);
+	}
+	else if (type == APPEND && stat == -1)
+	{
+		fd = open(file_name, O_CREAT | O_RDWR, 0644);
+		if (fd < 0)
+			return (ft_error("cannot create file"), *err = 1, -1);
+		close(fd);
+	}
 	return (0);
 }
 
-t_io_fd	open_files(t_redirection *out, t_redirection *in)
+t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 {
 	t_io_fd	fd_io;
 
+	fd_io.err = err;
 	if (out)
 	{
 		if (out->token == APPEND)
@@ -77,14 +92,14 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in)
 		if (in->token == HERE_DOC)
 			fd_io.in = in->fd;
 		else if (in->token == IN_RID)
-			fd_io.in = open(in->file_name, O_RDWR, 0644);
+			fd_io.in = open(in->file_name, O_RDONLY, 0644);
 	}
 	else
 		fd_io.in = 0;
 	return (fd_io);
 }
 
-t_io_fd	get_io_files(t_redirection **rids)
+t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp)
 {
 	t_redirection	*last_out;
 	t_redirection	*last_inp;
@@ -93,6 +108,7 @@ t_io_fd	get_io_files(t_redirection **rids)
 
 	fd_io.in = 0;
 	fd_io.out = 1;
+	fd_io.err = 0;
 	last_inp = NULL;
 	last_out = NULL;
 	if (!rids || !*rids)
@@ -100,17 +116,16 @@ t_io_fd	get_io_files(t_redirection **rids)
 	curr = *rids;
 	while (curr)
 	{
-		if (curr->token == HERE_DOC || (curr->token == IN_RID
-				&& check_read_perm(curr->file_name) > 0))
+		if ((curr->token == HERE_DOC || curr->token == IN_RID)
+			&& check_read_perm(curr->file_name, &fd_io.err, curr->token) > 0)
 			last_inp = curr;
-		else if (check_write_perm(curr->file_name) > -2
-			&& ((curr->token == OUT_RID && !create_file(curr->file_name))
-				|| curr->token == APPEND))
+		else if ((curr->token == APPEND || curr->token == OUT_RID)
+			&& create_file(curr->file_name, &fd_io.err, curr->token) >= 0)
 			last_out = curr;
 		else
 			return (fd_io);
 		curr = curr->next;
 	}
-	fd_io = open_files(last_out, last_inp);
+	fd_io = open_files(last_out, last_inp, fd_io.err);
 	return (fd_io);
 }

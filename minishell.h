@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 19:18:16 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/13 19:05:46 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,8 @@
 #define STDERR 2
 
 # define NOT_FOUND -1
-# define NO_PERMISSIONS -2
 # define IS_DIR -2
+# define NO_PERMISSIONS -3
 # define OK_F 1
 
 # define BUFFER_SIZE 2
@@ -103,6 +103,7 @@ typedef struct s_io_fd
 {
 	int	out;
 	int	in;
+	int	err;
 }	t_io_fd;
 
 typedef struct s_cmd
@@ -188,7 +189,7 @@ t_env	*dup_env(char **env, t_gc **gc);
 int		env_print(t_env **env);
 int		export_print(t_env **env, t_gc **gc);
 
-int		find_and_replace_env(t_env **env, char *to_find,
+int		find_and_rep_env(t_env **env, char *to_find,
 			char *replace, t_gc **gc);
 char	*find_env_val(t_env **env, char *to_find, t_gc **gc);
 int		export_func(t_env **env, char **args, t_gc **gc);
@@ -258,11 +259,11 @@ int				ft_2dlen(char **arr);
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
 int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
 int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
-void	dup_fd(int origin_fd, int dupped_fd);
+int	dup_fd(int origin_fd, int dupped_fd);
 
 // files and here_docs options
 void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp);
-t_io_fd	get_io_files(t_redirection **rids);
+t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp);
 
 // execution utils
 e_builtins 	is_builtin(t_cmd	*cmd);
