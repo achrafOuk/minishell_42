@@ -12,7 +12,7 @@
 
 #include "../minishell.h"
 
-void	ft_error(char *msg)
+int	ft_error(char *msg)
 {
 	int	i;
 
@@ -23,4 +23,5 @@ void	ft_error(char *msg)
 		i++;
 	}
 	write(STDERR, "\n", 1);
+	return (1);
 }

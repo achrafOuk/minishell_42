@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/13 19:05:46 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/14 15:02:04 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -133,7 +133,7 @@ char		*ft_strdup(char *s, t_gc **gc);
 int			ft_strlen(char *s);
 int			is_contain(char c, char *str);
 char		*ft_strstr(char *str, char *to_find);
-void		ft_error(char *msg);
+int		ft_error(char *msg);
 int			is_inside_q(char *str, int i);
 char		*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc);
 void		ft_swap(char **s1, char **s2);
@@ -257,6 +257,7 @@ int				ft_2dlen(char **arr);
 
 //execution
 t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
+int   	create_pipe(t_tree *tree, t_env **env, t_gc **gc);
 int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
 int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
 int	dup_fd(int origin_fd, int dupped_fd);
@@ -273,6 +274,7 @@ void    execute_command(t_tree *tree, int *status);
 void	sig_handler(int status);
 void	sigq_handler(int s);
 void	sigd_handler(int s);
+int	get_command_signal(int status);
 // visualization
 void			draw_tree_hor(t_tree *tree);
 void			show_cmds(t_cmd *cmds);
