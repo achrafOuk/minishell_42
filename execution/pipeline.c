@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 17:24:25 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 15:17:09 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/14 14:29:48 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,10 +39,7 @@ int	exit_status(t_tree *tree, int *pid)
 	(close(tree->pipe[0]), close(tree->pipe[1]));
 	waitpid(pid[0], NULL, 0);
 	waitpid(pid[1], &status, 0);
-	if (!WIFEXITED(status))
-		status = 1;
-	else
-		status = WEXITSTATUS(status);
+	status = get_command_signal(status);
 	return (status);
 }
 

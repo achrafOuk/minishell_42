@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 19:18:16 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/14 14:29:21 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -274,6 +274,7 @@ void    execute_command(t_tree *tree, int *status);
 void	sig_handler(int status);
 void	sigq_handler(int s);
 void	sigd_handler(int s);
+int	get_command_signal(int status);
 // visualization
 void			draw_tree_hor(t_tree *tree);
 void			show_cmds(t_cmd *cmds);
