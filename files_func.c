@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/14 17:15:07 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/15 14:37:17 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -142,7 +142,7 @@ t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp)
 	while (curr)
 	{
 		curr->file_name = detect_inavlid_red(curr->file_name, gc, exp);
-		if (!curr->file_name)
+		if (!curr->file_name && curr->token != HERE_DOC)
 			return (ft_error("ambigious redirect"), fd_io.err = 1, fd_io);
 		if ((curr->token == HERE_DOC || curr->token == IN_RID)
 			&& check_read_perm(curr->file_name, &fd_io.err, curr->token) > 0)

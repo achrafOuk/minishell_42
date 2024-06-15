@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 20:31:07 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/15 13:10:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,8 +87,8 @@ void	search_and_destroy(t_env **env, char *arg)
 	en = *env;
 	if (en && envcmp(en->en, arg))
 	{
-		tmp = en;
-		en = tmp->next;
+		*env = en->next;
+		return ;
 	}
 	while (en->next && !envcmp(en->next->en, arg))
 		en = en->next;

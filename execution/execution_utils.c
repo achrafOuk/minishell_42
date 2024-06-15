@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 20:17:20 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/15 16:15:17 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ e_builtins	is_builtin(t_cmd	*cmd)
 	char	*builtins[8];
 	int		i;
 
+	if (!cmd->str)
+		return (0);
 	builtins[0] = "echo";
 	builtins[1] = "cd";
 	builtins[2] = "env";
@@ -41,7 +43,7 @@ t_cmd	*get_cmd_path(t_cmd	*cmd, t_env **env, t_gc **gc)
 	char	*cmd_path;
 	char	**paths;
 
-	if (cmd->str && !ft_strlen(cmd->str[0]))
+	if ((cmd->str && !ft_strlen(cmd->str[0])) || !cmd->str)
 		return (cmd);
 	path = find_env_val(env, "PATH", gc);
 	paths = ft_split(path, ':', gc);

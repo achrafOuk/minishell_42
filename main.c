@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/14 17:14:48 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/15 16:04:08 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,21 +17,6 @@ void	free_array()
     system("leaks a.out");
 }
 
-void	execution_parsing(t_cmd *cmds, t_gc **gc, t_env **exp)
-{
-	int	i;
-
-	i = 0;
-	while (cmds->str && cmds->str[i])
-	{
-		cmds->str[i] = resplace_expading(cmds->str[i], 0, gc, exp);
-		cmds->str[i] = remove_spaces(cmds->str[i], gc);
-		cmds->str[i] = remove_quotes(cmds->str[i], gc);
-		// split variable $a="  a     b  "
-		i++;
-	}
-}
-
 int	main(int argc, char **argv, char **env)
 {
 	char	*msg;
@@ -40,12 +25,16 @@ int	main(int argc, char **argv, char **env)
 	t_tree	*tree;
 	t_env	*exp;
 	t_cmd	*cmds;
-	t_cmd	*tmp;
 	t_gc	*garb;
 
 	garb = NULL;
 	msg = "aoukouho@minishell$ ";
 	exp = dup_env(env, &garb);
+	if (!find_env_val(&exp, "PATH", &garb))
+	{
+		if (!find_and_rep_env(&exp, "PATH", DEF_PATH, &garb))
+			lst_add_back_env(&exp, create_env(DEF_PATH, &garb));
+	}
 	rl_catch_signals = 0;
 	signal(SIGINT, sig_handler);
 	signal(SIGQUIT, sigq_handler);
@@ -68,8 +57,7 @@ int	main(int argc, char **argv, char **env)
 				{
 					cmds = parse_tokens(&tokens, &garb);
 					open_all_here_docs(&cmds, &garb, &exp);
-					tmp = cmds;
-					fill_tree(&tree, tmp, &garb);
+					fill_tree(&tree, cmds, &garb);
 					travel_tree(tree, &exp, &garb);
 				}
 			}

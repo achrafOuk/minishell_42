@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pipeline.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 17:24:25 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/14 14:29:48 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/15 14:43:35 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,15 +70,16 @@ int	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
 	return (status);
 }
 
-void	dup_fd(int origin_fd, int dupped_fd)
+int	dup_fd(int origin_fd, int dupped_fd)
 {
 	if (dupped_fd != origin_fd)
 	{
 		if (dup2(dupped_fd, origin_fd) == -1)
 		{
 			ft_error("error dupping");
-			return ;
+			return (1);
 		}
 		close(dupped_fd);
 	}
+	return (0);
 }

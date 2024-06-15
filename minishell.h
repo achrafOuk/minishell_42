@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/14 15:02:04 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/15 16:50:44 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,8 @@
 # define OK_F 1
 
 # define BUFFER_SIZE 2
+
+# define DEF_PATH "PATH=/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:."
 
 typedef	struct s_env
 {
@@ -178,6 +180,8 @@ void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type);
 //int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
 //int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
 void	travel_tree(t_tree *tree, t_env **env, t_gc **gc);
+char	**expand_cmd(char **args, t_env **env, t_gc **gc);
+char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp);
 
 //  env-ops
 t_env	*get_last_node_env(t_env **head);
@@ -239,19 +243,18 @@ typedef struct s_exanding
 
 }	t_exanding;
 
-char	*find_value(t_exanding *expanders, char	*name);
 char	*resplace_expading(char *exp, int isHereDoc, t_gc **gc, t_env **env);
-char	*replace_value(char *expading);
 void	init_expanding_data(t_exanding *t_expand);
 int		is_valid_expander(char *expading);
 char	*remove_quotes(char	*str, t_gc **gc);
+char	**expand_cmd(char **args, t_env **env, t_gc **gc);
+int	is_expandable(char *expression, int index);
 int		is_quote(char c);
 
 char			*resplace_expading(char *exp, int isHereDoc,
 					t_gc **gc, t_env **env);
 void			init_expanding_data(t_exanding *t_expand);
 int				is_valid_expander(char *expading);
-char			*remove_spaces(char *str, t_gc **gc);
 int				is_quote(char c);
 int				ft_2dlen(char **arr);
 
