@@ -12,85 +12,116 @@
 
 #include "../minishell.h"
 
-static int	count_expands(char *to_exp, t_gc **gc)
+int	is_quoted(char *str)
+{
+	int	i;
+
+	i = 0;
+	if (!ft_strlen(str))
+		return (0);
+	while (str[i] && (str[i] == '\'' || str[i] == '\"'))
+		i++;
+	if (str[i])
+		return (is_inside_q(str, i));
+	return (0);
+}
+
+static int	count_expands(char *to_exp)
 {
 	int		i;
 	int		words;
-	char	*file;
 
 	i = 0;
 	words = 0;
-	file = remove_quotes(to_exp, gc);
-	while (file && file[i])
+	if (!ft_strlen(to_exp))
+		return (0);
+	while (to_exp && to_exp[i])
 	{
-		while (file[i] && (file[i] == ' ' || file[i] == '\t'))
+		while (to_exp[i] && (to_exp[i] == ' ' || to_exp[i] == '\t'))
 			i++;
-		if (file[i])
+		if (to_exp[i])
 			words++;
-		while (file[i] && file[i] != ' ' && file[i] != '\t')
+		while (to_exp[i] && to_exp[i] != ' ' && to_exp[i] != '\t')
 			i++;
 	}
 	return (words);
 }
+
 static int	count_cmd_args(char **args, t_env **env, t_gc **gc)
 {
 	int		i;
 	int		c;
-	char	*tmp;
+	char	*ex;
 
-	i = 0;
+	i = -1;
 	c = 0;
-	if (!args || !*args)
-		return (0);
-	while (args[i])
+	while (args && args[++i])
 	{
-		tmp = resplace_expading(args[i], 0, gc, env);
-		if (tmp && !ft_strcmp("\"\"", tmp) || !ft_strcmp("\'\'", tmp))
+		ex = resplace_expading(args[i], 0, gc, env);
+		if (ex && (!ft_strcmp("\"\"", ex) || !ft_strcmp("\'\'", ex)))
 			c++;
-		else if (ft_strlen(tmp))
-			c += count_expands(tmp, gc);
-		i++;
+		else
+		{
+			if (!ft_strcmp(ex, args[i]))
+				c++;
+			else
+			{
+				if (is_quoted(ex))
+					c++;
+				else
+					c += count_expands(remove_quotes(ex, gc));
+			}
+		}
 	}
 	return (c);
+}
+
+void	get_expanded(char **cmd_args, int *k, char *ex, t_gc **gc)
+{
+	int		j;
+	int		l;
+	char	**tmp;
+
+	l = *k;
+	j = 0;
+	if (is_quoted(ex))
+		cmd_args[l++] = remove_quotes(ex, gc);
+	else
+	{
+		tmp = js_split(remove_quotes(ex, gc), " 	", gc);
+		while (tmp && tmp[j])
+		{
+			if (ft_strcmp(tmp[j], " ") && ft_strcmp(tmp[j], "	"))
+				cmd_args[l++] = tmp[j];
+			j++;
+		}
+	}
+	*k = l;
 }
 
 char	**expand_cmd(char **args, t_env **env, t_gc **gc)
 {
 	char	**cmd_args;
-	char	**tmp;
-	char	*temp;
+	char	*ex;
 	int		count;
 	int		i;
 	int		k;
-	int		j;
 
-	i = 0;
+	i = -1;
 	k = 0;
-	j = -1;
-	tmp = NULL;
 	count = count_cmd_args(args, env, gc);
 	if (!count)
 		return (0);
 	cmd_args = su_malloc(sizeof(char *) * (count + 1), gc);
-	while (args[i])
+	while (args[++i])
 	{
-		temp = resplace_expading(args[i], 0, gc, env);
-		if (!ft_strcmp("\"\"", temp) || !ft_strcmp("\'\'", temp))
+		ex = resplace_expading(args[i], 0, gc, env);
+		if (ex && !ft_strcmp("\"\"", ex) || !ft_strcmp("\'\'", ex))
 			cmd_args[k++] = ft_strdup("", gc);
-		if (count_expands(temp, gc) >= 1 && (remove_quotes(temp, gc)[0] == '$'))
-		{
-			temp = remove_quotes(temp, gc);
-			tmp = js_split(temp, " 	", gc);
-			while (tmp[++j])
-			{
-				if (ft_strcmp(tmp[j], " ") && ft_strcmp(tmp[j], "\t"))
-					cmd_args[k++] = tmp[j];
-			}
-			j = -1;
-		}
+		else if (!ft_strcmp(ex, args[i]))
+			cmd_args[k++] = remove_quotes(args[i], gc);
 		else
-			cmd_args[k++] = remove_quotes(temp, gc);
-		i++;
+			get_expanded(cmd_args, &k, ex, gc);
 	}
 	cmd_args[k] = 0;
 	return (cmd_args);

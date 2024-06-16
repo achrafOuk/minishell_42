@@ -28,7 +28,7 @@ int	env_print(t_env **env)
 		}
 		en = en->next;
 	}
-	return (1);
+	return (0);
 }
 
 int	export_print(t_env **env, t_gc **gc)
@@ -57,7 +57,7 @@ int	export_print(t_env **env, t_gc **gc)
 		ft_putstr("\n");
 		en = en->next;
 	}
-	return (1);
+	return (0);
 }
 
 t_env	*dup_env(char **env, t_gc **gc)

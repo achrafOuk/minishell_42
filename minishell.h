@@ -181,7 +181,6 @@ void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type);
 //int	travel_tree(t_tree	*tree, t_env **env, t_gc **gc, int	status);
 void	travel_tree(t_tree *tree, t_env **env, t_gc **gc);
 char	**expand_cmd(char **args, t_env **env, t_gc **gc);
-char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp);
 
 //  env-ops
 t_env	*get_last_node_env(t_env **head);
