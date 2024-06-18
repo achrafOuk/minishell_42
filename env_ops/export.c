@@ -79,7 +79,7 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 		export_print(env, gc);
 	while (args && args[++i])
 	{
-		err += is_valid_ident(args[i]);
+		err += !is_valid_ident(args[i]);
 		if (is_valid_ident(args[i]))
 		{
 			if (!find_and_rep_env(env, env_pair(args[i], gc).var, args[i], gc))
