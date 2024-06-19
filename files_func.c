@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/19 12:43:14 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 17:19:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,8 @@ char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp)
 	if (!file_name)
 		return (0);
 	file = resplace_expading(file_name, 0, gc, exp);
+	if (is_quoted(file))
+		return (remove_quotes(file, gc));
 	file = remove_quotes(file, gc);
 	i = 0;
 	while (file && file[i])

@@ -3,20 +3,27 @@
 /*                                                        :::      ::::::::   */
 /*   build_tree.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 18:11:59 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 14:45:54 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/19 18:17:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
+t_cmd	*find_last_token(t_cmd	*tokens)
+{
+	while (tokens->next)
+		tokens = tokens->next;
+	return (tokens);
+}
+
 t_cmd	*find_unvisited_parantesis(t_cmd *tokens)
 {
 	while (tokens)
 	{
-		if (tokens->type == OPEN_BRAC && !tokens->is_visited)
+		if (tokens->type == CLOSED_BRAC && !tokens->is_visited)
 			return (tokens);
 		tokens = tokens->next;
 	}
@@ -39,13 +46,15 @@ void	build_tree(t_tree **tree, t_cmd *tokens, int in_pars, t_gc **gc)
 {
 	t_tree_data	data;
 	t_cmd		*token;
+	t_cmd		*last;
 
 	data.tree = tree;
 	data.gc = gc;
-	find_operation(data, tokens, in_pars, 1);
-	find_operation(data, tokens, in_pars, 0);
+	last = find_last_token(tokens);
+	find_operation(data, last, in_pars, 1);
+	find_operation(data, last, in_pars, 0);
 	token = find_unvisited_parantesis(tokens);
-	if (tokens->type == OPEN_BRAC)
+	if (tokens->type == CLOSED_BRAC)
 		tokens->is_visited = 1;
 	while (token)
 	{

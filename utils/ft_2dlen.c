@@ -11,8 +11,7 @@ int	ft_2dlen(char **arr)
 		return (0);
 	while (arr[i])
 	{
-		if (ft_strlen(arr[i]) > 0)
-			c++;
+		c++;
 		i++;
 	}
 	return (c);

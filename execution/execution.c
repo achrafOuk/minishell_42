@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:59:35 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 15:07:19 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 17:40:51 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,8 @@ int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc)
 		return (1);
 	if (dup_fd(1, tree->token->fd_io.out))
 		return (1);
+	if (!ft_2dlen(tree->token->str))
+		return (0);
 	builtin_num = is_builtin(tree->token);
 	if (builtin_num)
 		status = execute_builin(builtin_num, tree->token, env, gc);

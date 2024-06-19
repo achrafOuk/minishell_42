@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 18:22:19 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 20:23:57 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 17:30:20 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@ int	is_valid_ident(char *str)
 	int	i;
 
 	i = 0;
-	if (!str)
-		return (1);
+	if (!ft_strlen(str))
+		return (0);
 	if ((str[0] >= '0' && str[0] <= '9') || str[0] == '=')
 		return (0);
 	while (str[i] && (str[i] != '=' && str[i] != '+'))
@@ -45,8 +45,8 @@ int	is_valid_ident_unset(char *str)
 	int	i;
 
 	i = 0;
-	if (!str)
-		return (1);
+	if (!ft_strlen(str))
+		return (0);
 	if (str[0] && str[0] >= '0' && str[0] <= '9')
 		return (0);
 	while (str[i])

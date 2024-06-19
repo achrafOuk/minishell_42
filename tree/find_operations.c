@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   find_operations.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/18 16:14:02 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 14:45:42 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/19 18:05:27 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,8 +26,8 @@ void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type)
 	paratesis_n = 0;
 	while (token)
 	{
-		paratesis_n += (token->type == OPEN_BRAC);
-		if (token->type == CLOSED_BRAC)
+		paratesis_n += (token->type == CLOSED_BRAC);
+		if (token->type == OPEN_BRAC)
 		{
 			paratesis_n--;
 			if (in_pars && !paratesis_n)
@@ -43,6 +43,6 @@ void	find_operation(t_tree_data data, t_cmd *token, int in_pars, int type)
 					return ;
 			}
 		}
-		token = token->next;
+		token = token->prev;
 	}
 }

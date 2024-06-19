@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 14:55:32 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 17:18:26 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -255,6 +255,7 @@ char			*resplace_expading(char *exp, int isHereDoc,
 void			init_expanding_data(t_exanding *t_expand);
 int				is_valid_expander(char *expading);
 int				is_quote(char c);
+int				is_quoted(char *str);
 int				ft_2dlen(char **arr);
 
 //execution

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:59 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 20:12:32 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 18:08:17 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,12 +20,13 @@ t_cmd	*create_token_cmd(int type, t_gc **gc)
 	if (!cmd)
 		return (0);
 	cmd->str = NULL;
-	if (type == OR || type == AND || type == PIPE)
+	if (type >= PIPE && type <= OPEN_BRAC)
 		cmd->type = type;
 	else
 		cmd->type = WORD;
 	cmd->redirections = NULL;
 	cmd->next = NULL;
+	cmd->prev = NULL;
 	cmd->is_visited = 0;
 	cmd->index = 0;
 	return (cmd);

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 14:59:42 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 17:14:26 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,11 @@ int	main(int argc, char **argv, char **env)
 	t_cmd	*cmds;
 	t_gc	*garb;
 
+	if (!isatty(0))
+	{
+		ft_error("TTY Error");
+		return (0);
+	}
 	garb = NULL;
 	msg = "aoukouho@minishell$ ";
 	exp = dup_env(env, &garb);
