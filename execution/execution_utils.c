@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/15 16:15:17 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 15:04:29 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,9 +46,11 @@ t_cmd	*get_cmd_path(t_cmd	*cmd, t_env **env, t_gc **gc)
 	if ((cmd->str && !ft_strlen(cmd->str[0])) || !cmd->str)
 		return (cmd);
 	path = find_env_val(env, "PATH", gc);
+	if (path == NULL)
+		return (cmd);
 	paths = ft_split(path, ':', gc);
 	i = -1;
-	while (paths[++i])
+	while (paths && paths[++i])
 	{
 		cmd_path = ft_strjoin(paths[i], "/", gc);
 		if (!cmd_path)
@@ -57,10 +59,7 @@ t_cmd	*get_cmd_path(t_cmd	*cmd, t_env **env, t_gc **gc)
 		if (!cmd_path)
 			return (NULL);
 		if (access(cmd_path, X_OK) == 0)
-		{
-			cmd->str[0] = cmd_path;
-			return (cmd);
-		}
+			return (cmd->str[0] = cmd_path, cmd);
 	}
 	return (cmd);
 }

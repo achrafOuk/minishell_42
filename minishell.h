@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/15 16:50:44 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 14:55:32 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -271,7 +271,8 @@ t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp);
 // execution utils
 e_builtins 	is_builtin(t_cmd	*cmd);
 int	execute_builin(e_builtins builtin,t_cmd	*cmd, t_env **env, t_gc **gc);
-void    execute_command(t_tree *tree, int *status);
+char	**env_to_arr(t_env **env, t_gc **gc);
+void	execute_command(t_tree *tree, int *status, t_env **env, t_gc **gc);
 //singals
 void	sig_handler(int status);
 void	sigq_handler(int s);

@@ -6,13 +6,13 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 14:09:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 13:00:58 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 15:06:30 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void	execute_command(t_tree *tree, int *status)
+void	execute_command(t_tree *tree, int *status, t_env **env, t_gc **gc)
 {
 	int	pid;
 
@@ -24,10 +24,10 @@ void	execute_command(t_tree *tree, int *status)
 	}
 	if (pid == 0)
 	{
-		if (execve(tree->token->str[0], tree->token->str, NULL) == -1)
+		if (execve(tree->token->str[0], tree->token->str,
+				env_to_arr(env, gc)) == -1)
 		{
-			close(tree->pipe[0]);
-			close(tree->pipe[1]);
+			(close(tree->pipe[0]), close(tree->pipe[1]));
 			(ft_error("cannot find command"), exit(127));
 		}
 	}

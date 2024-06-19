@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   gc.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:20 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 15:02:41 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/19 14:49:25 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,19 +46,20 @@ void	*su_malloc(int size, t_gc **gc)
 	void	*ptr;
 	t_gc	*g;
 
-	if (!gc)
-	{
-		ptr = malloc(size);
-		if (!ptr)
-			return (0);
-		return (ptr);
-	}
 	ptr = malloc(size);
 	if (!ptr)
-		return (clean_all_memory(gc), (void *) NULL);
+	{
+		clean_all_memory(gc);
+		ft_error("malloc failed");
+		exit(0);
+	}
 	g = malloc(sizeof(t_gc));
 	if (!g)
-		return (clean_all_memory(gc), (void *) NULL);
+	{
+		clean_all_memory(gc);
+		ft_error("malloc failed");
+		exit(0);
+	}
 	g->ptr = ptr;
 	g->next = 0;
 	lst_add_back_gc(gc, g);

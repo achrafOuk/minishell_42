@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:35 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 20:30:11 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 14:51:21 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,4 +95,41 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 			printf("invalid identifier '%s'\n", args[i]);
 	}
 	return (err > 0);
+}
+
+int	env_len(t_env **exp)
+{
+	t_env	*env;
+	int		i;
+
+	i = 0;
+	if (!exp || !*exp)
+		return (0);
+	env = *exp;
+	while (env)
+	{
+		i++;
+		env = env->next;
+	}
+	return (i);
+}
+
+char	**env_to_arr(t_env **env, t_gc **gc)
+{
+	char	**res;
+	t_env	*exp;
+	int		i;
+
+	i = 0;
+	if (!env_len(env))
+		return (0);
+	res = su_malloc(sizeof(char *) * (env_len(env) + 1), gc);
+	exp = *env;
+	while (exp)
+	{
+		res[i++] = ft_strdup(exp->en, gc);
+		exp = exp->next;
+	}
+	res[i] = 0;
+	return (res);
 }
