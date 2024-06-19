@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 14:09:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/14 14:59:34 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/19 13:00:58 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,10 @@ void	execute_command(t_tree *tree, int *status)
 
 	pid = fork();
 	if (pid == -1)
-		(ft_error("cannot create pipe"), exit(130));
+	{
+		ft_error("fork failed: resource temporarily unavailable");
+		return ;
+	}
 	if (pid == 0)
 	{
 		if (execve(tree->token->str[0], tree->token->str, NULL) == -1)

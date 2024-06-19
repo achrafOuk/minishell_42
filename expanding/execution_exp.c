@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:23:20 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/15 17:01:38 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 12:39:51 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ void	get_expanded(char **cmd_args, int *k, char *ex, t_gc **gc)
 		cmd_args[l++] = remove_quotes(ex, gc);
 	else
 	{
-		tmp = js_split(remove_quotes(ex, gc), " 	", gc);
+		tmp = js_split(ex, " 	", gc);
 		while (tmp && tmp[j])
 		{
 			if (ft_strcmp(tmp[j], " ") && ft_strcmp(tmp[j], "	"))

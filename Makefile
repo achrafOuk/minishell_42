@@ -6,7 +6,7 @@
 #    By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/05/29 14:44:06 by aoukouho          #+#    #+#              #
-#    Updated: 2024/06/15 16:05:50 by aerrfig          ###   ########.fr        #
+#    Updated: 2024/06/19 12:16:57 by aerrfig          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -26,11 +26,11 @@ READLINE_PATH = $(shell brew --prefix readline)
 all: $(NAME)
 
 $(NAME): $(OBJS) $(HEADERS)
-	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -lreadline
+	@$(CC) $(CFLAGS) $(OBJS) -o $(NAME) -L$(READLINE_PATH)/lib -lreadline
 	@echo "compiling the mandatory part"
 
 %.o: %.c 
-	@$(CC) $(CFLAGS) -c $< -o $@ 
+	@$(CC) $(CFLAGS) -I $(READLINE_PATH)/include -c  $< -o $@ 
 re: fclean all
 
 clean:

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   signals.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/14 14:06:29 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/14 14:58:25 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/19 13:05:02 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,6 @@
 
 int	get_command_signal(int status)
 {
-	int	signal;
-
-	signal = 0;
 	if (WIFSIGNALED(status))
 		return (status  + 128);
 	if (!WIFEXITED(status))

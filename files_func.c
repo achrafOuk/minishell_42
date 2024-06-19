@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/15 14:37:17 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 12:43:14 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ int	check_write_perm(char *file)
 	if (!ft_strlen(file) || access(file, F_OK))
 		return (NOT_FOUND);
 	stat(file, &file_opt);
-	if (file_opt.st_mode < 32000)
+	if (S_ISDIR(file_opt.st_mode))
 		return (IS_DIR);
 	else
 	{

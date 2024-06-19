@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/15 16:04:08 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/19 12:30:18 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ int	main(int argc, char **argv, char **env)
 		}
 		else
 			(write(2, "syntax error\n", 14));
+		free(input);
 		input = readline(msg);
 	}
 	clean_all_memory(&garb);
