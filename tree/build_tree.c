@@ -15,9 +15,32 @@
 void	build_pipes_subtree(t_tree **tree, t_cmd **tokens, t_gc **gc)
 {
 	t_tree	*subtree;
+	t_tree	*op;
 
-	while (*tokens && ((*tokens)->type != AND && (*tokens)->type != OR))
+	op = create_node(*tokens, gc);	
+        *tokens = (*tokens)->next;
+	if (!*tokens)
 	{
+		*tree = op;
+		return ;
+	}
+	while ((*tokens) )
+	{
+		if ((*tokens)->type == PIPE)
+		{
+			subtree = create_node(*tokens, gc);	
+			subtree->left = create_node((*tokens)->prev, gc);
+			if (!*tree)
+			{
+				*tree = subtree;
+				build_pipes_subtree(&(*tree)->right, &(*tokens)->next, gc);
+			}
+			else
+			{
+				(*tree)->right = subtree;
+				build_pipes_subtree(&(*tree)->right, &(*tokens)->next, gc);
+			}
+		}
 		*tokens = (*tokens)->next;
 	}
 }
@@ -31,6 +54,11 @@ void	find_logical_op(t_tree **tree, t_cmd **tokens, t_gc **gc)
 
 	op = create_node(*tokens, gc);	
         *tokens = (*tokens)->next;
+	if (!*tokens)
+	{
+		*tree = op;
+		return ;
+	}
 	while (*tokens)
 	{
 		if ((*tokens)->type == AND || (*tokens)->type == OR)
@@ -49,5 +77,7 @@ void	fill_tree(t_tree **tree, t_cmd *tokens, t_gc **gc)
 {
 	if (!tree || !tokens)
 		return ;
-	find_logical_op(tree, &tokens, gc);
+	//find_logical_op(tree, &tokens, gc);
+	build_pipes_subtree(tree, &tokens, gc);
+
 }
