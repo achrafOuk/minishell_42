@@ -12,67 +12,69 @@
 
 #include "minishell.h"
 
-void	free_array()
+void	catch_signals(void)
 {
-    system("leaks a.out");
+	rl_catch_signals = 0;
+	signal(SIGINT, sig_handler);
+	signal(SIGQUIT, sigq_handler);
+}
+
+void	execute(t_minishell *data)
+{
+	if (!closed_quotes(data->input) && !closed_paranthesis(data->input))
+	{
+		data->tokens = get_tokens(data->input, &data->garb);
+		if (data->tokens)
+		{
+			if (is_syntax_error(&data->tokens))
+				(ft_error(SYNTAX_ERR), rl_replace_line("", 0));
+			else
+			{
+				data->cmds = parse_tokens(&data->tokens, &data->garb);
+				open_all_here_docs(&data->cmds, &data->garb, &data->exp);
+				fill_tree(&data->tree, data->cmds, &data->garb);
+				travel_tree(data->tree, &data->exp, &data->garb);
+			}
+		}
+	}
+	else
+		ft_error(SYNTAX_ERR);
+}
+
+void	readline_and_execute(char *msg, t_minishell *data)
+{
+	data->input = readline(msg);
+	while (data->input)
+	{
+		if (ft_strlen(data->input))
+			add_history(data->input);
+		data->tree = NULL;
+		execute(data);
+		free(data->input);
+		data->input = readline(msg);
+	}
 }
 
 int	main(int argc, char **argv, char **env)
 {
-	char	*msg;
-	char	*input;
-	t_token	*tokens;
-	t_tree	*tree;
-	t_env	*exp;
-	t_cmd	*cmds;
-	t_gc	*garb;
+	t_minishell	data;
+	char		*msg;
 
 	if (!isatty(0))
-	{
-		ft_error(TTY_ERR);
-		return (0);
-	}
-	garb = NULL;
-	msg = "aoukouho@minishell$ ";
-	exp = dup_env(env, &garb);
-	if (!find_env_val(&exp, "PATH", &garb))
-	{
-		if (!find_and_rep_env(&exp, "PATH", DEF_PATH, &garb))
-			lst_add_back_env(&exp, create_env(DEF_PATH, &garb));
-	}
-	rl_catch_signals = 0;
-	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, sigq_handler);
-	input = readline(msg);
+		return (ft_error(TTY_ERR));
 	(void)argc;
 	(void)argv;
-	while (input)
+	data.garb = NULL;
+	msg = "aoukouho@minishell$ ";
+	data.exp = dup_env(env, &data.garb);
+	if (!find_env_val(&data.exp, "PATH", &data.garb))
 	{
-		if (ft_strlen(input))
-			add_history(input);
-		tree = NULL;
-		if (!closed_quotes(input) && !closed_paranthesis(input))
-		{
-			tokens = get_tokens(input, &garb);
-			if (tokens)
-			{
-				if (is_syntax_error(&tokens))
-					(write(2, "syntax error\n", 14), rl_replace_line("", 0));
-				else
-				{
-					cmds = parse_tokens(&tokens, &garb);
-					open_all_here_docs(&cmds, &garb, &exp);
-					fill_tree(&tree, cmds, &garb);
-					travel_tree(tree, &exp, &garb);
-				}
-			}
-		}
-		else
-			(write(2, "syntax error\n", 14));
-		free(input);
-		input = readline(msg);
+		if (!find_and_rep_env(&data.exp, "PATH", DEF_PATH, &data.garb))
+			lst_add_back_env(&data.exp, create_env(DEF_PATH, &data.garb));
 	}
-	clean_all_memory(&garb);
+	catch_signals();
+	readline_and_execute(msg, &data);
+	clean_all_memory(&data.garb);
 	printf("exit\n");
-	return 0;
+	return (0);
 }
