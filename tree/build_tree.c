@@ -3,70 +3,54 @@
 /*                                                        :::      ::::::::   */
 /*   build_tree.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/12 18:11:59 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 18:17:57 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/20 17:15:30 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-t_cmd	*find_last_token(t_cmd	*tokens)
+void	find_logical_op_im(t_tree **tree, t_cmd **tokens, t_gc **gc)
 {
-	while (tokens->next)
-		tokens = tokens->next;
-	return (tokens);
-}
+	t_tree	*token;
+	t_tree	*subtree;
+	t_tree	*op;
 
-t_cmd	*find_unvisited_parantesis(t_cmd *tokens)
-{
-	while (tokens)
+	*tokens = (*tokens)->next;
+	op = NULL;
+
+	token = create_node(*tokens, gc);
+	*tokens = (*tokens)->next;
+	if (!*tokens)
 	{
-		if (tokens->type == CLOSED_BRAC && !tokens->is_visited)
-			return (tokens);
-		tokens = tokens->next;
+		*tree = token;
+		return ;
 	}
-	return (NULL);
-}
-
-void	fill_tree_with_words(t_tree **tree, t_cmd *tokens, t_gc **gc)
-{
-	while (tokens)
+	while (*tokens)
 	{
-		if (tokens->type < PIPE)
+		if ((*tokens)->type == AND || (*tokens)->type == OR)
 		{
-			*tree = insert(*tree, tokens, gc);
+			subtree = create_node(*tokens, gc);
+			subtree->left = create_node((*tokens)->prev, gc);
+			subtree->right = create_node((*tokens)->next, gc);		
+			if (op)
+			{
+				op->left = subtree;
+				*tree = op;
+			}
+			else
+				*tree = subtree;
+			op = subtree;
 		}
-		tokens = tokens->next;
-	}
-}
-
-void	build_tree(t_tree **tree, t_cmd *tokens, int in_pars, t_gc **gc)
-{
-	t_tree_data	data;
-	t_cmd		*token;
-	t_cmd		*last;
-
-	data.tree = tree;
-	data.gc = gc;
-	last = find_last_token(tokens);
-	find_operation(data, last, in_pars, FIND_LOGICAL_OP);
-	find_operation(data, last, in_pars, FIND_PIPE);
-	token = find_unvisited_parantesis(tokens);
-	if (tokens->type == CLOSED_BRAC)
-		tokens->is_visited = 1;
-	while (token)
-	{
-		build_tree(tree, token, 1, gc);
-		token = find_unvisited_parantesis(tokens);
+		*tokens = (*tokens)->next;
 	}
 }
 
 void	fill_tree(t_tree **tree, t_cmd *tokens, t_gc **gc)
 {
-	if (!tokens)
+	if (!tree || !tokens)
 		return ;
-	build_tree(tree, tokens, 0, gc);
-	fill_tree_with_words(tree, tokens, gc);
+	find_logical_op_im(tree, &tokens, gc);
 }

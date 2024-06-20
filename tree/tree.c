@@ -17,12 +17,11 @@ t_tree	*create_node(t_cmd *token, t_gc **gc)
 	t_tree	*node;
 
 	node = su_malloc(sizeof(t_tree), gc);
-	if (node)
-	{
-		node->token = token;
-		node->right = NULL;
-		node->left = NULL;
-	}
+	if (!node)
+		exit(ft_error(MALLOC_ERR));
+	node->token = token;
+	node->right = NULL;
+	node->left = NULL;
 	return (node);
 }
 

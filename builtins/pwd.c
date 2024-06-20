@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:14 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/13 12:39:37 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/20 16:45:12 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,7 @@ int	pwd(void)
 
 	current_dir = getcwd(NULL, 0);
 	if (current_dir == NULL)
-	{
-		ft_error(CD_PATH_NOT_FOUND_ERR);
-		return (1);
-	}
+		return (ft_error(CD_NO_PATH_ERR));
 	printf("%s\n", current_dir);
 	free(current_dir);
 	return (0);
