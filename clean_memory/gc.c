@@ -50,14 +50,14 @@ void	*su_malloc(int size, t_gc **gc)
 	if (!ptr)
 	{
 		clean_all_memory(gc);
-		ft_error("malloc failed");
+		ft_error(MALLOC_ERR);
 		exit(0);
 	}
 	g = malloc(sizeof(t_gc));
 	if (!g)
 	{
 		clean_all_memory(gc);
-		ft_error("malloc failed");
+		ft_error(MALLOC_ERR);
 		exit(0);
 	}
 	g->ptr = ptr;

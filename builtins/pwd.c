@@ -17,6 +17,11 @@ int	pwd(void)
 	char	*current_dir;
 
 	current_dir = getcwd(NULL, 0);
+	if (current_dir == NULL)
+	{
+		ft_error(CD_PATH_NOT_FOUND_ERR);
+		return (1);
+	}
 	printf("%s\n", current_dir);
 	free(current_dir);
 	return (0);

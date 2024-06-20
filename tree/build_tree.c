@@ -51,8 +51,8 @@ void	build_tree(t_tree **tree, t_cmd *tokens, int in_pars, t_gc **gc)
 	data.tree = tree;
 	data.gc = gc;
 	last = find_last_token(tokens);
-	find_operation(data, last, in_pars, 1);
-	find_operation(data, last, in_pars, 0);
+	find_operation(data, last, in_pars, FIND_LOGICAL_OP);
+	find_operation(data, last, in_pars, FIND_PIPE);
 	token = find_unvisited_parantesis(tokens);
 	if (tokens->type == CLOSED_BRAC)
 		tokens->is_visited = 1;

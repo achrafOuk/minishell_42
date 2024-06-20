@@ -23,7 +23,7 @@ int	hd_open(char *del, int expand, t_gc **gc, t_env **env)
 	write_fd = open("/tmp/here_doc", O_CREAT | O_RDWR, 0777);
 	read_fd = open("/tmp/here_doc", O_RDONLY);
 	if (write_fd < 0 || read_fd < 0)
-		return (ft_error("error encountered when opening here_docs\n"), -1);
+		return (ft_error("error encountered when opening here_docs"), -1);
 	unlink("/tmp/here_doc");
 	input = readline("heredoc> ");
 	while (input && ft_strncmp(input, del))

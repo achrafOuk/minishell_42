@@ -32,7 +32,21 @@
 # define NO_PERMISSIONS -3
 # define OK_F 1
 
+# define TTY_ERR "TTY Error"
+# define MALLOC_ERR "malloc failed"
+# define HOME_ERR  "cd: HOME is not set"
+# define CD_PER_ERR "cd: permission denied "
+# define CD_NO_DIR_ERR  "cd: file is not a directory "
+# define CD_PATH_NOT_FOUND_ERR   "cd: no such file or direcory "
+# define DUP_FAILED_ERR "cannot dup files"
+# define FORK_FAILED "fork failed: resource temporarily unavailable"
+
+# define CD_NO_PATH_ERR "error retrieving current directory: getcwd: cannot access parent directories: No such file or directory"
+
 # define BUFFER_SIZE 2
+
+# define FIND_PIPE 0
+# define FIND_LOGICAL_OP 1
 
 # define DEF_PATH "PATH=/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:."
 

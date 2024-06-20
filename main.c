@@ -29,7 +29,7 @@ int	main(int argc, char **argv, char **env)
 
 	if (!isatty(0))
 	{
-		ft_error("TTY Error");
+		ft_error(TTY_ERR);
 		return (0);
 	}
 	garb = NULL;

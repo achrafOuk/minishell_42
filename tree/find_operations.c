@@ -14,7 +14,7 @@
 
 static int	check_token_type(t_cmd *token, int is_logical_op)
 {
-	if (is_logical_op == 1)
+	if (is_logical_op == FIND_LOGICAL_OP)
 		return (token->type == AND || token->type == OR);
 	return (token->type == PIPE);
 }

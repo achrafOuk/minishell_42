@@ -12,11 +12,51 @@
 
 #include "../minishell.h"
 
-int    cd(char *path, t_env **env, t_gc **gc)
+int	is_dir(char *path, t_gc **gc)
 {
-	char    *pwd;
-	char    *msg;
-	struct stat path_stat;
+	struct stat	path_stat;
+	char		*msg;
+
+	stat(path, &path_stat);
+	if (S_ISDIR(path_stat.st_mode) == 0)
+	{
+		msg = ft_strjoin(CD_NO_DIR_ERR, path, gc);
+		ft_error(msg);
+		return (1);
+	}
+	return (0);
+}
+
+int	is_dir_accessible(char *path, t_gc **gc)
+{
+	char	*msg;
+
+	if (access(path, X_OK))
+	{
+		msg = ft_strjoin(CD_PER_ERR, path, gc);
+		ft_error(msg);
+		return (1);
+	}
+	return (0);
+}
+
+int	is_path_exists(char *path, t_gc **gc)
+{
+	char	*msg;
+
+	if (chdir(path) == -1)
+	{
+		msg = ft_strjoin(CD_PATH_NOT_FOUND_ERR, path, gc);
+		ft_error(msg);
+		return (1);
+	}
+	return (0);
+}
+
+int	cd(char *path, t_env **env, t_gc **gc)
+{
+	char	*pwd;
+	char	*msg;
 
 	pwd = path;
 	if (!pwd)
@@ -24,28 +64,15 @@ int    cd(char *path, t_env **env, t_gc **gc)
 		pwd = find_env_val(env, "HOME", gc);
 		if (!pwd)
 		{
-			ft_error("cd: NOME is not set");
+			ft_error(HOME_ERR);
 			return (1);
 		}
 	}
-	stat(pwd, &path_stat);
-	if(S_ISDIR(path_stat.st_mode)== 0)
-	{
-		msg = ft_strjoin("cd: file is not a directory ", pwd, gc);
-		ft_error(msg);
+	if (is_dir(pwd, gc))
 		return (1);
-	}
-	if (access(pwd, W_OK) != 0)
-	{
-		msg = ft_strjoin("cd: permission denied ", pwd, gc);
-		ft_error(msg);
+	if (is_dir_accessible(pwd, gc))
 		return (1);
-	}
-	if (chdir(pwd) == -1)
-	{
-		msg = ft_strjoin("cd: no such file or direcory ", pwd, gc);
-		ft_error(msg);
+	if (is_path_exists(pwd, gc))
 		return (1);
-	}
 	return (0);
 }

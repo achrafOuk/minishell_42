@@ -55,13 +55,13 @@ int	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
 	}
 	pid[0] = fork();
 	if (pid[0] == -1)
-		return (ft_error("fork failed: resource temporarily unavailable"));
+		return (ft_error(FORK_FAILED));
 	if (pid[0] == 0)
 		first_child(tree, env, gc);
 	pid[1] = fork();
 	if (pid[1] == -1)
 	{
-		(ft_error("fork failed: resource temporarily unavailable"));
+		(ft_error(FORK_FAILED));
 		(close(tree->pipe[0]), close(tree->pipe[1]), exit(1));
 	}
 	if (pid[1] == 0)

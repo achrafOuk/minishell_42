@@ -70,10 +70,10 @@ void	travel_tree(t_tree *tree, t_env **env, t_gc **gc)
 	if (!tree)
 		return ;
 	execute_cmd(tree, env, gc);
-	if (dup2(stdin, 0) == -1)
-		(ft_error("cannot dup files"), exit(1));
+	if (dup2(stdin, STDIN) == -1)
+		(ft_error(DUP_FAILED_ERR), exit(1));
 	close(stdin);
-	if (dup2(stdout, 1) == -1)
-		(ft_error("cannot dup files"), exit(1));
+	if (dup2(stdout, STDOUT) == -1)
+		(ft_error(DUP_FAILED_ERR), exit(1));
 	close(stdout);
 }
