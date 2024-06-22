@@ -59,7 +59,7 @@ void	execute(t_minishell *data)
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
 				//open_all_here_docs(&data->cmds, &data->garb, &data->exp);
 				//show_cmds(data->cmds);
-				fill_tree(&data->tree, data->cmds, &data->garb);
+				data->tree = fill_tree(data->tree, data->cmds, &data->garb);
 				//travel_tree(data->tree, &data->exp, &data->garb);
 				draw_tree_hor(data->tree);
 			}
