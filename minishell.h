@@ -40,6 +40,7 @@
 # define CD_PATH_NOT_FOUND_ERR   "cd: no such file or direcory "
 # define DUP_FAILED_ERR "cannot dup files"
 # define FORK_FAILED "fork failed: resource temporarily unavailable"
+# define SYNTAX_ERR "syntax error"
 
 # define CD_NO_PATH_ERR "error retrieving current directory: getcwd: cannot access parent directories: No such file or directory"
 
@@ -49,6 +50,7 @@
 # define FIND_LOGICAL_OP 1
 
 # define DEF_PATH "PATH=/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:."
+
 
 typedef	struct s_env
 {
@@ -92,6 +94,7 @@ typedef struct s_token
 	struct s_token	*next;
 	struct s_token	*prev;
 }	t_token;
+
 
 char	**js_split(char *str, char *sep, t_gc **gc);
 int		count_tokens(char **str);
@@ -296,4 +299,16 @@ int	get_command_signal(int status);
 // visualization
 void			draw_tree_hor(t_tree *tree);
 void			show_cmds(t_cmd *cmds);
+
+
+typedef struct s_minishell
+{
+	char *input; 
+	t_tree *tree; 
+	t_token *tokens; 
+	t_gc *garb; 
+	t_env *exp; 
+	t_cmd *cmds;
+}	t_minishell;
+
 #endif
