@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:23:20 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/22 13:38:50 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/23 12:51:39 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,7 +83,7 @@ void	get_expanded(char **cmd_args, int *k, char *ex, t_gc **gc)
 	while (tmp && tmp[j])
 	{
 		if (ft_strcmp(tmp[j], " ") && ft_strcmp(tmp[j], "	"))
-			cmd_args[l++] = remove_quotes(tmp[j], gc);
+			cmd_args[l++] = tmp[j];
 		j++;
 	}
 	*k = l;
@@ -106,11 +106,12 @@ char	**expand_cmd(char **args, t_env **env, t_gc **gc)
 	while (args[++i])
 	{
 		ex = resplace_expading(args[i], 0, gc, env);
-		if (ex && !ft_strcmp("\"\"", ex) || !ft_strcmp("\'\'", ex))
+		if (ex && (!ft_strcmp("\"\"", ex) || !ft_strcmp("\'\'", ex)))
 			cmd_args[k++] = ft_strdup("", gc);
 		else
 			get_expanded(cmd_args, &k, ex, gc);
 	}
 	cmd_args[k] = 0;
+	cmd_args = expand_cmd_wild(cmd_args, gc);
 	return (cmd_args);
 }

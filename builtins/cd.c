@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 13:36:01 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/22 15:05:20 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,6 @@ int	is_path_exists(char *path, t_gc **gc)
 int	cd(char *path, t_env **env, t_gc **gc)
 {
 	char	*pwd;
-	char	*msg;
 
 	pwd = path;
 	if (!pwd)

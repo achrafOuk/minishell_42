@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 12:53:31 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/06 13:03:25 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/22 15:33:08 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,8 @@
 void	sig_handler(int status)
 {
 	(void)status;
+	if (is_executing)
+		return ;
 	rl_redisplay();
 	printf("\n");
 	rl_on_new_line();
@@ -25,6 +27,11 @@ void	sig_handler(int status)
 void	sigq_handler(int s)
 {
 	(void)s;
+	if (is_executing)
+	{
+		ft_putstr("Quit: 3\n");
+		return ;
+	}
 	rl_redisplay();
 }
 

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/19 17:19:07 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/22 15:08:11 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -135,7 +135,7 @@ t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp)
 	t_redirection	*curr;
 	t_io_fd			fd_io;
 
-	fd_io = (t_io_fd) {.in = 0, .out = 1, .err = 0};
+	fd_io = (t_io_fd){.in = 0, .out = 1, .err = 0};
 	last_inp = NULL;
 	last_out = NULL;
 	if (!rids || !*rids)

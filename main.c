@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 17:14:26 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/22 16:40:17 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	catch_signals(void)
 {
 	rl_catch_signals = 0;
 	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, sigq_handler);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 void	execute(t_minishell *data)
@@ -49,7 +49,9 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		if (ft_strlen(data->input))
 			add_history(data->input);
 		data->tree = NULL;
+		is_executing = 1;
 		execute(data);
+		is_executing = 0;
 		free(data->input);
 		data->input = readline(msg);
 	}
