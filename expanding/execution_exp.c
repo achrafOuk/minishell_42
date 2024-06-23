@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:23:20 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/19 16:11:19 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/23 12:51:39 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,12 +65,7 @@ static int	count_cmd_args(char **args, t_env **env, t_gc **gc)
 			if (!ft_strcmp(ex, args[i]))
 				c++;
 			else
-			{
-				if (is_quoted(ex))
-					c++;
-				else
-					c += count_expands(remove_quotes(ex, gc));
-			}
+				c += count_expands(remove_quotes(ex, gc));
 		}
 	}
 	return (c);
@@ -84,18 +79,12 @@ void	get_expanded(char **cmd_args, int *k, char *ex, t_gc **gc)
 
 	l = *k;
 	j = 0;
-	if (is_quoted(ex))
-		cmd_args[l++] = remove_quotes(ex, gc);
-	else
+	tmp = js_split(ex, " 	", gc);
+	while (tmp && tmp[j])
 	{
-		ex = remove_quotes(ex, gc);
-		tmp = js_split(ex, " 	", gc);
-		while (tmp && tmp[j])
-		{
-			if (ft_strcmp(tmp[j], " ") && ft_strcmp(tmp[j], "	"))
-				cmd_args[l++] = tmp[j];
-			j++;
-		}
+		if (ft_strcmp(tmp[j], " ") && ft_strcmp(tmp[j], "	"))
+			cmd_args[l++] = tmp[j];
+		j++;
 	}
 	*k = l;
 }
@@ -117,13 +106,12 @@ char	**expand_cmd(char **args, t_env **env, t_gc **gc)
 	while (args[++i])
 	{
 		ex = resplace_expading(args[i], 0, gc, env);
-		if (ex && !ft_strcmp("\"\"", ex) || !ft_strcmp("\'\'", ex))
+		if (ex && (!ft_strcmp("\"\"", ex) || !ft_strcmp("\'\'", ex)))
 			cmd_args[k++] = ft_strdup("", gc);
-		else if (!ft_strcmp(ex, args[i]))
-			cmd_args[k++] = remove_quotes(args[i], gc);
 		else
 			get_expanded(cmd_args, &k, ex, gc);
 	}
 	cmd_args[k] = 0;
+	cmd_args = expand_cmd_wild(cmd_args, gc);
 	return (cmd_args);
 }

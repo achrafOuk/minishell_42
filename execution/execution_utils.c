@@ -6,13 +6,13 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 15:04:29 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/22 15:34:46 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-e_builtins	is_builtin(t_cmd	*cmd)
+int	is_builtin(t_cmd	*cmd)
 {
 	char	*builtins[8];
 	int		i;
@@ -77,7 +77,7 @@ t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc)
 	return (cmd);
 }
 
-int	execute_builin(e_builtins builtin, t_cmd	*cmd, t_env **env, t_gc **gc)
+int	execute_builin(int builtin, t_cmd	*cmd, t_env **env, t_gc **gc)
 {
 	int	status;
 

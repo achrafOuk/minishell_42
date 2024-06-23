@@ -16,7 +16,7 @@ void	catch_signals(void)
 {
 	rl_catch_signals = 0;
 	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, sigq_handler);
+	signal(SIGQUIT, SIG_IGN);
 }
 
 void	show_cmds(t_cmd *cmds)
@@ -77,7 +77,9 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		if (ft_strlen(data->input))
 			add_history(data->input);
 		data->tree = NULL;
+		is_executing = 1;
 		execute(data);
+		is_executing = 0;
 		free(data->input);
 		data->input = readline(msg);
 	}

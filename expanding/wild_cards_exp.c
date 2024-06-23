@@ -6,13 +6,13 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:51 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/05 17:13:26 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/22 16:20:48 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static int	check_se_wild(char *wild, char *str)
+int	check_se_wild(char *wild, char *str)
 {
 	int	i;
 	int	j;
@@ -37,7 +37,7 @@ static int	check_se_wild(char *wild, char *str)
 	return (1);
 }
 
-static int	count_char(char *wild)
+int	count_char(char *wild)
 {
 	int	c;
 	int	i;
@@ -52,7 +52,7 @@ static int	count_char(char *wild)
 	return (c);
 }
 
-static int	find_wild(char *wild, char *str)
+int	find_wild(char *wild, char *str)
 {
 	int	i;
 	int	j;
@@ -81,7 +81,7 @@ static int	find_wild(char *wild, char *str)
 	return ((c == count_char(wild)) * (check_se_wild(wild, str)));
 }
 
-static int	expand_wild_cards_counter(char *wild, char *dir)
+int	expand_wild_cards_counter(char *wild, char *dir)
 {
 	DIR				*d;
 	struct dirent	*files;
@@ -119,7 +119,12 @@ char	**expand_wild_cards(char *wild, char *dir, t_gc **gc)
 
 	i = expand_wild_cards_counter(wild, dir);
 	if (i == 0)
-		return (0);
+	{
+		res = su_malloc(sizeof(char *) * (2), gc);
+		res[0] = ft_strdup(wild, gc);
+		res[1] = 0;
+		return (res);
+	}
 	res = su_malloc(sizeof(char *) * (i + 1), gc);
 	i = 0;
 	d = opendir(dir);
