@@ -1,8 +1,16 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   build_tree2.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/05/28 15:05:15 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/06/20 17:04:19 by aoukouho         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../minishell.h"
-
-t_tree	*build_tree(t_cmd **tokens, t_gc **gc);
-
 
 t_tree	*build_command(t_cmd **tokens, t_gc **gc)
 {
@@ -24,7 +32,6 @@ t_tree	*build_command(t_cmd **tokens, t_gc **gc)
 t_tree	*build_pipes_subtree(t_cmd **tokens, t_gc **gc)
 {
 	t_tree	*left_n;
-	t_tree	*right_n;
 	t_tree	*head;
 
 	if (!*tokens)
@@ -60,7 +67,7 @@ t_tree	*build_tree(t_cmd **tokens, t_gc **gc)
 	return (left);
 }
 
-t_tree	*fill_tree(t_tree *tree, t_cmd *tokens, t_gc **gc)
+t_tree	*fill_tree(t_cmd *tokens, t_gc **gc)
 {
 	if (!tokens)
 		return (NULL);

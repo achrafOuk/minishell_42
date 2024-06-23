@@ -22,10 +22,3 @@ t_tree	*create_node(t_cmd *token, t_gc **gc)
 	node->left = NULL;
 	return (node);
 }
-
-t_tree	*insert(t_tree *tree, t_tree *subtree, t_gc **gc)
-{
-	if (tree->token->type == WORD)
-		return (subtree);
-	return (insert(tree->right, subtree, gc));
-}
