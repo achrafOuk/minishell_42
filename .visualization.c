@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   .visualization.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 12:51:59 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/06 13:01:48 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/20 16:29:53 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,28 +71,4 @@ void draw_tree_hor(t_tree *tree)
     draw_tree_hor2(tree, 0, path, 0);
 }
 
-void	show_cmds(t_cmd *cmds)
-{
-	int	i;
 
-	i = 0;
-	if (!cmds)
-		return ;
-	while (cmds)
-	{
-		i = 0;
-		printf("SEPARATOR: {%d}\n", cmds->type);
-		printf("CMDS: [");
-		while (cmds->str && cmds->str[i])
-			printf(" %s ,", cmds->str[i++]);
-		printf("]\n");
-		printf("REDIRECTIONS: [");
-		while (cmds->redirections)
-		{
-			printf("{%s , %d} - ", cmds->redirections->file_name, cmds->redirections->token);
-			cmds->redirections = cmds->redirections->next;
-		}
-		printf("]\n\n=============\n\n");
-		cmds = cmds->next;
-	}
-}
