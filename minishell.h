@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/22 16:39:25 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/26 18:23:06 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -306,8 +306,6 @@ typedef struct s_minishell
 int				check_se_wild(char *wild, char *str);
 int				count_char(char *wild);
 int				find_wild(char *wild, char *str);
-int				expand_wild_cards_counter(char *wild, char *dir);
-char			**expand_wild_cards(char *wild, char *dir, t_gc **gc);
-char			**expand_cmd_wild(char **args, t_gc **gc);
+void			travel_tree(t_tree *tree, t_env **env, t_gc **gc);
 
 #endif

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/20 16:30:35 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/26 18:18:31 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	catch_signals(void)
 {
 	rl_catch_signals = 0;
 	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, SIG_IGN);
+	signal(SIGQUIT, sigq_handler);
 }
 
 void	show_cmds(t_cmd *cmds)
@@ -57,11 +57,9 @@ void	execute(t_minishell *data)
 			else
 			{
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
-				//open_all_here_docs(&data->cmds, &data->garb, &data->exp);
-				//show_cmds(data->cmds);
+				open_all_here_docs(&data->cmds, &data->garb, &data->exp);
 				data->tree = fill_tree(data->cmds, &data->garb);
-				//travel_tree(data->tree, &data->exp, &data->garb);
-				draw_tree_hor(data->tree);
+				travel_tree(data->tree, &data->exp, &data->garb);
 			}
 		}
 	}

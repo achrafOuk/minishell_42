@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:23:20 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/23 12:51:39 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/26 16:00:53 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,6 +112,6 @@ char	**expand_cmd(char **args, t_env **env, t_gc **gc)
 			get_expanded(cmd_args, &k, ex, gc);
 	}
 	cmd_args[k] = 0;
-	cmd_args = expand_cmd_wild(cmd_args, gc);
+	// cmd_args = expand_cmd_wild(cmd_args, gc);
 	return (cmd_args);
 }
