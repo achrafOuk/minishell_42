@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expanding.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/29 14:30:42 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/06/29 15:35:20 by aoukouho         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "../minishell.h"
 
 void	init_expanding_data(t_exanding *t_expand)
@@ -5,154 +17,103 @@ void	init_expanding_data(t_exanding *t_expand)
 	t_expand->result = NULL;
 	t_expand->f_res = NULL;
 	t_expand->i = 0;
-	t_expand->start = 0;
-	t_expand->end = 0;
+	t_expand->s = 0;
+	t_expand->e = 0;
 }
 
-char    **resplace_expading(char *exp, int split, t_gc **gc, t_env **env, int expandit)
+char	**replace_exp(char *exp, int split, t_minishell **data, int expandit)
 {
-    t_exanding    val;
-    int            can_expandit;
+	int			can_expandit;
+	t_exanding	ex;
 
-    init_expanding_data(&val);
-    while (exp[val.i])
-    {
-        can_expandit = is_valid_expander(exp + val.i);
-        if (can_expandit && is_expandable(exp, val.i) && expandit)
-        {
-            val.end = val.i - 1;
-            val.substr = ft_substr(exp, val.start, val.end - val.start + 1, gc);
-            val.f_res = ft_strjoin(val.f_res, val.substr, gc);
-            val.end = find_end_of_expanding(exp, val.i + 1);
-            val.expand = ft_substr(exp, val.i + 1, val.end - val.i, gc);
-	    val.expand = find_env_val(env, val.expand, gc);
-	    /* if (!val.expand) */
-		    /* val.expand = ft_strdup("", gc); */
-            val.f_res = ft_strjoin(val.f_res, val.expand, gc);
-            val.start = val.end + 1;
-            val.end = -1;
-        }
-        val.i++;
-    }
-    val.substr = ft_substr(exp, val.start, val.i - val.start, gc);
-    val.f_res = ft_strjoin(val.f_res, val.substr, gc);
-    if (split)
-        val.result = ft_split(val.f_res, ' ', gc);
-    else
-    {
-        val.result = su_malloc((sizeof(char *) * 2), gc);
-        val.result[0] = ft_strdup(val.f_res, gc);
-        val.result[1] = NULL;
-    }
-    return (val.result);
+	init_expanding_data(&ex);
+	while (exp[ex.i])
+	{
+		can_expandit = is_valid_expander(exp + ex.i);
+		if (can_expandit && expandit)
+		{
+			ex.e = ex.i - 1;
+			ex.substr = ft_substr(exp, ex.s, ex.e - ex.s + 1, &(*data)->garb);
+			ex.f_res = ft_strjoin(ex.f_res, ex.substr, &(*data)->garb);
+			ex.e = find_end_of_expanding(exp, ex.i + 1);
+			ex.expand = ft_substr(exp, ex.i + 1, ex.e - ex.i, &(*data)->garb);
+			ex.expand = find_env_val(&(*data)->exp, ex.expand, &(*data)->garb);
+			ex.f_res = ft_strjoin(ex.f_res, ex.expand, &(*data)->garb);
+			ex.s = ex.e + 1;
+			ex.e = -1;
+		}
+		ex.i++;
+	}
+	ex.result = get_expanding_result(exp, ex, split, &(*data)->garb);
+	return (ex.result);
 }
 
-int	count_expressions(char *exp,  t_gc **gc, t_env **env)
+int	count_expressions(char *exp, t_minishell **data)
 {
-    int isQuoted;
-    int counter;
+	int		is_quoted;
+	int		counter;
+	char	**result;
+	t_exanding	ex;
+
+	init_expanding_data(&ex);
+	counter = (get_quote_type(exp, ex.i) != 0);
+	while (exp[ex.i])
+	{
+		is_quoted = get_quote_type(exp, ex.i);
+		ex.s = ex.i;
+		find_exp_border(&ex, exp, is_quoted);
+		ex.substr = ft_substr(exp, ex.s, ex.e - ex.s, &(*data)->garb);
+		result = replace_exp(ex.substr, !is_quoted, data, (is_quoted!=1));
+		if (!is_quoted && ft_2dlen(result))
+			counter += ft_2dlen(result) - (ex.i != 0);
+		else if (is_quoted && !counter)
+			counter += 1;
+		ex.i = ex.e + (get_quote_type(exp, ex.i) != 0);
+    	}
+    	return (counter);
+}
+
+char    **expandit(char *exp,  t_minishell **data)
+{
+  char    *expression;
+    int    counter;
+    int    i;
+    int    j;
+    int    k;
+
+    int is_quoted;
     int end;
     int start;
-    char **result;
-    t_exanding    val;
-
-    val.i = 0;
-    start = 0;
-    end = 0;
-    counter = (get_quote_type(exp, val.i) != 0);
-    while(exp[val.i]) 
-    {
-	    isQuoted = get_quote_type(exp, val.i);
-	    start = val.i;
-	    end = val.i + 1;
-	    if (exp[start] && isQuoted)
-	    {
-		    start++;
-		    end = start;
-		    while (exp[end] && isQuoted != get_quote_type(exp, end))
-			    end++;
-	    }
-	    else if (exp[start] && !isQuoted)
-	    {
-		    end = val.i + 1;
-		    while (exp[end] && isQuoted == get_quote_type(exp, end))
-			    end++;
-	    }
-	    val.substr = ft_substr(exp, start,end - start, gc);
-	    result = resplace_expading(val.substr, !isQuoted, gc, env, isQuoted!=1);
-	    if (!isQuoted && ft_2dlen(result))
-		    counter += ft_2dlen(result) - (val.i != 0);
-	    else if (isQuoted && !counter)
-		    counter += 1;
-	    val.i = end + (get_quote_type(exp, val.i) != 0);
-    }
-    return (counter);
-}
-
-char	**expandit(char *exp,  t_gc **gc, t_env **env)
-{
-	char	*expression;
-	int	counter;
-	int	i;
-	int	j;
-	int	k;
-
-	int isQuoted;
-	int end;
-	int start;
         char **expressions;
         char **result;
+    t_exanding	ex;
 
-	if (!exp)
-		return (NULL);
-	i = 0;
-	j = 0;
-	k = 0;
-	counter = count_expressions(exp,  gc, env);
-	printf("counter :%d\n", counter + 1);
-	expressions = ft_calloc(sizeof(char *), counter + 1, gc);
-	while (exp[i])
-	{
-	    isQuoted = get_quote_type(exp, i);
-	    start = i;
-	    end = i + 1;
-	    if (exp[start] && isQuoted)
-	    {
-		    start++;
-		    end = start;
-		    while (exp[end] && isQuoted != get_quote_type(exp, end))
-			    end++;
-	    }
-	    else
-	    {
-		    end = i + 1;
-		    while (exp[end] && isQuoted == get_quote_type(exp, end))
-			    end++;
-	    }
-	    expression = ft_substr(exp, start,end - start, gc);
-	    result = resplace_expading(expression, !isQuoted, gc, env, isQuoted != 1);
-	    if (!isQuoted && result[0])
-	    {
-		    k = 0;
-		    printf("result:%s\n", result[k]);
-		    printf("j0:%d\n", k);
-		    expressions[j] = ft_strjoin(expressions[j], result[k], gc);
-		    if (result[k] != NULL)
-		    {
-			    j++;
-			    k++;
-		    }
-		    printf("j1:%d\n", k);
-		    while (result[k])
-		    {
-			    expressions[j] = ft_strjoin(expressions[j], result[k], gc);
-			    printf("j2:%s\n", result[k]);
-			    k++;
-		    }
-	    }
-	    else if (isQuoted && result[0])
-		    expressions[j] = ft_strjoin(expressions[j], result[0], gc);
-	    i = end + (get_quote_type(exp, i) != 0);
-	}
-	return (expressions);
+    if (!exp)
+        return (NULL);
+    i = 0;
+    j = 0;
+    k = 0;
+    counter = count_expressions(exp, data);
+    expressions = ft_calloc(sizeof(char *), counter + 1, &(*data)->garb);
+    while (exp[i])
+    {
+        is_quoted = get_quote_type(exp, i);
+        start = i;
+        end = i + 1;
+	find_exp_border(&ex, exp, is_quoted);
+        expression = ft_substr(exp, start,end - start, &(*data)->garb);
+        result = replace_exp(expression, !is_quoted, data, is_quoted != 1);
+        if (!is_quoted && ft_2dlen(result))
+        {
+            k = 0;
+            expressions[j] = ft_strjoin(expressions[j], result[k], &(*data)->garb);
+            k++;
+            while (result[k])
+                expressions[++j] = ft_strdup(result[k++], &(*data)->garb);
+        }
+        else if (is_quoted && ft_2dlen(result))
+            expressions[j] = ft_strjoin(expressions[j], result[0], &(*data)->garb);
+        i = end + (get_quote_type(exp, i) != 0);
+    }
+    return (expressions);
 }

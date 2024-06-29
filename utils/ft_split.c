@@ -69,7 +69,7 @@ char	**ft_split(char  *s, char c, t_gc **gc)
 	if (!s)
 		return (NULL);
 	words_count = ft_count_words(s, c);
-	s_split = malloc(sizeof(char *) * (words_count + 1));
+	s_split = su_malloc(sizeof(char *) * (words_count + 1), gc);
 	if (!s_split)
 		return (NULL);
 	s_split = ft_get_words(s_split, s, c, gc);

@@ -50,23 +50,16 @@ int	find_end_of_expanding(char *expression, int index)
 	return (i - 1);
 }
 
-int	is_expandable(char *expression, int index)
+char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc)
 {
-	char	quate;
-	int		i;
+	char split_c;
 
-	i = 0;
-	quate = 0;
-	while (i < index)
-	{
-		while (expression[i] != '\'' && expression[i] != '"' && i < index)
-			i++;
-		quate = expression[i++];
-		while (i < index && expression[i] != quate)
-			i++;
-		if (expression[i] == quate)
-			quate = ' ';
-		i++;
-	}
-	return (quate != '\'');
+	split_c = '\0';
+	if (split)
+		split_c = ' ';
+
+        val.substr = ft_substr(exp, val.s, val.i - val.s, gc);
+        val.f_res = ft_strjoin(val.f_res, val.substr, gc);
+	val.result = ft_split(val.f_res, split_c, gc);
+	return (val.result);
 }

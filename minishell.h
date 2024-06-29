@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/22 16:39:25 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/06/29 15:31:15 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,20 +96,6 @@ typedef struct s_token
 	struct s_token	*prev;
 }	t_token;
 
-char			**js_split(char *str, char *sep, t_gc **gc);
-int				count_tokens(char **str);
-char			*double_this(char c, int *i, t_gc **gc);
-int				check_double_token(char **str, int i);
-char			**join_specials(char	**str, t_gc **gc);
-int				is_contain(char c, char *str);
-t_token			*get_last_node(t_token **head);
-void			lst_add_back(t_token **head, t_token *new_node);
-int				identify(char *str);
-t_token			*create_token(char *str, int i, t_gc **gc);
-t_token			*tokenize(char **str, t_gc **gc);
-t_token			*get_tokens(char *prompt, t_gc **gc);
-
-//parser
 typedef struct s_redirection
 {
 	char					*file_name;
@@ -136,6 +122,21 @@ typedef struct s_cmd
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
 }	t_cmd;
+
+char			**js_split(char *str, char *sep, t_gc **gc);
+int				count_tokens(char **str);
+char			*double_this(char c, int *i, t_gc **gc);
+int				check_double_token(char **str, int i);
+char			**join_specials(char	**str, t_gc **gc);
+int				is_contain(char c, char *str);
+t_token			*get_last_node(t_token **head);
+void			lst_add_back(t_token **head, t_token *new_node);
+int				identify(char *str);
+t_token			*create_token(char *str, int i, t_gc **gc);
+t_token			*tokenize(char **str, t_gc **gc);
+t_token			*get_tokens(char *prompt, t_gc **gc);
+
+//parser
 
 t_cmd			*get_last_node_cmd(t_cmd **head);
 void			lst_add_back_cmd(t_cmd **head, t_cmd *new_node);
@@ -246,8 +247,8 @@ typedef struct s_exanding
     char    **result;
     char    *substr;
     char    *expand;
-    int        start;
-    int        end;
+    int        s;
+    int        e;
     int        i;
 
 }    t_exanding;
@@ -303,5 +304,7 @@ int				find_wild(char *wild, char *str);
 int				expand_wild_cards_counter(char *wild, char *dir);
 char			**expand_wild_cards(char *wild, char *dir, t_gc **gc);
 char			**expand_cmd_wild(char **args, t_gc **gc);
-char	**expandit(char *exp,  t_gc **gc, t_env **env);
+char    **expandit(char *exp,  t_minishell **data);
+char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc);
+void	find_exp_border(t_exanding *ex, char *exp, int is_quoted);
 #endif

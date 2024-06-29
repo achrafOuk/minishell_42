@@ -82,7 +82,7 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		execute(data);
 		is_executing = 0;
 		//char	**expression_expanding(char *exp, t_env **env, t_gc **gc);
-		char **result = expandit(data->input, &data->garb, &data->exp);
+		char **result = expandit(data->input, &data);
 		int i = 0;
 		while (result && result[i])
 		{
