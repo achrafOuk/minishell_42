@@ -1,0 +1,7 @@
+a.out*
+*.o
+*/*.o
+.vscode
+*.dSYM
+minishell
+*/.gitignore

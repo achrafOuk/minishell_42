@@ -1,0 +1,307 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/06/22 16:39:25 by aerrfig          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
+# include <unistd.h>
+# include <dirent.h>
+# include <stdlib.h>
+# include <signal.h>
+# include <stdio.h>
+# include <fcntl.h>
+# include <sys/stat.h>
+# include <readline/readline.h>
+# include <readline/history.h>
+
+# define STDIN 0
+# define STDOUT 1
+# define STDERR 2
+
+# define NOT_FOUND -1
+# define IS_DIR -2
+# define NO_PERMISSIONS -3
+# define OK_F 1
+
+# define TTY_ERR "TTY Error"
+# define MALLOC_ERR "malloc failed"
+# define HOME_ERR  "cd: HOME is not set"
+# define CD_PER_ERR "cd: permission denied "
+# define CD_NO_DIR_ERR  "cd: file is not a directory "
+# define CD_PATH_NOT_FOUND_ERR "cd: no such file or direcory "
+# define DUP_FAILED_ERR "cannot dup files"
+# define FORK_FAILED "fork failed: resource temporarily unavailable"
+# define SYNTAX_ERR "syntax error"
+
+# define CD_NO_PATH_ERR "error retrieving current directory: getcwd: cannot access parent directories: No such file or directory"
+
+# define BUFFER_SIZE 2
+
+# define FIND_PIPE 0
+# define FIND_LOGICAL_OP 1
+
+# define DEF_PATH "PATH=/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:."
+
+int	is_executing;
+
+typedef struct s_env
+{
+	char			*en;
+	struct s_env	*next;
+}	t_env;
+
+typedef struct s_val_var
+{
+	char	*val;
+	char	*var;
+}	t_val_var;
+
+typedef struct s_gc
+{
+	void		*ptr;
+	struct s_gc	*next;
+}	t_gc;
+
+// tokens
+enum e_types
+{
+	WORD = 0,
+	OUT_RID = 2,
+	IN_RID = 3,
+	HERE_DOC = 4,
+	APPEND = 5,
+	PIPE = 6,
+	OR = 7,
+	AND = 8,
+	CLOSED_BRAC = 9,
+	OPEN_BRAC = 10
+};
+
+typedef struct s_token
+{
+	char			*str;
+	enum e_types	type;
+	int				index;
+	int				is_visited;
+	struct s_token	*next;
+	struct s_token	*prev;
+}	t_token;
+
+char			**js_split(char *str, char *sep, t_gc **gc);
+int				count_tokens(char **str);
+char			*double_this(char c, int *i, t_gc **gc);
+int				check_double_token(char **str, int i);
+char			**join_specials(char	**str, t_gc **gc);
+int				is_contain(char c, char *str);
+t_token			*get_last_node(t_token **head);
+void			lst_add_back(t_token **head, t_token *new_node);
+int				identify(char *str);
+t_token			*create_token(char *str, int i, t_gc **gc);
+t_token			*tokenize(char **str, t_gc **gc);
+t_token			*get_tokens(char *prompt, t_gc **gc);
+
+//parser
+typedef struct s_redirection
+{
+	char					*file_name;
+	int						token;
+	struct s_redirection	*next;
+	int						fd;
+}	t_redirection;
+
+typedef struct s_io_fd
+{
+	int	out;
+	int	in;
+	int	err;
+}	t_io_fd;
+
+typedef struct s_cmd
+{
+	char			**str;
+	int				type;
+	int				index;
+	int				is_visited;
+	t_redirection	*redirections;
+	struct s_io_fd	fd_io;
+	struct s_cmd	*next;
+	struct s_cmd	*prev;
+}	t_cmd;
+
+t_cmd			*get_last_node_cmd(t_cmd **head);
+void			lst_add_back_cmd(t_cmd **head, t_cmd *new_node);
+t_cmd			*parse_tokens(t_token **tokens, t_gc **gc);
+t_redirection	*get_last_node_red(t_redirection **head);
+void			lst_add_back_red(t_redirection **head, t_redirection *new_node);
+
+// utils
+int				is_between(int num1, int num2, int min, int max);
+int				ft_strncmp(char *s1, char *s2);
+char			*ft_strjoin(char *s1, char *s2, t_gc **gc);
+int				check_double_token(char **str, int i);
+char			*ft_strdup(char *s, t_gc **gc);
+int				ft_strlen(char *s);
+int				is_contain(char c, char *str);
+char			*ft_strstr(char *str, char *to_find);
+int				ft_error(char *msg);
+int				is_inside_q(char *str, int i);
+char			*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc);
+void			ft_swap(char **s1, char **s2);
+void			re_order(t_env **env);
+void			ft_putstr(char *str);
+int				envcmp(char *env, char *str);
+char			*get_var(char *str, t_gc **gc);
+char			*get_val(char *str, t_gc **gc);
+t_val_var		env_pair(char *env_line, t_gc **gc);
+int				is_valid_ident(char *str);
+int				is_valid_ident_unset(char *str);
+int				ft_isdigit(int c);
+int				ft_isalpha(int c);
+void			*ft_calloc(size_t count, size_t size, t_gc **gc);
+int				ft_strcmp(const char *s1, const char *s2);
+char			**ft_split(char *s, char c, t_gc **gc);
+char			*ft_strchr(const char *s, int c);
+// gc
+void			*su_malloc(int size, t_gc **gc);
+void			clean_all_memory(t_gc **garb);
+
+// tree
+typedef struct s_tree
+{
+	t_cmd			*token;
+	int				pipe[2];
+	struct s_tree	*right;
+	struct s_tree	*left;
+}	t_tree;
+
+typedef struct s_tree_data
+{
+	t_tree	**tree;
+	t_gc	**gc;
+}	t_tree_data;
+
+t_tree	*create_node(t_cmd *token, t_gc **gc);
+t_tree	*build_tree(t_cmd **tokens, t_gc **gc);
+t_tree	*fill_tree(t_cmd *tokens, t_gc **gc);
+
+char	**expand_cmd(char **args, t_env **env, t_gc **gc);
+
+//  env-ops
+t_env			*get_last_node_env(t_env **head);
+void			lst_add_back_env(t_env **head, t_env *new_node);
+t_env			*create_env(char *str, t_gc **gc);
+t_env			*create_env_pair(t_val_var pair, t_gc **gc);
+t_env			*dup_env(char **env, t_gc **gc);
+int				env_print(t_env **env);
+int				export_print(t_env **env, t_gc **gc);
+int				find_and_rep_env(t_env **env, char *to_find,
+					char *replace, t_gc **gc);
+char			*find_env_val(t_env **env, char *to_find, t_gc **gc);
+int				export_func(t_env **env, char **args, t_gc **gc);
+
+//builtins
+typedef struct s_num
+{
+	long long	num;
+	int			is_flow;
+}	t_num;
+
+enum e_builtins
+{
+	NOT_BUILIN,
+	ECHO,
+	CD,
+	ENV,
+	EXIT,
+	PWD,
+	EXPORT,
+	UNSET
+};
+
+int				echo(char **input);
+int				print_env(t_env **env);
+int				pwd(void);
+int				cd(char *path, t_env	**env, t_gc **gc);
+void			ft_exit(char **input);
+int				unset(t_env **env, char **args);
+
+//syntax error
+int				is_syntax_error(t_token **tokens);
+int				closed_quotes(char *str);
+int				closed_paranthesis(char	*str);
+
+//expanding
+typedef struct s_exanding
+{
+    char    *f_res;
+    char    **result;
+    char    *substr;
+    char    *expand;
+    int        start;
+    int        end;
+    int        i;
+
+}    t_exanding;
+/* char			**resplace_expading(char *exp, int isHereDoc, t_gc **gc, t_env **env); */
+int	is_expandable(char *expression, int index);
+int	is_end_of_expression(char c);
+char	*get_expand_expression(char *str, int start, t_gc **gc);
+int			get_quote_type(char *expression, int dollar_index);
+int				is_valid_expander(char *expading);
+int				ft_2dlen(char **arr);
+int	find_end_of_expanding(char *expression, int start);
+char	**expression_expanding(char *exp, t_env **env, t_gc **gc);
+
+//execution
+t_cmd			*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
+int				create_pipe(t_tree *tree, t_env **env, t_gc **gc);
+int				execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
+int				execute_builin(int builtin, t_cmd	*cmd, t_env **env, t_gc **gc);
+int				execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
+int				dup_fd(int origin_fd, int dupped_fd);
+
+// files and here_docs options
+void			open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp);
+t_io_fd			get_io_files(t_redirection **rids, t_gc **gc, t_env **exp);
+
+// execution utils
+int				is_builtin(t_cmd *cmd);
+char			**env_to_arr(t_env **env, t_gc **gc);
+void			execute_command(t_tree *tree,
+					int *status, t_env **env, t_gc **gc);
+//singals
+void			sig_handler(int status);
+void			sigq_handler(int s);
+void			sigd_handler(int s);
+int				get_command_signal(int status);
+// visualization
+void			draw_tree_hor(t_tree *tree);
+void			show_cmds(t_cmd *cmds);
+
+typedef struct s_minishell
+{
+	char	*input;
+	t_tree	*tree;
+	t_token	*tokens;
+	t_gc	*garb;
+	t_env	*exp;
+	t_cmd	*cmds;
+}	t_minishell;
+
+int				check_se_wild(char *wild, char *str);
+int				count_char(char *wild);
+int				find_wild(char *wild, char *str);
+int				expand_wild_cards_counter(char *wild, char *dir);
+char			**expand_wild_cards(char *wild, char *dir, t_gc **gc);
+char			**expand_cmd_wild(char **args, t_gc **gc);
+char	**expandit(char *exp,  t_gc **gc, t_env **env);
+#endif
