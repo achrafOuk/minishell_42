@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/29 15:31:15 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/29 16:25:58 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -243,13 +243,16 @@ int				closed_paranthesis(char	*str);
 //expanding
 typedef struct s_exanding
 {
-    char    *f_res;
-    char    **result;
+    char    *res;
+    char    **rest;
     char    *substr;
     char    *expand;
     int        s;
     int        e;
     int        i;
+    int        j;
+    int        k;
+    int        is_quoted;
 
 }    t_exanding;
 /* char			**resplace_expading(char *exp, int isHereDoc, t_gc **gc, t_env **env); */
@@ -306,5 +309,7 @@ char			**expand_wild_cards(char *wild, char *dir, t_gc **gc);
 char			**expand_cmd_wild(char **args, t_gc **gc);
 char    **expandit(char *exp,  t_minishell **data);
 char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc);
+char	**get_expressions(t_exanding ex, char *exp, int counter, t_minishell *data);
 void	find_exp_border(t_exanding *ex, char *exp, int is_quoted);
+char	**replace_exp(char *exp, int split, t_minishell **data, int expandit);
 #endif

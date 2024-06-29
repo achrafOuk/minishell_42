@@ -1,9 +1,20 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   expanding_utils.c                                  :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/06/29 16:35:52 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/06/29 16:36:11 by aoukouho         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 #include "../minishell.h"
 
 int	get_quote_type(char *expression, int i)
 {
-	int quote_type;
+	int	quote_type;
 
 	quote_type = 0;
 	if (expression[i] == '\'')
@@ -57,9 +68,8 @@ char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc)
 	split_c = '\0';
 	if (split)
 		split_c = ' ';
-
         val.substr = ft_substr(exp, val.s, val.i - val.s, gc);
-        val.f_res = ft_strjoin(val.f_res, val.substr, gc);
-	val.result = ft_split(val.f_res, split_c, gc);
-	return (val.result);
+        val.res = ft_strjoin(val.res, val.substr, gc);
+	val.rest = ft_split(val.res, split_c, gc);
+	return (val.rest);
 }
