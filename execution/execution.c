@@ -60,7 +60,7 @@ int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc)
 	return (status);
 }
 
-void	travel_tree(t_tree *tree, t_env **env, t_gc **gc)
+void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status)
 {
 	int	stdin;
 	int	stdout;
@@ -69,7 +69,7 @@ void	travel_tree(t_tree *tree, t_env **env, t_gc **gc)
 	stdout = dup(1);
 	if (!tree)
 		return ;
-	execute_cmd(tree, env, gc);
+	*status = execute_cmd(tree, env, gc);
 	if (dup2(stdin, STDIN) == -1)
 		(ft_error(DUP_FAILED_ERR), exit(1));
 	close(stdin);

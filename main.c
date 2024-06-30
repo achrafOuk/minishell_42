@@ -20,7 +20,10 @@ void	execute(t_minishell *data)
 		if (data->tokens)
 		{
 			if (is_syntax_error(&data->tokens))
+			{
 				(ft_error(SYNTAX_ERR), rl_replace_line("", 0));
+				data->status = 258;
+			}
 			else
 			{
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
@@ -28,7 +31,7 @@ void	execute(t_minishell *data)
 				//open_all_here_docs(&data->cmds, &data->garb, &data->exp);
 				//show_cmds(data->cmds);
 				data->tree = fill_tree(data->cmds, &data->garb);
-				//travel_tree(data->tree, &data->exp, &data->garb);
+				travel_tree(data->tree, &data->exp, &data->garb, &data->status);
 				//draw_tree_hor(data->tree);
 			}
 		}
@@ -37,16 +40,23 @@ void	execute(t_minishell *data)
 		ft_error(SYNTAX_ERR);
 }
 
+void	f()
+{
+	system("leaks minishell");
+}
+
 int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
 	char		*msg;
 
+	/* atexit(f); */
 	if (!isatty(0))
 		return (ft_error(TTY_ERR));
 	(void)argc;
 	(void)argv;
 	data.garb = NULL;
+	data.status = 0;
 	msg = "aoukouho@minishell$ ";
 	data.exp = dup_env(env, &data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))

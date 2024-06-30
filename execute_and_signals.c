@@ -48,6 +48,7 @@ void	readline_and_execute(char *msg, t_minishell *data)
 {
 	char	**result;
 	int	i;
+
 	data->input = readline(msg);
 	while (data->input)
 	{
@@ -55,13 +56,13 @@ void	readline_and_execute(char *msg, t_minishell *data)
 			add_history(data->input);
 		data->tree = NULL;
 		g_is_executing = 1;
-		execute(data);
+		//execute(data);
 		g_is_executing = 0;
 		result = expandit(data->input, &data);
 		i = 0;
-		while (result && result[i])
+		while (result[i])
 		{
-			printf("exp %s\n", result[i++]); 
+			printf("%s\n", result[i++]);
 		}
 		free(data->input);
 		data->input = readline(msg);

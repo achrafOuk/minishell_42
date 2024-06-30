@@ -246,7 +246,7 @@ typedef struct s_exanding
     char    *res;
     char    **rest;
     char    *substr;
-    char    *expand;
+    char    *exp;
     int        s;
     int        e;
     int        i;
@@ -299,6 +299,7 @@ typedef struct s_minishell
 	t_gc	*garb;
 	t_env	*exp;
 	t_cmd	*cmds;
+	int	status;
 }	t_minishell;
 
 int				check_se_wild(char *wild, char *str);
@@ -309,12 +310,13 @@ char			**expand_wild_cards(char *wild, char *dir, t_gc **gc);
 char			**expand_cmd_wild(char **args, t_gc **gc);
 char    **expandit(char *exp,  t_minishell **data);
 char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc);
-char	**get_expressions(t_exanding ex, char *exp, int counter, t_minishell *data);
+char	**get_exps(t_exanding ex, char *exp, int counter, t_minishell *data);
 void	find_exp_border(t_exanding *ex, char *exp, int is_quoted);
-char	**replace_exp(char *exp, int split, t_minishell **data, int expandit);
 void	readline_and_execute(char *msg, t_minishell *data);
+char	**replace_exp(char *exp, int split, t_minishell **data, int expandit);
+void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status);
 void	catch_signals(void);
 void	execute(t_minishell *data);
-void	catch_signals(void);
-void	execute(t_minishell *data);
+char	*ft_itoa(int n, t_gc **gc);
+char	*get_expanding_value(char *ex, t_minishell **data);
 #endif

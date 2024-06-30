@@ -39,9 +39,9 @@ char	**replace_exp(char *exp, int split, t_minishell **data, int expandit)
 			ex.substr = ft_substr(exp, ex.s, ex.e - ex.s + 1, &(*data)->garb);
 			ex.res = ft_strjoin(ex.res, ex.substr, &(*data)->garb);
 			ex.e = find_end_of_expanding(exp, ex.i + 1);
-			ex.expand = ft_substr(exp, ex.i + 1, ex.e - ex.i, &(*data)->garb);
-			ex.expand = find_env_val(&(*data)->exp, ex.expand, &(*data)->garb);
-			ex.res = ft_strjoin(ex.res, ex.expand, &(*data)->garb);
+			ex.exp = ft_substr(exp, ex.i + 1, ex.e - ex.i, &(*data)->garb);
+			ex.exp = get_expanding_value(ex.exp, data);
+			ex.res = ft_strjoin(ex.res, ex.exp, &(*data)->garb);
 			ex.s = ex.e + 1;
 			ex.e = -1;
 		}
@@ -60,7 +60,7 @@ int	count_expressions(char *exp, t_minishell **data)
 
 	init_expanding_data(&ex);
 	counter = (get_quote_type(exp, ex.i) != 0);
-	while (exp[ex.i])
+	while (exp[ex.i++])
 	{
 		is_quoted = get_quote_type(exp, ex.i);
 		ex.s = ex.i;
@@ -72,6 +72,7 @@ int	count_expressions(char *exp, t_minishell **data)
 		else if (is_quoted && !counter)
 			counter += 1;
 		ex.i = ex.e + (get_quote_type(exp, ex.i) != 0);
+		ex.i++;
     	}
     	return (counter);
 }
@@ -86,6 +87,6 @@ char    **expandit(char *exp,  t_minishell **data)
         return (NULL);
     init_expanding_data(&ex);
     counter = count_expressions(exp, data);
-    expressions = get_expressions(ex, exp, counter, *data);
+    expressions = get_exps(ex, exp, counter, *data);
     return (expressions);
 }
