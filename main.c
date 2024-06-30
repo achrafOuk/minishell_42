@@ -6,44 +6,11 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/20 16:30:35 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/06/30 10:05:30 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
-
-void	catch_signals(void)
-{
-	rl_catch_signals = 0;
-	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, SIG_IGN);
-}
-
-void	show_cmds(t_cmd *cmds)
-{
-	int	i;
-
-	i = 0;
-	if (!cmds)
-		return ;
-	while (cmds)
-	{
-		i = 0;
-		printf("SEPARATOR: {%d}\n", cmds->type);
-		printf("CMDS: [");
-		while (cmds->str && cmds->str[i])
-			printf(" %s ,", cmds->str[i++]);
-		printf("]\n");
-		printf("REDIRECTIONS: [");
-		while (cmds->redirections)
-		{
-			printf("{%s , %d} - ", cmds->redirections->file_name, cmds->redirections->token);
-			cmds->redirections = cmds->redirections->next;
-		}
-		printf("]\n\n=============\n\n");
-		cmds = cmds->next;
-	}
-}
 
 void	execute(t_minishell *data)
 {
@@ -62,41 +29,12 @@ void	execute(t_minishell *data)
 				//show_cmds(data->cmds);
 				data->tree = fill_tree(data->cmds, &data->garb);
 				//travel_tree(data->tree, &data->exp, &data->garb);
-				draw_tree_hor(data->tree);
+				//draw_tree_hor(data->tree);
 			}
 		}
 	}
 	else
 		ft_error(SYNTAX_ERR);
-}
-
-void	readline_and_execute(char *msg, t_minishell *data)
-{
-	data->input = readline(msg);
-	while (data->input)
-	{
-		if (ft_strlen(data->input))
-			add_history(data->input);
-		data->tree = NULL;
-		is_executing = 1;
-		execute(data);
-		is_executing = 0;
-		//char	**expression_expanding(char *exp, t_env **env, t_gc **gc);
-		char **result = expandit(data->input, &data);
-		int i = 0;
-		while (result && result[i])
-		{
-			printf("exp %s\n", result[i++]); 
-		}
-		/* while(*result != NULL) */
-		/* { */
-		/* 	printf("exp %s\n", *result); */
-		/* 	result++; */
-		/* } */
-		free(data->input);
-
-		data->input = readline(msg);
-	}
 }
 
 int	main(int argc, char **argv, char **env)

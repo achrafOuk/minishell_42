@@ -312,4 +312,9 @@ char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc);
 char	**get_expressions(t_exanding ex, char *exp, int counter, t_minishell *data);
 void	find_exp_border(t_exanding *ex, char *exp, int is_quoted);
 char	**replace_exp(char *exp, int split, t_minishell **data, int expandit);
+void	readline_and_execute(char *msg, t_minishell *data);
+void	catch_signals(void);
+void	execute(t_minishell *data);
+void	catch_signals(void);
+void	execute(t_minishell *data);
 #endif
