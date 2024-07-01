@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <marvin@42.fr>                    +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/11/04 16:40:56 by aoukouho          #+#    #+#             */
-/*   Updated: 2023/11/22 20:16:52 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/01 11:54:25 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ char	*ft_itoa(int n, t_gc **gc)
 		return (ft_strdup("0", gc));
 	if (ln < 0)
 		result_counter++;
-	number = malloc(result_counter + 1);
+	number = su_malloc(result_counter + 1, gc);
 	if (!number)
 		return (NULL);
 	if (ln < 0)

@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 20:05:37 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/05/29 20:05:38 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/01 12:38:24 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static size_t	ft_count_words(char  *s, char c)
+static size_t ft_count_words(char *s, char c)
 {
 	size_t	i;
 	size_t	word_count;

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 11:00:39 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/01 12:34:08 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,9 +58,9 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		g_is_executing = 1;
 		//execute(data);
 		g_is_executing = 0;
-		result = expandit(data->input, &data);
+		result = expandit(data->input, *data);
 		i = 0;
-		while (result[i])
+		while (result && result[i])
 		{
 			printf("%s\n", result[i++]);
 		}

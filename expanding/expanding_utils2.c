@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 16:36:24 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 11:04:46 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/01 12:36:18 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 char	*get_expand_expression(char *str, int start, t_gc **gc)
 {
-	int end;
+	int	end;
 
 	start++;
 	end = start;
@@ -55,30 +55,30 @@ void	find_exp_border(t_exanding *ex, char *exp, int is_quoted)
 	}
 }
 
-char	**get_exps(t_exanding ex, char *exp, int counter, t_minishell *data)
+char	**get_exps(t_exanding ex, char *exp, int counter, t_minishell data)
 {
-	char **exps;
+	char	**exps;
 
-	exps = ft_calloc(sizeof(char *), counter + 1, &data->garb);
-    while (exp[ex.i])
+	exps = ft_calloc(sizeof(char *), counter + 1, &data.garb);
+	exps[0] = ft_strdup("", &data.garb);
+	while (exp[ex.i])
 	{
 		ex.is_quoted = get_quote_type(exp, ex.i);
 		ex.s = ex.i;
 		find_exp_border(&ex, exp, ex.is_quoted);
-		ex.res = ft_substr(exp, ex.s,ex.e - ex.s, &data->garb);
-		ex.rest = replace_exp(ex.res, !ex.is_quoted, &data, ex.is_quoted != 1);
+		ex.res = ft_substr(exp, ex.s, ex.e - ex.s, &data.garb);
+		ex.rest = replace_exp(ex.res, !ex.is_quoted, data, ex.is_quoted != 1);
 		if (!ex.is_quoted && ft_2dlen(ex.rest))
 		{
-		    ex.k = 0;
-		    exps[ex.j] = ft_strjoin(exps[ex.j], ex.rest[ex.k], &data->garb);
+			ex.k = 0;
+			exps[ex.j] = ft_strjoin(exps[ex.j], ex.rest[ex.k], &data.garb);
 			ex.k++;
-		    while (ex.rest[ex.k])
-				exps[++ex.j] = ft_strdup(ex.rest[ex.k++], &data->garb);
+			while (ex.rest[ex.k])
+				exps[++ex.j] = ft_strdup(ex.rest[ex.k++], &data.garb);
 		}
 		else if (ex.is_quoted && ft_2dlen(ex.rest))
-		    exps[ex.j] = ft_strjoin(exps[ex.j], ex.rest[0], &data->garb);
+			exps[ex.j] = ft_strjoin(exps[ex.j], ex.rest[0], &data.garb);
 		ex.i = ex.e + (get_quote_type(exp, ex.i) != 0);
 	}
-	exps[++ex.j] = 0;
 	return (exps);
 }

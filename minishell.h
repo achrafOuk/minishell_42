@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/29 16:25:58 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/01 12:08:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -307,16 +307,15 @@ int				count_char(char *wild);
 int				find_wild(char *wild, char *str);
 int				expand_wild_cards_counter(char *wild, char *dir);
 char			**expand_wild_cards(char *wild, char *dir, t_gc **gc);
-char			**expand_cmd_wild(char **args, t_gc **gc);
-char    **expandit(char *exp,  t_minishell **data);
+char    **expandit(char *exp,  t_minishell data);
 char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc);
-char	**get_exps(t_exanding ex, char *exp, int counter, t_minishell *data);
+char	**get_exps(t_exanding ex, char *exp, int counter, t_minishell data);
 void	find_exp_border(t_exanding *ex, char *exp, int is_quoted);
 void	readline_and_execute(char *msg, t_minishell *data);
-char	**replace_exp(char *exp, int split, t_minishell **data, int expandit);
+char	**replace_exp(char *exp, int split, t_minishell data, int expandit);
 void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status);
 void	catch_signals(void);
 void	execute(t_minishell *data);
 char	*ft_itoa(int n, t_gc **gc);
-char	*get_expanding_value(char *ex, t_minishell **data);
+char	*get_expanding_value(char *ex, t_minishell data);
 #endif

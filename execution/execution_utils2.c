@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 14:09:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 16:42:57 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/01 12:38:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,8 +33,6 @@ void	execute_command(t_tree *tree, int *status, t_env **env, t_gc **gc)
 	}
 	else
 	{
-		//close(tree->pipe[0]);
-		//close(tree->pipe[1]);
 		while (waitpid(pid, status, 0) != -1)
 			;
 		*status = get_command_signal(*status);
