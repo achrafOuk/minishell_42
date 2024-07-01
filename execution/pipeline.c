@@ -6,29 +6,29 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 17:24:25 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/19 13:00:51 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/01 17:19:07 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-void	first_child(t_tree *tree, t_env **env, t_gc **gc)
+void	first_child(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 {
 	int	status;
 
 	close(tree->pipe[0]);
 	dup_fd(1, tree->pipe[1]);
-	status = execute_cmd(tree->left, env, gc);
+	status = execute_cmd(tree->left, env, gc, data);
 	exit(status);
 }
 
-void	second_child(t_tree *tree, t_env **env, t_gc **gc)
+void	second_child(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 {
 	int	status;
 
 	close(tree->pipe[1]);
 	dup_fd(0, tree->pipe[0]);
-	status = execute_cmd(tree->right, env, gc);
+	status = execute_cmd(tree->right, env, gc, data);
 	exit(status);
 }
 
@@ -43,7 +43,7 @@ int	exit_status(t_tree *tree, int *pid)
 	return (status);
 }
 
-int	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
+int	create_pipe(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 {
 	int	pid[2];
 	int	status;
@@ -57,7 +57,7 @@ int	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
 	if (pid[0] == -1)
 		return (ft_error(FORK_FAILED));
 	if (pid[0] == 0)
-		first_child(tree, env, gc);
+		first_child(tree, env, gc, data);
 	pid[1] = fork();
 	if (pid[1] == -1)
 	{
@@ -65,7 +65,7 @@ int	create_pipe(t_tree *tree, t_env **env, t_gc **gc)
 		(close(tree->pipe[0]), close(tree->pipe[1]), exit(1));
 	}
 	if (pid[1] == 0)
-		second_child(tree, env, gc);
+		second_child(tree, env, gc, data);
 	status = exit_status(tree, pid);
 	return (status);
 }

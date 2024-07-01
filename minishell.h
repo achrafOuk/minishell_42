@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 12:08:57 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/01 17:19:39 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,9 +111,17 @@ typedef struct s_io_fd
 	int	err;
 }	t_io_fd;
 
+typedef struct s_expression
+{
+	char	*exp;
+	int		is_wild_card;
+	struct	s_expression *next;	
+}	t_expression;
+
 typedef struct s_cmd
 {
 	char			**str;
+	t_expression	*expressions;
 	int				type;
 	int				index;
 	int				is_visited;
@@ -122,6 +130,63 @@ typedef struct s_cmd
 	struct s_cmd	*next;
 	struct s_cmd	*prev;
 }	t_cmd;
+
+typedef struct s_tree
+{
+	t_cmd			*token;
+	int				pipe[2];
+	struct s_tree	*right;
+	struct s_tree	*left;
+}	t_tree;
+typedef struct s_minishell
+{
+	char	*input;
+	t_tree	*tree;
+	t_token	*tokens;
+	t_gc	*garb;
+	t_env	*exp;
+	t_cmd	*cmds;
+	int	status;
+}	t_minishell;
+
+typedef struct s_exanding
+{
+	char	*res;
+	char	**rest;
+	char	*substr;
+	char	*exp;
+	int		s;
+	int		e;
+	int		i;
+	int		j;
+	int		k;
+	int		is_w;
+	int		is_quoted;
+}	t_exanding;
+
+typedef struct s_tree_data
+{
+	t_tree	**tree;
+	t_gc	**gc;
+}	t_tree_data;
+
+typedef struct s_num
+{
+	long long	num;
+	int			is_flow;
+}	t_num;
+
+enum e_builtins
+{
+	NOT_BUILIN,
+	ECHO,
+	CD,
+	ENV,
+	EXIT,
+	PWD,
+	EXPORT,
+	UNSET
+};
 
 char			**js_split(char *str, char *sep, t_gc **gc);
 int				count_tokens(char **str);
@@ -176,19 +241,7 @@ void			*su_malloc(int size, t_gc **gc);
 void			clean_all_memory(t_gc **garb);
 
 // tree
-typedef struct s_tree
-{
-	t_cmd			*token;
-	int				pipe[2];
-	struct s_tree	*right;
-	struct s_tree	*left;
-}	t_tree;
 
-typedef struct s_tree_data
-{
-	t_tree	**tree;
-	t_gc	**gc;
-}	t_tree_data;
 
 t_tree	*create_node(t_cmd *token, t_gc **gc);
 t_tree	*build_tree(t_cmd **tokens, t_gc **gc);
@@ -210,23 +263,6 @@ char			*find_env_val(t_env **env, char *to_find, t_gc **gc);
 int				export_func(t_env **env, char **args, t_gc **gc);
 
 //builtins
-typedef struct s_num
-{
-	long long	num;
-	int			is_flow;
-}	t_num;
-
-enum e_builtins
-{
-	NOT_BUILIN,
-	ECHO,
-	CD,
-	ENV,
-	EXIT,
-	PWD,
-	EXPORT,
-	UNSET
-};
 
 int				echo(char **input);
 int				print_env(t_env **env);
@@ -241,36 +277,20 @@ int				closed_quotes(char *str);
 int				closed_paranthesis(char	*str);
 
 //expanding
-typedef struct s_exanding
-{
-    char    *res;
-    char    **rest;
-    char    *substr;
-    char    *exp;
-    int        s;
-    int        e;
-    int        i;
-    int        j;
-    int        k;
-    int        is_quoted;
 
-}    t_exanding;
-/* char			**resplace_expading(char *exp, int isHereDoc, t_gc **gc, t_env **env); */
-int	is_expandable(char *expression, int index);
 int	is_end_of_expression(char c);
 char	*get_expand_expression(char *str, int start, t_gc **gc);
 int			get_quote_type(char *expression, int dollar_index);
 int				is_valid_expander(char *expading);
 int				ft_2dlen(char **arr);
 int	find_end_of_expanding(char *expression, int start);
-char	**expression_expanding(char *exp, t_env **env, t_gc **gc);
 
 //execution
 t_cmd			*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc);
-int				create_pipe(t_tree *tree, t_env **env, t_gc **gc);
-int				execute_cmd(t_tree *tree, t_env **env, t_gc **gc);
+int				create_pipe(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data);
+int				execute_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data);
 int				execute_builin(int builtin, t_cmd	*cmd, t_env **env, t_gc **gc);
-int				execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc);
+int				execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data);
 int				dup_fd(int origin_fd, int dupped_fd);
 
 // files and here_docs options
@@ -291,31 +311,24 @@ int				get_command_signal(int status);
 void			draw_tree_hor(t_tree *tree);
 void			show_cmds(t_cmd *cmds);
 
-typedef struct s_minishell
-{
-	char	*input;
-	t_tree	*tree;
-	t_token	*tokens;
-	t_gc	*garb;
-	t_env	*exp;
-	t_cmd	*cmds;
-	int	status;
-}	t_minishell;
-
 int				check_se_wild(char *wild, char *str);
 int				count_char(char *wild);
 int				find_wild(char *wild, char *str);
 int				expand_wild_cards_counter(char *wild, char *dir);
-char			**expand_wild_cards(char *wild, char *dir, t_gc **gc);
-char    **expandit(char *exp,  t_minishell data);
-char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc);
-char	**get_exps(t_exanding ex, char *exp, int counter, t_minishell data);
-void	find_exp_border(t_exanding *ex, char *exp, int is_quoted);
-void	readline_and_execute(char *msg, t_minishell *data);
-char	**replace_exp(char *exp, int split, t_minishell data, int expandit);
-void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status);
-void	catch_signals(void);
-void	execute(t_minishell *data);
-char	*ft_itoa(int n, t_gc **gc);
-char	*get_expanding_value(char *ex, t_minishell data);
+char			**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc);
+char			**get_exps(t_exanding ex, char *exp, int counter, t_minishell data);
+void			find_exp_border(t_exanding *ex, char *exp, int is_quoted);
+void			readline_and_execute(char *msg, t_minishell *data);
+char			**replace_exp(char *exp, int split, t_minishell data, int expandit);
+void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status, t_minishell *data);
+void			catch_signals(void);
+void			execute(t_minishell *data);
+char			*ft_itoa(int n, t_gc **gc);
+char			*get_expanding_value(char *ex, t_minishell data);
+void			lst_add_back_expr(t_expression **head, t_expression *new_node);
+t_expression	*expandit(char **exp, t_minishell *data);
+t_expression	*create_expr(char *str, int wild, t_gc **gc);
+int				expand_wild_cards_counter(char *wild, char *dir);
+char			**expand_wild_card(char *wild, char *dir, t_gc **gc);
+char			**wild_cards_expand(t_expression **exps, t_gc **gc);
 #endif

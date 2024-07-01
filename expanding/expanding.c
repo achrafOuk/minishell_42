@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 14:30:42 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 12:35:30 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/01 16:25:45 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,19 +76,51 @@ int	count_expressions(char *exp, t_minishell data)
 	return (counter);
 }
 
-char	**expandit(char *exp, t_minishell data)
+int	wild_in_q(char *str)
 {
-	int			counter;
-	char		**expressions;
-	t_exanding	ex;
+	int	i;
+	int	dq;
+	int	sq;
 
-	if (!exp)
+	i = 0;
+	dq = 0;
+	sq = 0;
+	if (!str || !is_contain('*', str))
+		return (1);
+	while (str[i] && str[i] != '*')
+	{
+		dq += (str[i] == '\"');
+		sq += (str[i] == '\'');
+		i++;
+	}
+	return ((dq % 2 != 0) + (sq % 2 != 0));
+}
+
+t_expression	*expandit(char **exp, t_minishell *data)
+{
+	int				counter;
+	char			**expressions;
+	int				i;
+	t_exanding		ex;
+	t_expression	*exprs;
+	int				j;
+
+	i = -1;
+	exprs = 0;
+	if (!exp || !*exp)
 		return (NULL);
-	init_expanding_data(&ex);
-	counter = count_expressions(exp, data);
-	if (!counter)
-		expressions = ft_calloc(2, sizeof(char *), &data.garb);
-	else
-		expressions = get_exps(ex, exp, counter, data);
-	return (expressions);
+	while (exp[++i])
+	{
+		ex.is_w = !wild_in_q(exp[i]);
+		init_expanding_data(&ex);
+		counter = count_expressions(exp[i], *data);
+		if (!counter)
+			expressions = ft_calloc(2, sizeof(char *), &(*data).garb);
+		else
+			expressions = get_exps(ex, exp[i], counter, *data);
+		j = -1;
+		while (expressions && expressions[++j])
+			lst_add_back_expr(&exprs, create_expr(expressions[j], ex.is_w, &(*data).garb));
+	}
+	return (exprs);
 }

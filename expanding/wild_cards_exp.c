@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:51 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/22 16:20:48 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/01 16:57:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ int	expand_wild_cards_counter(char *wild, char *dir)
 	return (count);
 }
 
-char	**expand_wild_cards(char *wild, char *dir, t_gc **gc)
+char	**expand_wild_card(char *wild, char *dir, t_gc **gc)
 {
 	DIR				*d;
 	char			**res;
@@ -118,13 +118,6 @@ char	**expand_wild_cards(char *wild, char *dir, t_gc **gc)
 	int				i;
 
 	i = expand_wild_cards_counter(wild, dir);
-	if (i == 0)
-	{
-		res = su_malloc(sizeof(char *) * (2), gc);
-		res[0] = ft_strdup(wild, gc);
-		res[1] = 0;
-		return (res);
-	}
 	res = su_malloc(sizeof(char *) * (i + 1), gc);
 	i = 0;
 	d = opendir(dir);
@@ -139,7 +132,7 @@ char	**expand_wild_cards(char *wild, char *dir, t_gc **gc)
 			files = readdir(d);
 		}
 		closedir(d);
-		res[i] = 0;
 	}
+	res[i] = 0;
 	return (res);
 }

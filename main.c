@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/30 10:05:30 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/01 17:20:26 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,12 +27,9 @@ void	execute(t_minishell *data)
 			else
 			{
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
-
-				//open_all_here_docs(&data->cmds, &data->garb, &data->exp);
-				//show_cmds(data->cmds);
+				open_all_here_docs(&data->cmds, &data->garb, &data->exp);
 				data->tree = fill_tree(data->cmds, &data->garb);
-				travel_tree(data->tree, &data->exp, &data->garb, &data->status);
-				//draw_tree_hor(data->tree);
+				travel_tree(data->tree, &data->exp, &data->garb, &data->status, data);
 			}
 		}
 	}
