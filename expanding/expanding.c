@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expanding.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 14:30:42 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/29 16:34:31 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/01 11:00:59 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ int	count_expressions(char *exp, t_minishell **data)
 
 	init_expanding_data(&ex);
 	counter = (get_quote_type(exp, ex.i) != 0);
-	while (exp[ex.i++])
+	while (exp[ex.i])
 	{
 		is_quoted = get_quote_type(exp, ex.i);
 		ex.s = ex.i;
@@ -72,9 +72,8 @@ int	count_expressions(char *exp, t_minishell **data)
 		else if (is_quoted && !counter)
 			counter += 1;
 		ex.i = ex.e + (get_quote_type(exp, ex.i) != 0);
-		ex.i++;
-    	}
-    	return (counter);
+    }
+    return (counter);
 }
 
 char    **expandit(char *exp,  t_minishell **data)
