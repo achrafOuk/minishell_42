@@ -6,13 +6,13 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 15:01:17 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/11 15:16:56 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/02 12:13:39 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	hd_open(char *del, int expand, t_gc **gc, t_env **env)
+int	hd_open(char *del, int expand, t_gc **gc, t_env **env, t_minishell data)
 {
 	char	*input;
 	int		write_fd;
@@ -29,8 +29,8 @@ int	hd_open(char *del, int expand, t_gc **gc, t_env **env)
 	while (input && ft_strncmp(input, del))
 	{
 		tmp = input;
-		/* if (!expand) */
-			/* input = resplace_expading(input, 1, gc, env); */
+		if (!expand)
+			input = replace_exp(input, 0, data, 1)[0];
 		write(write_fd, input, ft_strlen(input));
 		write(write_fd, "\n", 1);
 		free(tmp);
@@ -40,7 +40,7 @@ int	hd_open(char *del, int expand, t_gc **gc, t_env **env)
 	return (read_fd);
 }
 
-void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp)
+void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp, t_minishell data)
 {
 	t_cmd			*c;
 	t_redirection	*redir;
@@ -56,8 +56,8 @@ void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp)
 			while (redir)
 			{
 				if (redir->token == HERE_DOC)
-					/* redir->fd = hd_open(remove_quotes(redir->file_name, gc), */
-					/* 		is_quote(redir->file_name[0]), gc, exp); */
+					redir->fd = hd_open(remove_quotes(redir->file_name, gc),
+						is_quote(redir->file_name[0]), gc, exp, data);
 				redir = redir->next;
 			}
 		}

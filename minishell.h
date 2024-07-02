@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 17:19:39 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/02 12:05:19 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -210,6 +210,7 @@ t_redirection	*get_last_node_red(t_redirection **head);
 void			lst_add_back_red(t_redirection **head, t_redirection *new_node);
 
 // utils
+int				is_quote(char c);
 int				is_between(int num1, int num2, int min, int max);
 int				ft_strncmp(char *s1, char *s2);
 char			*ft_strjoin(char *s1, char *s2, t_gc **gc);
@@ -294,8 +295,8 @@ int				execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *dat
 int				dup_fd(int origin_fd, int dupped_fd);
 
 // files and here_docs options
-void			open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp);
-t_io_fd			get_io_files(t_redirection **rids, t_gc **gc, t_env **exp);
+void			open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp, t_minishell data);
+t_io_fd			get_io_files(t_redirection **rids, t_gc **gc, t_env **exp, t_minishell *data);
 
 // execution utils
 int				is_builtin(t_cmd *cmd);
@@ -328,7 +329,11 @@ char			*get_expanding_value(char *ex, t_minishell data);
 void			lst_add_back_expr(t_expression **head, t_expression *new_node);
 t_expression	*expandit(char **exp, t_minishell *data);
 t_expression	*create_expr(char *str, int wild, t_gc **gc);
+int				count_expressions(char *exp, t_minishell data);
+void			init_expanding_data(t_exanding *t_expand);
 int				expand_wild_cards_counter(char *wild, char *dir);
 char			**expand_wild_card(char *wild, char *dir, t_gc **gc);
 char			**wild_cards_expand(t_expression **exps, t_gc **gc);
+char			*remove_quotes(char	*str, t_gc **gc);
+int				hd_open(char *del, int expand, t_gc **gc, t_env **env, t_minishell data);
 #endif

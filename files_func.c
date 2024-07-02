@@ -6,40 +6,27 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/22 15:08:11 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/02 12:11:34 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp)
+char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp, t_minishell *data)
 {
-	char	*file;
-	int		i;
-	int		words;
+	t_exanding	ex;
+	char		*file;
 
-	i = -1;
-	words = 0;
-	if (!file_name)
+	init_expanding_data(&ex);
+	if (count_expressions(file_name, *data) != 1)
 		return (0);
-	/* file = resplace_expading(file_name, 0, gc, exp); */
-	return (file);
-	/* if (is_quoted(file)) */
-	/* 	return (remove_quotes(file, gc)); */
-	/* file = remove_quotes(file, gc); */
-	i = 0;
-	while (file && file[i])
+	else
 	{
-		while (file[i] && (file[i] == ' ' || file[i] == '\t'))
-			i++;
-		if (file[i])
-			words++;
-		while (file[i] && file[i] != ' ' && file[i] != '\t')
-			i++;
+		file = get_exps(ex, file_name, 2, *data)[0];
+		if (expand_wild_cards_counter(file, ".") == 1)
+			return (ft_strdup(file, gc));
 	}
-	if (words != 1)
-		return (0);
-	return (file);
+	return (0);
 }
 
 int	check_write_perm(char *file)
@@ -129,7 +116,7 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 	return (fd_io);
 }
 
-t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp)
+t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp, t_minishell *data)
 {
 	t_redirection	*last_out;
 	t_redirection	*last_inp;
@@ -144,7 +131,7 @@ t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp)
 	curr = *rids;
 	while (curr)
 	{
-		curr->file_name = detect_inavlid_red(curr->file_name, gc, exp);
+		curr->file_name = detect_inavlid_red(curr->file_name, gc, exp, data);
 		if (!curr->file_name && curr->token != HERE_DOC)
 			return (ft_error("ambigious redirect"), fd_io.err = 1, fd_io);
 		if ((curr->token == HERE_DOC || curr->token == IN_RID)
