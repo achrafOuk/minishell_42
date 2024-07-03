@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/03 10:00:47 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 11:17:52 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp, t_minishell *d
 	else
 	{
 		file = get_exps(ex, file_name, 2, *data)[0];
-		if (expand_wild_cards_counter(file, ".") == 1)
+		if (!is_contain('*', file) || expand_wild_cards_counter(file, ".") == 1)
 			return (ft_strdup(file, gc));
 	}
 	return (0);
