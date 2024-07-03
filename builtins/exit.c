@@ -12,6 +12,11 @@
 
 #include "../minishell.h"
 
+int	is_space(char c)
+{
+	return (('\t' <= c && c <= '\r') || c == ' ');
+}
+
 int	is_valid_string(char *str)
 {
 	int	signs;
@@ -25,6 +30,8 @@ int	is_valid_string(char *str)
 		return (1);
 	if (str[0] == '0' && !str[1])
 		return (1);
+	while (is_space(str[i]))
+		i++;
 	if (str[i] == '-' || str[i] == '+')
 		i++;
 	while (str[i])
@@ -49,6 +56,8 @@ t_num	ft_atoi(const char *str)
 	i = 0;
 	res.num = 0;
 	res.is_flow = 0;
+	while (is_space(str[i]))
+		i++;
 	if (str[i] == '-' || str[i] == '+')
 	{
 		if (str[i++] == '-')
@@ -74,18 +83,13 @@ void	ft_exit(char **input)
 		exit(0);
 	if (input[1] != NULL)
 	{
-		ft_error("exit: too many arguments\n");
+		ft_error("exit: too many arguments");
 		return ;
 	}
-	if (!is_valid_string(*input))
-	{
-		ft_error("exit: not a valid number\n");
-		exit(255);
-	}
 	result = ft_atoi(*input);
-	if (result.is_flow)
+	if (!is_valid_string(*input) || result.is_flow)
 	{
-		ft_error("numeric argument required\n");
+		ft_error("numeric argument required");
 		exit(255);
 	}
 	exit_input = (unsigned char)result.num;
