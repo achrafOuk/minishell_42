@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/02 12:05:19 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 10:14:35 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -296,6 +296,11 @@ int				dup_fd(int origin_fd, int dupped_fd);
 
 // files and here_docs options
 void			open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp, t_minishell data);
+t_io_fd			open_files(t_redirection *out, t_redirection *in, int err);
+char			*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp, t_minishell *data);
+int				check_write_perm(char *file);
+int				check_read_perm(char *file, int	*err, int type);
+int				create_file(char *file_name, int *err, int type);
 t_io_fd			get_io_files(t_redirection **rids, t_gc **gc, t_env **exp, t_minishell *data);
 
 // execution utils

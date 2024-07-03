@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/02 12:11:34 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 10:00:47 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -113,37 +113,5 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 	}
 	else
 		fd_io.in = 0;
-	return (fd_io);
-}
-
-t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp, t_minishell *data)
-{
-	t_redirection	*last_out;
-	t_redirection	*last_inp;
-	t_redirection	*curr;
-	t_io_fd			fd_io;
-
-	fd_io = (t_io_fd){.in = 0, .out = 1, .err = 0};
-	last_inp = NULL;
-	last_out = NULL;
-	if (!rids || !*rids)
-		return (fd_io);
-	curr = *rids;
-	while (curr)
-	{
-		curr->file_name = detect_inavlid_red(curr->file_name, gc, exp, data);
-		if (!curr->file_name && curr->token != HERE_DOC)
-			return (ft_error("ambigious redirect"), fd_io.err = 1, fd_io);
-		if ((curr->token == HERE_DOC || curr->token == IN_RID)
-			&& check_read_perm(curr->file_name, &fd_io.err, curr->token) > 0)
-			last_inp = curr;
-		else if ((curr->token == APPEND || curr->token == OUT_RID)
-			&& create_file(curr->file_name, &fd_io.err, curr->token) >= 0)
-			last_out = curr;
-		else
-			return (fd_io);
-		curr = curr->next;
-	}
-	fd_io = open_files(last_out, last_inp, fd_io.err);
 	return (fd_io);
 }

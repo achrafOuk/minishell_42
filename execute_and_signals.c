@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 14:28:01 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 10:17:06 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,13 @@ void	catch_signals(void)
 {
 	rl_catch_signals = 0;
 	signal(SIGINT, sig_handler);
-	signal(SIGQUIT, SIG_IGN);
+	signal(SIGQUIT, sigq_handler);
+}
+
+void	sigq_handler(int status)
+{
+	(void)status;
+	return ;
 }
 
 void	sig_handler(int status)
@@ -30,17 +36,6 @@ void	sig_handler(int status)
 	printf("\n");
 	rl_on_new_line();
 	rl_replace_line("", 0);
-	rl_redisplay();
-}
-
-void	sigq_handler(int s)
-{
-	(void)s;
-	if (g_is_executing)
-	{
-		ft_putstr("Quit: 3\n");
-		return ;
-	}
 	rl_redisplay();
 }
 
