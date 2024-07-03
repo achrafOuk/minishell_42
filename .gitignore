@@ -4,4 +4,5 @@ a.out*
 .vscode
 *.dSYM
 minishell
-*/.gitignore
+*/.DS_Store
+.DS_Store
