@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/02 12:13:56 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 13:55:01 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,27 @@ void	f()
 	system("leaks minishell");
 }
 
+static int	is_equals(char s, char *c)
+{
+	int	result;
+	int	i;
+
+	result = 0;
+	i = 0;
+	while (c[i])
+	{
+		if (c[i] == s)
+			return (result = 1);
+		i++;
+	}
+	return (result);
+}
+
 int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
+
+	data.garb = NULL;
 	char		*msg;
 
 	/* atexit(f); */
@@ -52,7 +70,6 @@ int	main(int argc, char **argv, char **env)
 		return (ft_error(TTY_ERR));
 	(void)argc;
 	(void)argv;
-	data.garb = NULL;
 	data.status = 0;
 	msg = "aoukouho@minishell$ ";
 	data.exp = dup_env(env, &data.garb);
@@ -64,6 +81,6 @@ int	main(int argc, char **argv, char **env)
 	catch_signals();
 	readline_and_execute(msg, &data);
 	clean_all_memory(&data.garb);
-	printf("exit\n");
+	ft_error("exit\n");
 	return (0);
 }

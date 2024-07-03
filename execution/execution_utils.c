@@ -48,7 +48,7 @@ t_cmd	*get_cmd_path(t_cmd	*cmd, t_env **env, t_gc **gc)
 	path = find_env_val(env, "PATH", gc);
 	if (path == NULL)
 		return (cmd);
-	paths = ft_split(path, ':', gc);
+	paths = ft_split(path, ":", gc);
 	i = -1;
 	while (paths && paths[++i])
 	{

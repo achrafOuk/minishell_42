@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/03 10:14:35 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 13:40:14 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -138,6 +138,7 @@ typedef struct s_tree
 	struct s_tree	*right;
 	struct s_tree	*left;
 }	t_tree;
+
 typedef struct s_minishell
 {
 	char	*input;
@@ -235,7 +236,7 @@ int				ft_isdigit(int c);
 int				ft_isalpha(int c);
 void			*ft_calloc(size_t count, size_t size, t_gc **gc);
 int				ft_strcmp(const char *s1, const char *s2);
-char			**ft_split(char *s, char c, t_gc **gc);
+char			**ft_split(char *s, char *c, t_gc **gc);
 char			*ft_strchr(const char *s, int c);
 // gc
 void			*su_malloc(int size, t_gc **gc);

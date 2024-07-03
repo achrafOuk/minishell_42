@@ -3,16 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 20:05:37 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 12:38:24 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 13:54:25 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-static size_t ft_count_words(char *s, char c)
+static int	is_equals(char s, char *c)
+{
+	int	result;
+	int	i;
+
+	result = 0;
+	i = 0;
+	while (c[i])
+	{
+		if (c[i] == s)
+			return (result = 1);
+		i++;
+	}
+	return (result);
+}
+
+static size_t ft_count_words(char *s, char *c)
 {
 	size_t	i;
 	size_t	word_count;
@@ -25,14 +41,14 @@ static size_t ft_count_words(char *s, char c)
 	s_len = ft_strlen(s);
 	while (s[i] != '\0')
 	{
-		if (i + 1 <= s_len && s[i] != c && (s[i + 1] == c || s[i + 1] == '\0'))
+		if (i + 1 <= s_len && !is_equals(s[i], c) && (is_equals(s[i + 1], c) || s[i + 1] == '\0'))
 			word_count++;
 		i++;
 	}
 	return (word_count);
 }
 
-static char	**ft_get_words(char **s_split, char  *s, char c, t_gc **gc)
+static char	**ft_get_words(char **s_split, char  *s, char *c, t_gc **gc)
 {
 	size_t	start;
 	size_t	end;
@@ -45,9 +61,9 @@ static char	**ft_get_words(char **s_split, char  *s, char c, t_gc **gc)
 	j = 0;
 	while (s[i] != '\0')
 	{
-		if (i == 0 || (s[i - 1] == c && s[i] != c))
+		if (i == 0 || (is_equals(s[i - 1], c) && !is_equals(s[i], c)))
 			start = i;
-		if (s[i] != c && (s[i + 1] == c || s[i + 1] == '\0'))
+		if (!is_equals(s[i], c) && (is_equals(s[i + 1], c) || s[i + 1] == '\0'))
 		{
 			end = i;
 			s_split[j] = ft_substr(s, start, end - start + 1, gc);
@@ -61,7 +77,7 @@ static char	**ft_get_words(char **s_split, char  *s, char c, t_gc **gc)
 	return (s_split);
 }
 
-char	**ft_split(char  *s, char c, t_gc **gc)
+char	**ft_split(char  *s, char *c, t_gc **gc)
 {
 	size_t	words_count;
 	char	**s_split;

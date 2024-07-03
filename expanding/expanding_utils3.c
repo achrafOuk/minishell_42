@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expanding_utils3.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 15:22:56 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 12:07:45 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 13:44:53 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,10 @@
 char	*get_expanding_value(char *ex, t_minishell data)
 {
 	if (ex && ex[0] == '?')
+	{
 		ex = ft_itoa(data.status, &data.garb);
+		data.status = 0;
+	}
 	else if (ex && ex[0] == '0')
 		ex = ft_strdup("minishell", &data.garb);
 	else

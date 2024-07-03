@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expanding_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 16:35:52 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 12:35:53 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/03 14:17:49 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,11 +63,11 @@ int	find_end_of_expanding(char *expression, int index)
 
 char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc)
 {
-	char	split_c;
+	char	*split_c;
 
-	split_c = '\0';
-	if (split)
-		split_c = ' ';
+	split_c = "";
+	 if (split)
+	 	split_c = "\r ";
 	val.substr = ft_substr(exp, val.s, val.i - val.s, gc);
 	val.res = ft_strjoin(val.res, val.substr, gc);
 	val.rest = ft_split(val.res, split_c, gc);
