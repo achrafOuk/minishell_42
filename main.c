@@ -29,33 +29,21 @@ void	execute(t_minishell *data)
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
 				open_all_here_docs(&data->cmds, &data->garb, &data->exp, *data);
 				data->tree = fill_tree(data->cmds, &data->garb);
-				travel_tree(data->tree, &data->exp, &data->garb, &data->status, data);
+				travel_tree(data->tree, &data->exp,
+				&data->garb, &data->status, data);
 			}
 		}
 	}
 	else
+	{
 		ft_error(SYNTAX_ERR);
+		data->status = 258;
+	}
 }
 
 void	f()
 {
 	system("leaks minishell");
-}
-
-static int	is_equals(char s, char *c)
-{
-	int	result;
-	int	i;
-
-	result = 0;
-	i = 0;
-	while (c[i])
-	{
-		if (c[i] == s)
-			return (result = 1);
-		i++;
-	}
-	return (result);
 }
 
 int	main(int argc, char **argv, char **env)

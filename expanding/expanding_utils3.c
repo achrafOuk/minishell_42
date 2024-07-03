@@ -15,10 +15,7 @@
 char	*get_expanding_value(char *ex, t_minishell data)
 {
 	if (ex && ex[0] == '?')
-	{
 		ex = ft_itoa(data.status, &data.garb);
-		data.status = 0;
-	}
 	else if (ex && ex[0] == '0')
 		ex = ft_strdup("minishell", &data.garb);
 	else
