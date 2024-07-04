@@ -3,18 +3,31 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/05/18 18:31:16 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 16:14:13 by aoukouho         ###   ########.fr       */
+/*   Created: 2024/07/04 10:10:50 by aoukouho          #+#    #+#             */
+/*   Updated: 2024/07/04 10:55:18 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
 
-int	is_space(char c)
+int	count_nbr(char *str, int i, int nbr_count)
 {
-	return (('\t' <= c && c <= '\r') || c == ' ');
+	if (i && is_space(str[i - 1]) && ('0' <= str[i] && str[i] <= '9'))
+		nbr_count++;
+	else if (!('0' > str[i] && str[i] > '9') && !is_space(str[i]))
+		nbr_count++;
+	return (nbr_count);
+}
+
+int	skip_space(char *str, int i)
+{
+	while (str[i] && is_space(str[i]))
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+		i++;
+	return (i);
 }
 
 int	is_valid_string(char *str)
@@ -22,26 +35,25 @@ int	is_valid_string(char *str)
 	int	signs;
 	int	i;
 	int	len;
+	int	nbr_count;
 
 	signs = 0;
 	i = 0;
 	len = 0;
+	nbr_count = 0;
 	if (!str)
 		return (1);
 	if (str[0] == '0' && !str[1])
 		return (1);
-	while (is_space(str[i]))
-		i++;
-	if (str[i] == '-' || str[i] == '+')
-		i++;
+	i = skip_space(str, i);
 	while (str[i])
 	{
-		if (!(str[i] >= '0' && str[i] <= '9'))
+		nbr_count = count_nbr(str, i, nbr_count);
+		if (('0' > str[i] && str[i] > '9') && !is_space(str[i]))
 			return (0);
-		len++;
-		i++;
+		(1) && (len++, i++);
 	}
-	if (signs > 1 || len == 0)
+	if (signs > 1 || len == 0 || nbr_count != 1)
 		return (0);
 	return (1);
 }

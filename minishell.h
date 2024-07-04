@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/03 13:40:14 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/04 10:42:11 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -272,6 +272,7 @@ int				pwd(void);
 int				cd(char *path, t_env	**env, t_gc **gc);
 void			ft_exit(char **input);
 int				unset(t_env **env, char **args);
+int			is_space(char c);
 
 //syntax error
 int				is_syntax_error(t_token **tokens);
