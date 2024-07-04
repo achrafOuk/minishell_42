@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 14:30:42 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 16:25:45 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/04 11:08:48 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,10 +103,10 @@ t_expression	*expandit(char **exp, t_minishell *data)
 	int				i;
 	t_exanding		ex;
 	t_expression	*exprs;
-	int				j;
 
 	i = -1;
 	exprs = 0;
+	init_expanding_data(&ex);
 	if (!exp || !*exp)
 		return (NULL);
 	while (exp[++i])
@@ -118,9 +118,9 @@ t_expression	*expandit(char **exp, t_minishell *data)
 			expressions = ft_calloc(2, sizeof(char *), &(*data).garb);
 		else
 			expressions = get_exps(ex, exp[i], counter, *data);
-		j = -1;
-		while (expressions && expressions[++j])
-			lst_add_back_expr(&exprs, create_expr(expressions[j], ex.is_w, &(*data).garb));
+		ex.j = -1;
+		while (expressions && expressions[++ex.j])
+			lst_add_back_expr(&exprs, create_expr(expressions[ex.j], ex.is_w, &(*data).garb));
 	}
 	return (exprs);
 }

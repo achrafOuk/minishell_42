@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/04 10:42:11 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/04 10:59:59 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -328,7 +328,7 @@ char			**get_exps(t_exanding ex, char *exp, int counter, t_minishell data);
 void			find_exp_border(t_exanding *ex, char *exp, int is_quoted);
 void			readline_and_execute(char *msg, t_minishell *data);
 char			**replace_exp(char *exp, int split, t_minishell data, int expandit);
-void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status, t_minishell *data);
+void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data);
 void			catch_signals(void);
 void			execute(t_minishell *data);
 char			*ft_itoa(int n, t_gc **gc);

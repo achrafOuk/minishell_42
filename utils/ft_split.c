@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 20:05:37 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/03 13:54:25 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/04 11:05:03 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ static int	is_equals(char s, char *c)
 	return (result);
 }
 
-static size_t ft_count_words(char *s, char *c)
+static size_t	ft_count_words(char *s, char *c)
 {
 	size_t	i;
 	size_t	word_count;
@@ -41,14 +41,15 @@ static size_t ft_count_words(char *s, char *c)
 	s_len = ft_strlen(s);
 	while (s[i] != '\0')
 	{
-		if (i + 1 <= s_len && !is_equals(s[i], c) && (is_equals(s[i + 1], c) || s[i + 1] == '\0'))
+		if (i + 1 <= s_len && !is_equals(s[i], c)
+			&& (is_equals(s[i + 1], c) || s[i + 1] == '\0'))
 			word_count++;
 		i++;
 	}
 	return (word_count);
 }
 
-static char	**ft_get_words(char **s_split, char  *s, char *c, t_gc **gc)
+static char	**ft_get_words(char **s_split, char *s, char *c, t_gc **gc)
 {
 	size_t	start;
 	size_t	end;
@@ -77,7 +78,7 @@ static char	**ft_get_words(char **s_split, char  *s, char *c, t_gc **gc)
 	return (s_split);
 }
 
-char	**ft_split(char  *s, char *c, t_gc **gc)
+char	**ft_split(char *s, char *c, t_gc **gc)
 {
 	size_t	words_count;
 	char	**s_split;

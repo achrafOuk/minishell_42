@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:59:35 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/02 12:14:39 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/04 10:59:44 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ int	execute_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 	return (status);
 }
 
-void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status, t_minishell *data)
+void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 {
 	int	stdin;
 	int	stdout;
@@ -70,7 +70,7 @@ void	travel_tree(t_tree *tree, t_env **env, t_gc **gc, int *status, t_minishell 
 	stdout = dup(1);
 	if (!tree)
 		return ;
-	*status = execute_cmd(tree, env, gc, data);
+	data->status = execute_cmd(tree, env, gc, data);
 	if (dup2(stdin, STDIN) == -1)
 		(ft_error(DUP_FAILED_ERR), exit(1));
 	close(stdin);

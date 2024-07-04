@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/03 13:55:01 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/04 11:05:48 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,7 @@ void	execute(t_minishell *data)
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
 				open_all_here_docs(&data->cmds, &data->garb, &data->exp, *data);
 				data->tree = fill_tree(data->cmds, &data->garb);
-				travel_tree(data->tree, &data->exp,
-				&data->garb, &data->status, data);
+				travel_tree(data->tree, &data->exp, &data->garb, data);
 			}
 		}
 	}
