@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/04 10:59:59 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/04 13:44:56 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -225,6 +225,7 @@ int				is_inside_q(char *str, int i);
 char			*ft_substr(char *s, unsigned int start, size_t len, t_gc **gc);
 void			ft_swap(char **s1, char **s2);
 void			re_order(t_env **env);
+void			re_order_wilds(char **wilds);
 void			ft_putstr(char *str);
 int				envcmp(char *env, char *str);
 char			*get_var(char *str, t_gc **gc);

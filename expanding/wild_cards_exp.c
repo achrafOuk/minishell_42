@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:51 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/02 11:51:14 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/04 13:45:23 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -136,5 +136,6 @@ char	**expand_wild_card(char *wild, char *dir, t_gc **gc)
 	if (!i)
 		res[i++] = ft_strdup(wild, gc);
 	res[i] = 0;
+	re_order_wilds(res);
 	return (res);
 }

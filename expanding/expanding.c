@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 14:30:42 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/04 11:08:48 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/04 11:21:31 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ int	wild_in_q(char *str)
 	i = 0;
 	dq = 0;
 	sq = 0;
-	if (!str || !is_contain('*', str))
+	if (!str)
 		return (1);
 	while (str[i] && str[i] != '*')
 	{

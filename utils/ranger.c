@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ranger.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 18:22:14 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/12 14:43:14 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/04 13:46:58 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,30 @@ void	re_order(t_env **env)
 				swaped = 1;
 			}
 			en = en->next;
+		}
+	}
+}
+
+void	re_order_wilds(char **wilds)
+{
+	int		swaped;
+	int		i;
+
+	swaped = 1;
+	if (!wilds || ft_2dlen(wilds) < 2)
+		return ;
+	while (swaped)
+	{
+		i = 0;
+		swaped = 0;
+		while (wilds[i + 1])
+		{
+			if (ft_strncmp(wilds[i], wilds[i + 1]) > 0)
+			{
+				ft_swap(&wilds[i], &wilds[i + 1]);
+				swaped = 1;
+			}
+			i++;
 		}
 	}
 }
