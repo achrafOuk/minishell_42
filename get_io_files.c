@@ -19,8 +19,7 @@ void	init_io_rids(t_io_fd *fd_io, t_redirection **inp, t_redirection **out)
 	*out = NULL;
 }
 
-t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp,
-	t_minishell *data)
+t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_minishell *data)
 {
 	t_redirection	*last_out;
 	t_redirection	*last_inp;
@@ -33,7 +32,7 @@ t_io_fd	get_io_files(t_redirection **rids, t_gc **gc, t_env **exp,
 	curr = *rids;
 	while (curr)
 	{
-		curr->file_name = detect_inavlid_red(curr->file_name, gc, exp, data);
+		curr->file_name = detect_inavlid_red(curr->file_name, gc, data);
 		if (!curr->file_name && curr->token != HERE_DOC)
 			return (ft_error("ambigious redirect"), fd_io.err = 1, fd_io);
 		if ((curr->token == HERE_DOC || curr->token == IN_RID)

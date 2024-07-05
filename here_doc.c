@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-int	hd_open(char *del, int expand, t_gc **gc, t_env **env, t_minishell data)
+int	hd_open(char *del, int expand, t_minishell data)
 {
 	char	*input;
 	int		write_fd;
@@ -40,7 +40,7 @@ int	hd_open(char *del, int expand, t_gc **gc, t_env **env, t_minishell data)
 	return (read_fd);
 }
 
-void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp, t_minishell data)
+void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_minishell data)
 {
 	t_cmd			*c;
 	t_redirection	*redir;
@@ -56,8 +56,7 @@ void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp, t_minishell data)
 			while (redir)
 			{
 				if (redir->token == HERE_DOC)
-					redir->fd = hd_open(remove_quotes(redir->file_name, gc),
-						is_quote(redir->file_name[0]), gc, exp, data);
+					redir->fd = hd_open(remove_quotes(redir->file_name, gc), is_quote(redir->file_name[0]), data);
 				redir = redir->next;
 			}
 		}

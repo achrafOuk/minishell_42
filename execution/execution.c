@@ -18,7 +18,7 @@ int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 	int	builtin_num;
 
 	status = 0;
-	tree->token->fd_io = get_io_files(&tree->token->redirections, gc, env, data);
+	tree->token->fd_io = get_io_files(&tree->token->redirections, gc, data);
 	tree->token->expressions = expandit(tree->token->str, data);
 	tree->token->str = wild_cards_expand(&tree->token->expressions, gc);
 	tree->token = get_cmd(tree->token, env, gc);

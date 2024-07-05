@@ -27,7 +27,7 @@ void	execute(t_minishell *data)
 			else
 			{
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
-				open_all_here_docs(&data->cmds, &data->garb, &data->exp, *data);
+				open_all_here_docs(&data->cmds, &data->garb, *data);
 				data->tree = fill_tree(data->cmds, &data->garb);
 				travel_tree(data->tree, &data->exp, &data->garb, data);
 			}

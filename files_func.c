@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-char	*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp, t_minishell *data)
+char	*detect_inavlid_red(char *file_name, t_gc **gc, t_minishell *data)
 {
 	t_exanding	ex;
 	char		*file;

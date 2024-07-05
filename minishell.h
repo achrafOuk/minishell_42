@@ -298,13 +298,13 @@ int				execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *dat
 int				dup_fd(int origin_fd, int dupped_fd);
 
 // files and here_docs options
-void			open_all_here_docs(t_cmd **cmds, t_gc **gc, t_env **exp, t_minishell data);
+void			open_all_here_docs(t_cmd **cmds, t_gc **gc, t_minishell data);
 t_io_fd			open_files(t_redirection *out, t_redirection *in, int err);
-char			*detect_inavlid_red(char *file_name, t_gc **gc, t_env **exp, t_minishell *data);
+char			*detect_inavlid_red(char *file_name, t_gc **gc, t_minishell *data);
 int				check_write_perm(char *file);
 int				check_read_perm(char *file, int	*err, int type);
 int				create_file(char *file_name, int *err, int type);
-t_io_fd			get_io_files(t_redirection **rids, t_gc **gc, t_env **exp, t_minishell *data);
+t_io_fd			get_io_files(t_redirection **rids, t_gc **gc, t_minishell *data);
 
 // execution utils
 int				is_builtin(t_cmd *cmd);
@@ -343,5 +343,5 @@ int				expand_wild_cards_counter(char *wild, char *dir);
 char			**expand_wild_card(char *wild, char *dir, t_gc **gc);
 char			**wild_cards_expand(t_expression **exps, t_gc **gc);
 char			*remove_quotes(char	*str, t_gc **gc);
-int				hd_open(char *del, int expand, t_gc **gc, t_env **env, t_minishell data);
+int				hd_open(char *del, int expand, t_minishell data);
 #endif

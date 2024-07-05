@@ -66,8 +66,8 @@ char	**get_expanding_result(char *exp, t_exanding val, int split, t_gc **gc)
 	char	*split_c;
 
 	split_c = "";
-	 if (split)
-	 	split_c = "\r ";
+	if (split)
+		split_c = "\r ";
 	val.substr = ft_substr(exp, val.s, val.i - val.s, gc);
 	val.res = ft_strjoin(val.res, val.substr, gc);
 	val.rest = ft_split(val.res, split_c, gc);

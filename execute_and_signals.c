@@ -41,9 +41,6 @@ void	sig_handler(int status)
 
 void	readline_and_execute(char *msg, t_minishell *data)
 {
-	char	**result;
-	int	i;
-
 	data->input = readline(msg);
 	while (data->input)
 	{

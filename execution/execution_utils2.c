@@ -14,8 +14,8 @@
 
 void	execute_command(t_tree *tree, int *status, t_env **env, t_gc **gc)
 {
-	int	pid;
 	char	*error;
+	int		pid;
 
 	pid = fork();
 	if (pid == -1)
@@ -29,7 +29,7 @@ void	execute_command(t_tree *tree, int *status, t_env **env, t_gc **gc)
 				env_to_arr(env, gc)) == -1)
 		{
 			(close(tree->pipe[0]), close(tree->pipe[1]));
-			error = ft_strjoin("cannot find command:",tree->token->str[0],gc);
+			error = ft_strjoin("cannot find command:", tree->token->str[0], gc);
 			(ft_error(error), exit(127));
 		}
 	}
