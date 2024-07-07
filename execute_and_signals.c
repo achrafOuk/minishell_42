@@ -30,8 +30,15 @@ void	sigq_handler(int status)
 void	sig_handler(int status)
 {
 	(void)status;
-	if (g_is_executing)
+	if (g_is_executing == 1)
 		return ;
+	else if (g_is_executing == 2)
+	{
+		printf("\n");
+		g_is_executing = -1;
+		close(STDIN);
+		return ;
+	}
 	rl_redisplay();
 	printf("\n");
 	rl_on_new_line();
@@ -53,4 +60,36 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		free(data->input);
 		data->input = readline(msg);
 	}
+}
+
+int	hd_open(char *del, int expand, t_minishell *data)
+{
+	char	*input;
+	int		write_fd;
+	int		read_fd;
+	char	*tmp;
+
+	unlink("/tmp/here_doc");
+	write_fd = open("/tmp/here_doc", O_CREAT | O_RDWR, 0777);
+	read_fd = open("/tmp/here_doc", O_RDONLY);
+	if (write_fd < 0 || read_fd < 0)
+		return (ft_error("error encountered when opening here_docs"), -1);
+	unlink("/tmp/here_doc");
+	catch_signals();
+	g_is_executing = 2;
+	input = readline("heredoc> ");
+	while (input && ft_strncmp(input, del))
+	{
+		tmp = input;
+		if (!expand)
+			input = replace_exp(input, 0, *data, 1)[0];
+		write(write_fd, input, ft_strlen(input));
+		write(write_fd, "\n", 1);
+		free(tmp);
+		input = readline("heredoc> ");
+	}
+	data->status = 130 * (g_is_executing < 0);
+	g_is_executing = 1;
+	close(write_fd);
+	return (read_fd);
 }

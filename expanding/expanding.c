@@ -120,7 +120,7 @@ t_expression	*expandit(char **exp, t_minishell *data)
 			expressions = get_exps(ex, exp[i], counter, *data);
 		ex.j = -1;
 		while (expressions && expressions[++ex.j])
-			lst_add_back_expr(&exprs, create_expr(expressions[ex.j], ex.is_w, &(*data).garb));
+			lst_add_back_expr(&exprs, create_expr(expressions[ex.j], (ex.is_w * is_contain('*', expressions[ex.j])), &(*data).garb));
 	}
 	return (exprs);
 }

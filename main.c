@@ -14,6 +14,9 @@
 
 void	execute(t_minishell *data)
 {
+	int	inp;
+
+	data->status = 0;
 	if (!closed_quotes(data->input) && !closed_paranthesis(data->input))
 	{
 		data->tokens = get_tokens(data->input, &data->garb);
@@ -27,7 +30,11 @@ void	execute(t_minishell *data)
 			else
 			{
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
-				open_all_here_docs(&data->cmds, &data->garb, *data);
+				inp = dup(STDIN);
+				open_all_here_docs(&data->cmds, &data->garb, data);
+				dup2(inp, STDIN);
+				if (data->status)
+					return ;
 				data->tree = fill_tree(data->cmds, &data->garb);
 				travel_tree(data->tree, &data->exp, &data->garb, data);
 			}
