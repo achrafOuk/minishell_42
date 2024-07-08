@@ -27,6 +27,8 @@
 # define STDOUT 1
 # define STDERR 2
 
+# define BUFFER_SIZE 2
+
 # define NOT_FOUND -1
 # define IS_DIR -2
 # define NO_PERMISSIONS -3
@@ -51,7 +53,6 @@
 
 # define DEF_PATH "PATH=/usr/gnu/bin:/usr/local/bin:/bin:/usr/bin:."
 
-int	is_executing;
 
 typedef struct s_env
 {
@@ -313,8 +314,8 @@ t_io_fd			get_io_files(t_redirection **rids, t_gc **gc, t_minishell *data);
 // execution utils
 int				is_builtin(t_cmd *cmd);
 char			**env_to_arr(t_env **env, t_gc **gc);
-void			execute_command(t_tree *tree,
-					int *status, t_env **env, t_gc **gc);
+
+void			execute_command(t_tree *tree, int *status, t_minishell *data);
 //singals
 void			sig_handler(int status);
 void			sigq_handler(int s);
@@ -348,4 +349,7 @@ char			**expand_wild_card(char *wild, char *dir, t_gc **gc);
 char			**wild_cards_expand(t_expression **exps, t_gc **gc);
 char			*remove_quotes(char	*str, t_gc **gc);
 int				hd_open(char *del, int expand, t_minishell *data);
+void			search_and_destroy(t_env **env, char *arg);
+
+char			*get_next_line(int fd, t_gc **gc);
 #endif

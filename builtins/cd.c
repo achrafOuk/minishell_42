@@ -12,66 +12,48 @@
 
 #include "../minishell.h"
 
-int	is_dir(char *path, t_gc **gc)
-{
-	struct stat	path_stat;
-	char		*msg;
+#include "../minishell.h"
 
-	stat(path, &path_stat);
-	if (S_ISDIR(path_stat.st_mode) == 0)
-	{
-		msg = ft_strjoin(CD_NO_DIR_ERR, path, gc);
-		ft_error(msg);
-		return (1);
-	}
-	return (0);
+void    setpath(char *key, char *value, t_env **env, t_gc **gc)
+{
+    char *path;
+    char **result;
+
+    path = ft_strjoin(key, value, gc);
+    result = ft_split(path, "", gc);
+    export_func(env, result, gc);
 }
 
-int	is_dir_accessible(char *path, t_gc **gc)
+int    cd(char *path, t_env **env, t_gc **gc)
 {
-	char	*msg;
+    char        *current_dir;
+    char        *new_dir;
+    int    exit_status;
+    static char    *oldpwd;
 
-	if (access(path, X_OK))
-	{
-		msg = ft_strjoin(CD_PER_ERR, path, gc);
-		ft_error(msg);
-		return (1);
-	}
-	return (0);
-}
-
-int	is_path_exists(char *path, t_gc **gc)
-{
-	char	*msg;
-
-	if (chdir(path) == -1)
-	{
-		msg = ft_strjoin(CD_PATH_NOT_FOUND_ERR, path, gc);
-		ft_error(msg);
-		return (1);
-	}
-	return (0);
-}
-
-int	cd(char *path, t_env **env, t_gc **gc)
-{
-	char	*pwd;
-
-	pwd = path;
-	if (!pwd)
-	{
-		pwd = find_env_val(env, "HOME", gc);
-		if (!pwd)
-		{
-			ft_error(HOME_ERR);
-			return (1);
-		}
-	}
-	if (is_dir(pwd, gc))
-		return (1);
-	if (is_dir_accessible(pwd, gc))
-		return (1);
-	if (is_path_exists(pwd, gc))
-		return (1);
-	return (0);
+    exit_status = 0;
+    current_dir = getcwd(NULL, 0);
+    if (path == NULL)
+        path = find_env_val(env, "HOME", gc);
+    if (current_dir == NULL)
+    {
+        perror("");
+        current_dir = oldpwd;
+    }
+    setpath("OLDPWD=", current_dir, env, gc);
+    if (chdir(path) != 0)
+    {
+        perror("");
+        exit_status = 1;
+    }
+    new_dir = getcwd(NULL, 0);
+    if (!new_dir)
+    {
+        perror("");
+        new_dir = ft_strjoin(current_dir, "/..", gc);
+        exit_status = 1;
+    }
+    setpath("PWD=", new_dir, env, gc);
+    oldpwd = new_dir;
+    return (0);
 }

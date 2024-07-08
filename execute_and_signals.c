@@ -80,8 +80,6 @@ int	hd_open(char *del, int expand, t_minishell *data)
 	while (input && ft_strncmp(input, del))
 	{
 		tmp = input;
-		if (!expand)
-			input = replace_exp(input, 0, *data, 1)[0];
 		write(write_fd, input, ft_strlen(input));
 		write(write_fd, "\n", 1);
 		free(tmp);

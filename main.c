@@ -32,7 +32,12 @@ void	execute(t_minishell *data)
 				data->cmds = parse_tokens(&data->tokens, &data->garb);
 				inp = dup(STDIN);
 				open_all_here_docs(&data->cmds, &data->garb, data);
-				dup2(inp, STDIN);
+				if (dup_fd(STDIN, inp))
+				{
+					perror("");
+					data->status = 1;
+					return ;
+				}
 				data->tree = fill_tree(data->cmds, &data->garb);
 				if (data->status != 130 || !data->is_herdoc_opend)
 					travel_tree(data->tree, &data->exp, &data->garb, data);
@@ -71,6 +76,7 @@ int	main(int argc, char **argv, char **env)
 		if (!find_and_rep_env(&data.exp, "PATH", DEF_PATH, &data.garb))
 			lst_add_back_env(&data.exp, create_env(DEF_PATH, &data.garb));
 	}
+	search_and_destroy(&data.exp, "OLDPWD");
 	catch_signals();
 	readline_and_execute(msg, &data);
 	clean_all_memory(&data.garb);
