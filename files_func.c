@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/03 11:17:52 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/08 12:05:03 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -107,7 +107,11 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 	if (in)
 	{
 		if (in->token == HERE_DOC)
+		{
+			fd_io.is_here_doc = 1;
+			fd_io.is_expandable = !is_quote(in->file_name[0]);
 			fd_io.in = in->fd;
+		}
 		else if (in->token == IN_RID)
 			fd_io.in = open(in->file_name, O_RDONLY, 0644);
 	}

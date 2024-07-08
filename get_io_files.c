@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/03 10:01:13 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/04 11:18:20 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/08 12:02:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	init_io_rids(t_io_fd *fd_io, t_redirection **inp, t_redirection **out)
 {
-	*fd_io = (t_io_fd){.in = 0, .out = 1, .err = 0};
+	*fd_io = (t_io_fd){.in = 0, .out = 1, .err = 0, .is_expandable = 0, .is_here_doc = 0};
 	*inp = NULL;
 	*out = NULL;
 }
