@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/04 13:42:10 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/08 11:02:42 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	execute(t_minishell *data)
 {
 	int	inp;
 
-	data->status = 0;
+	data->is_herdoc_opend = 0;
 	if (!closed_quotes(data->input) && !closed_paranthesis(data->input))
 	{
 		data->tokens = get_tokens(data->input, &data->garb);
@@ -33,10 +33,9 @@ void	execute(t_minishell *data)
 				inp = dup(STDIN);
 				open_all_here_docs(&data->cmds, &data->garb, data);
 				dup2(inp, STDIN);
-				if (data->status)
-					return ;
 				data->tree = fill_tree(data->cmds, &data->garb);
-				travel_tree(data->tree, &data->exp, &data->garb, data);
+				if (data->status != 130 || !data->is_herdoc_opend)
+					travel_tree(data->tree, &data->exp, &data->garb, data);
 			}
 		}
 	}

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/04 13:44:56 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/08 10:55:15 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -148,6 +148,7 @@ typedef struct s_minishell
 	t_env	*exp;
 	t_cmd	*cmds;
 	int		status;
+	int		is_herdoc_opend;
 }	t_minishell;
 
 typedef struct s_exanding
@@ -163,6 +164,7 @@ typedef struct s_exanding
 	int		k;
 	int		is_w;
 	int		is_quoted;
+	
 }	t_exanding;
 
 typedef struct s_tree_data

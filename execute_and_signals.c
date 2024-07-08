@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/03 10:17:06 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/08 10:07:26 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ void	sig_handler(int status)
 		return ;
 	else if (g_is_executing == 2)
 	{
-		printf("\n");
 		g_is_executing = -1;
 		close(STDIN);
 		return ;
@@ -88,7 +87,7 @@ int	hd_open(char *del, int expand, t_minishell *data)
 		free(tmp);
 		input = readline("heredoc> ");
 	}
-	data->status = 130 * (g_is_executing < 0);
+	data->status = ((g_is_executing >= 0) * data->status) + (130 * (g_is_executing < 0));
 	g_is_executing = 1;
 	close(write_fd);
 	return (read_fd);

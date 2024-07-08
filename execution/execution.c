@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 13:59:35 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/04 10:59:44 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/08 10:51:39 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 	int	status;
 	int	builtin_num;
 
-	status = 0;
 	tree->token->fd_io = get_io_files(&tree->token->redirections, gc, data);
 	tree->token->expressions = expandit(tree->token->str, data);
 	tree->token->str = wild_cards_expand(&tree->token->expressions, gc);
