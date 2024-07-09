@@ -88,7 +88,7 @@ int	execute_builin(int builtin, t_cmd	*cmd, t_env **env, t_gc **gc)
 	if (builtin == EXIT)
 		ft_exit(cmd->str + 1);
 	if (builtin == PWD)
-		status = pwd();
+		status = pwd(env, gc);
 	if (builtin == EXPORT)
 		status = export_func(env, cmd->str + 1, gc);
 	if (builtin == UNSET)

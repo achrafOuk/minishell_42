@@ -12,8 +12,6 @@
 
 #include "../minishell.h"
 
-#include "../minishell.h"
-
 void    setpath(char *key, char *value, t_env **env, t_gc **gc)
 {
     char *path;
@@ -28,36 +26,40 @@ int    cd(char *path, t_env **env, t_gc **gc)
 {
     char        *current_dir;
     char        *new_dir;
-    int    exit_status;
+    int    	exit_status;
     static char    *oldpwd;
 
     exit_status = 0;
     current_dir = getcwd(NULL, 0);
-    if (path == NULL)
-        path = find_env_val(env, "HOME", gc);
     if (current_dir == NULL)
     {
-        perror("");
-        current_dir = oldpwd;
-    }
-    setpath("OLDPWD=", current_dir, env, gc);
-    if (!ft_strcmp(path, ".."))
-	    path = ft_strjoin(path, "/..", gc);
-    if (!ft_strcmp(path, "."))
-	    path = ft_strjoin(path, "/.", gc);
-    if (chdir(path) != 0)
-    {
-        perror("");
+	perror(NULL);
+        current_dir = find_env_val(env, "PWD", gc);
         exit_status = 1;
     }
+    if (path == NULL)
+        path = find_env_val(env, "HOME", gc);
+    if (!ft_strcmp(path, ".."))
+	    path = ft_strjoin(current_dir, "/..", gc);
+    if (!ft_strcmp(path, "."))
+	    path = ft_strjoin(current_dir, "/.", gc);
+    if (chdir(path) == 0)
+    {
+	    oldpwd = current_dir;
+	    setpath("OLDPWD=", current_dir, env, gc);
+    }
+    else
+	    (1) && (perror(""), exit_status = 1);
     new_dir = getcwd(NULL, 0);
     if (!new_dir)
     {
-        perror("");
-        new_dir = ft_strjoin(current_dir, "/..", gc);
+	    if (!exit_status)
+		perror(NULL);
+        new_dir = path;
         exit_status = 1;
     }
     setpath("PWD=", new_dir, env, gc);
     oldpwd = new_dir;
     return (0);
 }
+
