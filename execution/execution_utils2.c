@@ -13,13 +13,22 @@
 #include "../minishell.h"
 #include <sys/fcntl.h>
 
-int	get_tmp_file()
+typedef struct s_io_file
 {
-	int	tmp_fd;
+	int	write_file;
+	int	read_file;
+}	t_io_file;
 
-	tmp_fd = open("/tmp/tmp", O_CREAT | O_WRONLY);
+t_io_file	get_tmp_file()
+{
+	t_io_file	fds;
+
+
 	unlink("/tmp/tmp");
-	return (tmp_fd);
+	fds.write_file = open("/tmp/tmp", O_CREAT | O_WRONLY, 0777);
+	fds.read_file = open("/tmp/tmp", O_RDONLY);
+	unlink("/tmp/tmp");
+	return (fds);
 }
 
 void	execute_command(t_tree *tree, int *status, t_minishell *data)
@@ -27,7 +36,7 @@ void	execute_command(t_tree *tree, int *status, t_minishell *data)
 	char	*error;
 	char	*line;
 	int		pid;
-	int		fd;
+	t_io_file		fd;
 
 	pid = fork();
 	if (pid == -1)
@@ -40,7 +49,7 @@ void	execute_command(t_tree *tree, int *status, t_minishell *data)
 		if (tree->token->fd_io.is_here_doc && tree->token->fd_io.is_expandable)
 		{
 			fd = get_tmp_file();
-			if (fd == -1)
+			if (fd.write_file == -1 || fd.read_file == -1)
 			{
 				perror("error:");
 				return ;
@@ -49,10 +58,12 @@ void	execute_command(t_tree *tree, int *status, t_minishell *data)
 			while (line)
 			{
 				line = replace_exp(line, 0, *data, 1)[0];
-				write(fd, line, ft_strlen(line));
+				write(fd.write_file, line, ft_strlen(line));
 				line = get_next_line(0, &data->garb);
 			}
-			close(fd);
+			if (dup_fd(0, fd.read_file) == -1)
+				(ft_error("an error has occurs"),exit(1));
+			close(fd.write_file);
 		}
 		if (execve(tree->token->str[0], tree->token->str,
 				env_to_arr(&data->exp, &data->garb)) == -1)

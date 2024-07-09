@@ -41,6 +41,10 @@ int    cd(char *path, t_env **env, t_gc **gc)
         current_dir = oldpwd;
     }
     setpath("OLDPWD=", current_dir, env, gc);
+    if (!ft_strcmp(path, ".."))
+	    path = ft_strjoin(path, "/..", gc);
+    if (!ft_strcmp(path, "."))
+	    path = ft_strjoin(path, "/.", gc);
     if (chdir(path) != 0)
     {
         perror("");
