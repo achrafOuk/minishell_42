@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/08 11:02:42 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/09 11:24:06 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	execute(t_minishell *data)
 					return ;
 				}
 				data->tree = fill_tree(data->cmds, &data->garb);
-				if (data->status != 130 || !data->is_herdoc_opend)
+				if (data->status != 1 || !data->is_herdoc_opend)
 					travel_tree(data->tree, &data->exp, &data->garb, data);
 			}
 		}

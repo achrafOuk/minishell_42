@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/08 10:07:26 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/09 11:39:12 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,7 @@ void	sig_handler(int status)
 		close(STDIN);
 		return ;
 	}
+	g_is_executing = -1;
 	rl_redisplay();
 	printf("\n");
 	rl_on_new_line();
@@ -53,6 +54,7 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		if (ft_strlen(data->input))
 			add_history(data->input);
 		data->tree = NULL;
+		data->status = (g_is_executing < 0) + ((g_is_executing >= 0) * data->status);
 		g_is_executing = 1;
 		execute(data);
 		g_is_executing = 0;
@@ -75,8 +77,7 @@ int	hd_open(char *del, int expand, t_minishell *data)
 		return (ft_error("error encountered when opening here_docs"), -1);
 	unlink("/tmp/here_doc");
 	catch_signals();
-	g_is_executing = 2;
-	input = readline("heredoc> ");
+	(1) && (g_is_executing = 2, input = readline("heredoc> "));
 	while (input && ft_strncmp(input, del))
 	{
 		tmp = input;
@@ -85,7 +86,7 @@ int	hd_open(char *del, int expand, t_minishell *data)
 		free(tmp);
 		input = readline("heredoc> ");
 	}
-	data->status = ((g_is_executing >= 0) * data->status) + (130 * (g_is_executing < 0));
+	data->status = ((g_is_executing >= 0) * data->status) + (g_is_executing < 0);
 	g_is_executing = 1;
 	close(write_fd);
 	return (read_fd);
