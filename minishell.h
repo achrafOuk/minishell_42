@@ -43,7 +43,7 @@
 # define DUP_FAILED_ERR "cannot dup files"
 # define FORK_FAILED "fork failed: resource temporarily unavailable"
 # define SYNTAX_ERR "syntax error"
-
+# define CMD_ERROR "cannot find command:"
 # define CD_NO_PATH_ERR "error retrieving current directory: \
 getcwd: cannot access parent directories: No such file or directory"
 
@@ -139,6 +139,12 @@ typedef struct s_tree
 	struct s_tree	*right;
 	struct s_tree	*left;
 }	t_tree;
+
+typedef struct s_io_file
+{
+	int	write_file;
+	int	read_file;
+}	t_io_file;
 
 typedef struct s_minishell
 {
