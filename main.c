@@ -12,46 +12,45 @@
 
 #include "minishell.h"
 
-void	execute(t_minishell *data)
+void	fill_and_run_tree(t_minishell *data)
 {
 	int	inp;
+
+	if (data->tokens)
+	{
+		if (is_syntax_error(&data->tokens))
+			(ft_error(SYNTAX_ERR), rl_replace_line("", 0), data->status = 258);
+		else
+		{
+			data->cmds = parse_tokens(&data->tokens, &data->garb);
+			inp = dup(STDIN);
+			open_all_here_docs(&data->cmds, &data->garb, data);
+			if (dup_fd(STDIN, inp))
+			{
+				(5) && (perror(""), data->status = 1);
+				return ;
+			}
+			data->tree = fill_tree(data->cmds, &data->garb);
+			if (data->status != 1 || !data->is_herdoc_opend)
+				travel_tree(data->tree, &data->exp, &data->garb, data);
+		}
+	}
+}
+
+void	execute(t_minishell *data)
+{
 
 	data->is_herdoc_opend = 0;
 	if (!closed_quotes(data->input) && !closed_paranthesis(data->input))
 	{
 		data->tokens = get_tokens(data->input, &data->garb);
-		if (data->tokens)
-		{
-			if (is_syntax_error(&data->tokens))
-			{
-				(ft_error(SYNTAX_ERR), rl_replace_line("", 0));
-				data->status = 258;
-			}
-			else
-			{
-				data->cmds = parse_tokens(&data->tokens, &data->garb);
-				inp = dup(STDIN);
-				open_all_here_docs(&data->cmds, &data->garb, data);
-				if (dup_fd(STDIN, inp))
-				{
-					perror("");
-					data->status = 1;
-					return ;
-				}
-				data->tree = fill_tree(data->cmds, &data->garb);
-				if (data->status != 1 || !data->is_herdoc_opend)
-					travel_tree(data->tree, &data->exp, &data->garb, data);
-			}
-		}
+		fill_and_run_tree(data);
 	}
 	else
-	{
-		ft_error(SYNTAX_ERR);
-		data->status = 258;
-	}
+		(ft_error(SYNTAX_ERR), data->status = 258);
 }
 
-void	f()
+void	f(void)
 {
 	system("leaks minishell");
 }
@@ -59,9 +58,9 @@ void	f()
 int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
+	char		*msg;
 
 	data.garb = NULL;
-	char		*msg;
 
 	/* atexit(f); */
 	if (!isatty(0))

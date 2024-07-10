@@ -72,7 +72,7 @@ char	*get_rem(char *line, t_gc **gc)
 		return (NULL);
 	res = su_malloc(ft_strlen(line) - i, gc);
 	if (!res)
-		return ( NULL);
+		return (NULL);
 	j = 0;
 	i++;
 	while (line[i + j])
