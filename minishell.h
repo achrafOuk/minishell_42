@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/09 20:29:35 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/11 09:37:39 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -213,7 +213,7 @@ t_token			*get_tokens(char *prompt, t_gc **gc);
 // parser
 t_cmd			*get_last_node_cmd(t_cmd **head);
 void			lst_add_back_cmd(t_cmd **head, t_cmd *new_node);
-t_cmd			*parse_tokens(t_token **tokens, t_gc **gc);
+t_cmd			*parse_token(t_token **tokens, t_gc **gc);
 t_redirection	*get_last_node_red(t_redirection **head);
 void			lst_add_back_red(t_redirection **head, t_redirection *new_node);
 // utils
@@ -359,9 +359,8 @@ int				expand_wild_cards_counter(char *wild, char *dir);
 char			**expand_wild_card(char *wild, char *dir, t_gc **gc);
 char			**wild_cards_expand(t_expression **exps, t_gc **gc);
 char			*remove_quotes(char	*str, t_gc **gc);
-int				hd_open(char *del, int expand, t_minishell *data);
+int				hd_open(char *del, t_minishell *data);
 void			search_and_destroy(t_env **env, char *arg);
-
 char			*get_next_line(int fd, t_gc **gc);
 
 #endif

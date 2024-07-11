@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 15:01:17 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/08 10:58:09 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 09:23:13 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,7 +30,8 @@ void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_minishell *data)
 			while (redir && (!data->status + is_first_check))
 			{
 				if (redir->token == HERE_DOC)
-					redir->fd = hd_open(remove_quotes(redir->file_name, gc), is_quote(redir->file_name[0]), data);
+					redir->fd = hd_open(remove_quotes(redir->file_name, gc),
+							data);
 				redir = redir->next;
 				data->is_herdoc_opend = 1;
 				is_first_check = 0;

@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 14:30:42 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/08 09:18:39 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 08:21:12 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,7 +106,6 @@ t_expression	*expandit(char **exp, t_minishell *data)
 
 	i = -1;
 	exprs = 0;
-	init_expanding_data(&ex);
 	if (!exp || !*exp)
 		return (NULL);
 	while (exp[++i])
@@ -120,7 +119,8 @@ t_expression	*expandit(char **exp, t_minishell *data)
 			expressions = get_exps(ex, exp[i], counter, *data);
 		ex.j = -1;
 		while (expressions && expressions[++ex.j])
-			lst_add_back_expr(&exprs, create_expr(expressions[ex.j], (ex.is_w * is_contain('*', expressions[ex.j])), &(*data).garb));
+			lst_add_back_expr(&exprs, create_expr(expressions[ex.j], (ex.is_w
+						* is_contain('*', expressions[ex.j])), &(*data).garb));
 	}
 	return (exprs);
 }

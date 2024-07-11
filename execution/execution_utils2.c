@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 14:09:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 12:38:57 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 08:18:59 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ t_io_file	get_tmp_file(void)
 
 void	save_heredoc_result(t_tree *tree, t_minishell *data)
 {
-	char	*line;
+	char			*line;
 	t_io_file		fd;
 
 	if (tree->token->fd_io.is_here_doc && tree->token->fd_io.is_expandable)

@@ -6,13 +6,13 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/09 11:39:12 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 09:22:40 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	g_is_executing;
+int	g_exc;
 
 void	catch_signals(void)
 {
@@ -30,15 +30,15 @@ void	sigq_handler(int status)
 void	sig_handler(int status)
 {
 	(void)status;
-	if (g_is_executing == 1)
+	if (g_exc == 1)
 		return ;
-	else if (g_is_executing == 2)
+	else if (g_exc == 2)
 	{
-		g_is_executing = -1;
+		g_exc = -1;
 		close(STDIN);
 		return ;
 	}
-	g_is_executing = -1;
+	g_exc = -1;
 	rl_redisplay();
 	printf("\n");
 	rl_on_new_line();
@@ -54,16 +54,17 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		if (ft_strlen(data->input))
 			add_history(data->input);
 		data->tree = NULL;
-		data->status = (g_is_executing < 0) + ((g_is_executing >= 0) * data->status);
-		g_is_executing = 1;
+		data->status = (g_exc < 0) + ((g_exc >= 0)
+				* data->status);
+		g_exc = 1;
 		execute(data);
-		g_is_executing = 0;
+		g_exc = 0;
 		free(data->input);
 		data->input = readline(msg);
 	}
 }
 
-int	hd_open(char *del, int expand, t_minishell *data)
+int	hd_open(char *del, t_minishell *data)
 {
 	char	*input;
 	int		write_fd;
@@ -77,7 +78,7 @@ int	hd_open(char *del, int expand, t_minishell *data)
 		return (ft_error("error encountered when opening here_docs"), -1);
 	unlink("/tmp/here_doc");
 	catch_signals();
-	(1) && (g_is_executing = 2, input = readline("heredoc> "));
+	(1) && (g_exc = 2, input = readline("heredoc> "));
 	while (input && ft_strncmp(input, del))
 	{
 		tmp = input;
@@ -86,8 +87,8 @@ int	hd_open(char *del, int expand, t_minishell *data)
 		free(tmp);
 		input = readline("heredoc> ");
 	}
-	data->status = ((g_is_executing >= 0) * data->status) + (g_is_executing < 0);
-	g_is_executing = 1;
+	data->status = ((g_exc >= 0) * data->status) + (g_exc < 0);
+	g_exc = 1;
 	close(write_fd);
 	return (read_fd);
 }

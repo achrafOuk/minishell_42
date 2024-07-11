@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   pwd.c                                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:14 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/20 16:45:12 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/11 08:31:14 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,5 @@ int	pwd(t_env **env, t_gc **gc)
 		current_dir = find_env_val(env, "PWD", gc);
 	}
 	printf("%s\n", current_dir);
-	/* free(current_dir); */
 	return (0);
 }

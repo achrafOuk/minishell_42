@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:59 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/19 18:08:17 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 10:28:34 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,7 +93,23 @@ t_redirection	*create_rid(t_token *token, t_gc **gc)
 	return (red);
 }
 
-t_cmd	*parse_tokens(t_token **tokens, t_gc **gc)
+void	parse_tokens_red(t_token **tokens, t_cmd *tmp, t_gc **gc)
+{
+	t_token	*toks;
+
+	toks = *tokens;
+	while (toks->next && (toks->type < 6))
+	{
+		if (toks->type >= 2 && toks->type <= 5)
+			lst_add_back_red(&tmp->redirections, create_rid(toks, gc));
+		toks = toks->next;
+	}
+	if (toks->type > 2)
+		lst_add_back_cmd(&tmp, create_token_cmd(toks->type, gc));
+	*tokens = toks;
+}
+
+t_cmd	*parse_token(t_token **tokens, t_gc **gc)
 {
 	t_cmd			*cmds;
 	t_cmd			*tmp;
@@ -113,14 +129,7 @@ t_cmd	*parse_tokens(t_token **tokens, t_gc **gc)
 			lst_add_back_cmd(&tmp, create_token_cmd(toks->type, gc));
 			tmp = tmp->next;
 			tmp->str = get_args(&toks, gc);
-			while (toks->next && (toks->type < 6))
-			{
-				if (toks->type >= 2 && toks->type <= 5)
-					lst_add_back_red(&tmp->redirections, create_rid(toks, gc));
-				toks = toks->next;
-			}
-			if (toks->type > 2)
-				lst_add_back_cmd(&tmp, create_token_cmd(toks->type, gc));
+			parse_tokens_red(&toks, tmp, gc);
 		}
 		tmp = tmp->next;
 		toks = toks->next;

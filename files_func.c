@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/08 12:05:03 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 10:30:17 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,6 +95,8 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 	t_io_fd	fd_io;
 
 	fd_io.err = err;
+	fd_io.out = 1;
+	fd_io.in = 0;
 	if (out)
 	{
 		if (out->token == APPEND)
@@ -102,8 +104,6 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 		else if (out->token == OUT_RID)
 			fd_io.out = open(out->file_name, O_TRUNC | O_CREAT | O_RDWR, 0644);
 	}
-	else
-		fd_io.out = 1;
 	if (in)
 	{
 		if (in->token == HERE_DOC)
@@ -115,7 +115,5 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 		else if (in->token == IN_RID)
 			fd_io.in = open(in->file_name, O_RDONLY, 0644);
 	}
-	else
-		fd_io.in = 0;
 	return (fd_io);
 }

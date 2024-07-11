@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:51 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/04 13:45:23 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 08:30:39 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -119,8 +119,7 @@ char	**expand_wild_card(char *wild, char *dir, t_gc **gc)
 
 	i = expand_wild_cards_counter(wild, dir);
 	res = su_malloc(sizeof(char *) * (i + 1), gc);
-	i = 0;
-	d = opendir(dir);
+	(1) && (i = 0, d = opendir(dir));
 	if (d && res)
 	{
 		files = readdir(d);

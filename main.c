@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/09 11:24:06 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 10:43:25 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	fill_and_run_tree(t_minishell *data)
 			(ft_error(SYNTAX_ERR), rl_replace_line("", 0), data->status = 258);
 		else
 		{
-			data->cmds = parse_tokens(&data->tokens, &data->garb);
+			data->cmds = parse_token(&data->tokens, &data->garb);
 			inp = dup(STDIN);
 			open_all_here_docs(&data->cmds, &data->garb, data);
 			if (dup_fd(STDIN, inp))
@@ -39,7 +39,6 @@ void	fill_and_run_tree(t_minishell *data)
 
 void	execute(t_minishell *data)
 {
-
 	data->is_herdoc_opend = 0;
 	if (!closed_quotes(data->input) && !closed_paranthesis(data->input))
 	{
@@ -50,19 +49,12 @@ void	execute(t_minishell *data)
 		(ft_error(SYNTAX_ERR), data->status = 258);
 }
 
-void	f(void)
-{
-	system("leaks minishell");
-}
-
 int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
 	char		*msg;
 
 	data.garb = NULL;
-
-	/* atexit(f); */
 	if (!isatty(0))
 		return (ft_error(TTY_ERR));
 	(void)argc;
