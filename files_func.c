@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/11 10:30:17 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 11:08:35 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,6 +97,7 @@ t_io_fd	open_files(t_redirection *out, t_redirection *in, int err)
 	fd_io.err = err;
 	fd_io.out = 1;
 	fd_io.in = 0;
+	fd_io.is_here_doc = 0;
 	if (out)
 	{
 		if (out->token == APPEND)

@@ -6,7 +6,7 @@
 #    By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/05/29 14:44:06 by aoukouho          #+#    #+#              #
-#    Updated: 2024/07/11 10:42:01 by aerrfig          ###   ########.fr        #
+#    Updated: 2024/07/11 11:38:39 by aerrfig          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -23,7 +23,7 @@ FILES = builtins/cd.c builtins/echo.c builtins/env.c builtins/exit.c builtins/pw
 		expanding/wild_cards_exp.c expanding/wild_cards_exp2.c \
 		files_func.c get_io_files.c gnl/get_next_line.c here_doc.c \
 		parser/nodes_manage.c parser/parser.c \
-		signals.c syntax_error/syntax_checker.c tokenizer/join.c tokenizer/js_split.c \
+		syntax_error/syntax_checker.c tokenizer/join.c tokenizer/js_split.c \
 		tokenizer/nodes_manage.c tokenizer/tokenize.c tokenizer/tokenizer.c \
 		tree/build_tree.c tree/tree.c \
 		utils/2d_realloc.c utils/check_double_token.c utils/envcmp.c utils/ft_2dlen.c utils/ft_calloc.c utils/ft_error.c utils/ft_is_space.c utils/ft_isalpha.c utils/ft_isdigit.c utils/ft_itoa.c utils/ft_putstr.c utils/ft_split.c utils/ft_strchr.c utils/ft_strcmp.c utils/ft_strdup.c utils/ft_strjoin.c utils/ft_strlen.c utils/ft_strncmp.c utils/ft_strstr.c utils/ft_substr.c utils/ft_swap.c utils/get_val_var.c utils/is_between.c utils/is_inside_q.c utils/is_quote.c utils/ranger.c utils/valid_ident.c \

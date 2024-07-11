@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 09:22:40 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/11 11:42:46 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,8 +54,11 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		if (ft_strlen(data->input))
 			add_history(data->input);
 		data->tree = NULL;
-		data->status = (g_exc < 0) + ((g_exc >= 0)
-				* data->status);
+		if (g_exc < 0)
+		{
+			data->status = 1;
+			data->hd_int = 1;
+		}
 		g_exc = 1;
 		execute(data);
 		g_exc = 0;
@@ -88,6 +91,7 @@ int	hd_open(char *del, t_minishell *data)
 		input = readline("heredoc> ");
 	}
 	data->status = ((g_exc >= 0) * data->status) + (g_exc < 0);
+	data->hd_int = ((g_exc >= 0) * data->hd_int) + (g_exc < 0);
 	g_exc = 1;
 	close(write_fd);
 	return (read_fd);
