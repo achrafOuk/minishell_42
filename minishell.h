@@ -149,6 +149,7 @@ typedef struct s_io_file
 typedef struct s_minishell
 {
 	char	*input;
+	char	*tmp_path;
 	t_tree	*tree;
 	t_token	*tokens;
 	t_gc	*garb;
@@ -274,7 +275,7 @@ int				export_func(t_env **env, char **args, t_gc **gc);
 int				echo(char **input);
 int				print_env(t_env **env);
 int				pwd(t_env **env, t_gc **gc);
-int				cd(char *path, t_env **env, t_gc **gc);
+int				cd(char *path, t_minishell *data);
 void			ft_exit(char **input);
 int				unset(t_env **env, char **args);
 int				is_space(char c);
@@ -298,8 +299,7 @@ int				create_pipe(t_tree *tree, t_env **env, t_gc **gc,
 					t_minishell *data);
 int				execute_cmd(t_tree *tree, t_env **env, t_gc **gc,
 					t_minishell *data);
-int				execute_builin(int builtin, t_cmd *cmd, t_env **env,
-					t_gc **gc);
+int				execute_builin(int builtin, t_cmd *cmd, t_minishell *data);
 int				execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc,
 					t_minishell *data);
 int				dup_fd(int origin_fd, int dupped_fd);

@@ -61,6 +61,9 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	data.status = 0;
 	msg = "aoukouho@minishell$ ";
+	data.tmp_path = getcwd(NULL, 0);
+	if (!data.tmp_path)
+		return (perror(NULL), 1);
 	data.exp = dup_env(env, &data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))
 	{

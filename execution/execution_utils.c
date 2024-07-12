@@ -77,23 +77,23 @@ t_cmd	*get_cmd(t_cmd	*cmd, t_env **env, t_gc **gc)
 	return (cmd);
 }
 
-int	execute_builin(int builtin, t_cmd	*cmd, t_env **env, t_gc **gc)
+int	execute_builin(int builtin, t_cmd *cmd, t_minishell *data)
 {
 	int	status;
 
 	if (builtin == ECHO)
 		status = echo(cmd->str + 1);
 	if (builtin == CD)
-		status = cd(cmd->str[1], env, gc);
+		status = cd(cmd->str[1], data);
 	if (builtin == EXIT)
 		ft_exit(cmd->str + 1);
 	if (builtin == PWD)
-		status = pwd(env, gc);
+		status = pwd(&(data)->exp, &(data)->garb);
 	if (builtin == EXPORT)
-		status = export_func(env, cmd->str + 1, gc);
+		status = export_func(&(data)->exp, cmd->str + 1, &(data)->garb);
 	if (builtin == UNSET)
-		status = unset(env, cmd->str + 1);
+		status = unset(&(data)->exp, cmd->str + 1);
 	if (builtin == ENV)
-		print_env(env);
+		print_env(&(data)->exp);
 	return (status);
 }

@@ -31,7 +31,7 @@ int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 		return (0);
 	builtin_num = is_builtin(tree->token);
 	if (builtin_num)
-		status = execute_builin(builtin_num, tree->token, env, gc);
+		status = execute_builin(builtin_num, tree->token, data);
 	else
 		execute_command(tree, &status, data);
 	return (status);
