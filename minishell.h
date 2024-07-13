@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 11:42:33 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/13 09:20:43 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,6 +19,7 @@
 # include <signal.h>
 # include <stdio.h>
 # include <fcntl.h>
+# include <termios.h>
 # include <sys/stat.h>
 # include <readline/readline.h>
 # include <readline/history.h>
@@ -148,16 +149,17 @@ typedef struct s_io_file
 
 typedef struct s_minishell
 {
-	char	*input;
-	char	*tmp_path;
-	t_tree	*tree;
-	t_token	*tokens;
-	t_gc	*garb;
-	t_env	*exp;
-	t_cmd	*cmds;
-	int		status;
-	int		is_herdoc_opend;
-	int		hd_int;
+	struct termios	term;
+	char			*input;
+	char			*tmp_path;
+	t_tree			*tree;
+	t_token			*tokens;
+	t_gc			*garb;
+	t_env			*exp;
+	t_cmd			*cmds;
+	int				status;
+	int				is_herdoc_opend;
+	int				hd_int;
 }	t_minishell;
 
 typedef struct s_exanding
@@ -190,7 +192,7 @@ typedef struct s_num
 enum e_builtins
 {
 	NOT_BUILIN,
-	ECHO,
+	ECHOO,
 	CD,
 	ENV,
 	EXIT,
@@ -217,6 +219,7 @@ t_cmd			*get_last_node_cmd(t_cmd **head);
 void			lst_add_back_cmd(t_cmd **head, t_cmd *new_node);
 t_cmd			*parse_token(t_token **tokens, t_gc **gc);
 t_redirection	*get_last_node_red(t_redirection **head);
+t_redirection	*create_rid(t_token *token, t_gc **gc);
 void			lst_add_back_red(t_redirection **head, t_redirection *new_node);
 // utils
 int				is_quote(char c);

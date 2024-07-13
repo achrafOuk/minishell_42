@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/29 15:05:55 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/22 15:34:46 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/13 09:20:52 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,7 +81,7 @@ int	execute_builin(int builtin, t_cmd *cmd, t_minishell *data)
 {
 	int	status;
 
-	if (builtin == ECHO)
+	if (builtin == ECHOO)
 		status = echo(cmd->str + 1);
 	if (builtin == CD)
 		status = cd(cmd->str[1], data);

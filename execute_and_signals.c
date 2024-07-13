@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 11:42:46 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/13 09:20:29 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	readline_and_execute(char *msg, t_minishell *data)
 		g_exc = 0;
 		free(data->input);
 		data->input = readline(msg);
+		tcsetattr(0, TCSANOW, &data->term);
 	}
 }
 
@@ -93,6 +94,5 @@ int	hd_open(char *del, t_minishell *data)
 	data->status = ((g_exc >= 0) * data->status) + (g_exc < 0);
 	data->hd_int = ((g_exc >= 0) * data->hd_int) + (g_exc < 0);
 	g_exc = 1;
-	close(write_fd);
-	return (read_fd);
+	return (close(write_fd), read_fd);
 }

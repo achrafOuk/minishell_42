@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 11:42:59 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/13 09:22:50 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -72,8 +72,8 @@ int	main(int argc, char **argv, char **env)
 	}
 	search_and_destroy(&data.exp, "OLDPWD");
 	catch_signals();
+	tcgetattr(0, &data.term);
 	readline_and_execute(msg, &data);
 	clean_all_memory(&data.garb);
-	ft_error("exit\n");
-	return (0);
+	return (ft_error("exit"), 0);
 }

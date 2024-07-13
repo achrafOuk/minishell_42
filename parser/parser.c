@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:59 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/11 10:28:34 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/13 09:16:35 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,21 +76,6 @@ char	**get_args(t_token **token, t_gc **gc)
 	}
 	res[i] = 0;
 	return (res);
-}
-
-t_redirection	*create_rid(t_token *token, t_gc **gc)
-{
-	t_redirection	*red;
-
-	if (!token)
-		return (0);
-	red = su_malloc(sizeof(struct s_redirection), gc);
-	if (!red)
-		return (0);
-	red->file_name = ft_strdup(token->next->str, gc);
-	red->token = token->type;
-	red->next = NULL;
-	return (red);
 }
 
 void	parse_tokens_red(t_token **tokens, t_cmd *tmp, t_gc **gc)

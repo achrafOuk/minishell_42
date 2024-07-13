@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:57:04 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/19 18:07:48 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/13 09:16:41 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,4 +71,19 @@ void	lst_add_back_red(t_redirection **head, t_redirection *new_node)
 	}
 	node = get_last_node_red(head);
 	node->next = new_node;
+}
+
+t_redirection	*create_rid(t_token *token, t_gc **gc)
+{
+	t_redirection	*red;
+
+	if (!token)
+		return (0);
+	red = su_malloc(sizeof(struct s_redirection), gc);
+	if (!red)
+		return (0);
+	red->file_name = ft_strdup(token->next->str, gc);
+	red->token = token->type;
+	red->next = NULL;
+	return (red);
 }
