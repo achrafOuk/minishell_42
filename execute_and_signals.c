@@ -60,7 +60,7 @@ void	readline_and_execute(char *msg, t_minishell *data)
 			data->hd_int = 1;
 		}
 		g_exc = 1;
-		execute(data);
+		execute(data, &data->status);
 		g_exc = 0;
 		free(data->input);
 		data->input = readline(msg);

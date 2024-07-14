@@ -86,7 +86,7 @@ int	execute_builin(int builtin, t_cmd *cmd, t_minishell *data)
 	if (builtin == CD)
 		status = cd(cmd->str[1], data);
 	if (builtin == EXIT)
-		ft_exit(cmd->str + 1);
+		ft_exit(cmd->str + 1, data->status);
 	if (builtin == PWD)
 		status = pwd(&(data)->exp, &(data)->garb);
 	if (builtin == EXPORT)

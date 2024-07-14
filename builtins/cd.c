@@ -68,8 +68,7 @@ int	cd(char *path, t_minishell *data)
 	}
 	else
 	{
-		perror("cd");
-		exit_status = 1;
+		(perror("cd"), exit_status = 1);
 		new_dir = current_dir;
 	}
 	setpath("OLDPWD=", current_dir, &(data)->exp, &(data)->garb);

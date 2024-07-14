@@ -32,7 +32,7 @@ int	*is_inside_quote(char *input, t_gc **gc, int len)
 	int		*flags;
 	char	quote;
 
-	(1) && (i = 0, start = 0, end = 0, quote = ' ');
+	(i = 0, start = 0, end = 0, quote = ' ');
 	flags = ft_calloc(len, sizeof(int), gc);
 	while (flags && input[i])
 	{
@@ -103,7 +103,7 @@ char	*remove_quotes(char	*str, t_gc **gc)
 	if (!str)
 		return (result);
 	str_len = ft_strlen(str);
-	flags = is_inside_quote(str, gc, ft_strlen(str));
+	flags = is_inside_quote(str, gc, str_len);
 	count_elm = count_reminders(str, flags);
 	result = su_malloc(count_elm + 1, gc);
 	fill_result(result, str, flags);

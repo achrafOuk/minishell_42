@@ -21,6 +21,7 @@
 # include <fcntl.h>
 # include <termios.h>
 # include <sys/stat.h>
+# include <sys/wait.h>
 # include <readline/readline.h>
 # include <readline/history.h>
 
@@ -279,7 +280,7 @@ int				echo(char **input);
 int				print_env(t_env **env);
 int				pwd(t_env **env, t_gc **gc);
 int				cd(char *path, t_minishell *data);
-void			ft_exit(char **input);
+void			ft_exit(char **input, int status);
 int				unset(t_env **env, char **args);
 int				is_space(char c);
 
@@ -350,7 +351,7 @@ char			**replace_exp(char *exp, int split, t_minishell data,
 void			travel_tree(t_tree *tree, t_env **env, t_gc **gc,
 					t_minishell *data);
 void			catch_signals(void);
-void			execute(t_minishell *data);
+void			execute(t_minishell *data, int *status);
 char			*ft_itoa(int n, t_gc **gc);
 char			*get_expanding_value(char *ex, t_minishell data);
 void			lst_add_back_expr(t_expression **head, t_expression *new_node);

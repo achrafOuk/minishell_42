@@ -97,10 +97,11 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 	return (err > 0);
 }
 
-int	env_len(t_env **exp)
+int	env_len(t_env **exp, t_gc **gc)
 {
 	t_env	*env;
 	int		i;
+	char	*result;
 
 	i = 0;
 	if (!exp || !*exp)
@@ -108,7 +109,9 @@ int	env_len(t_env **exp)
 	env = *exp;
 	while (env)
 	{
-		i++;
+		result = find_env_val(exp, env->en, gc);
+		if (ft_strcmp(result, "_") && ft_strlen(result))
+			i++;
 		env = env->next;
 	}
 	return (i);
@@ -119,15 +122,18 @@ char	**env_to_arr(t_env **env, t_gc **gc)
 	char	**res;
 	t_env	*exp;
 	int		i;
+	char	*result;
 
 	i = 0;
-	if (!env_len(env))
+	if (!env_len(env, gc))
 		return (0);
-	res = su_malloc(sizeof(char *) * (env_len(env) + 1), gc);
+	res = su_malloc(sizeof(char *) * (env_len(env, gc) + 1), gc);
 	exp = *env;
 	while (exp)
 	{
-		res[i++] = ft_strdup(exp->en, gc);
+		result = find_env_val(env, exp->en, gc);
+		if (ft_strcmp(result, "_") && ft_strlen(result))
+			res[i++] = ft_strdup(exp->en, gc);
 		exp = exp->next;
 	}
 	res[i] = 0;

@@ -86,13 +86,13 @@ t_num	ft_atoi(const char *str)
 	return ((t_num){res.num * sign, res.is_flow});
 }
 
-void	ft_exit(char **input)
+void	ft_exit(char **input, int status)
 {
 	t_num			result;
 	unsigned char	exit_input;
 
 	if (!input[0])
-		exit(0);
+		exit(status);
 	if (input[1] != NULL)
 	{
 		ft_error("exit: too many arguments");

@@ -18,9 +18,9 @@ int	get_quote_type(char *expression, int i)
 
 	quote_type = 0;
 	if (expression[i] == '\'')
-		return (1);
+		return (quote_type = 1);
 	else if (expression[i] == '\"')
-		return (2);
+		return (quote_type = 2);
 	return (0);
 }
 
