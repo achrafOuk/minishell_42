@@ -44,7 +44,6 @@ void	execute(t_minishell *data, int *status)
 	{
 		data->tokens = get_tokens(data->input, &data->garb);
 		fill_and_run_tree(data, status);
-		printf ("status:%d\n", *status);
 	}
 	else
 		(ft_error(SYNTAX_ERR), data->status = 258);
@@ -76,5 +75,6 @@ int	main(int argc, char **argv, char **env)
 	tcgetattr(0, &data.term);
 	readline_and_execute(msg, &data);
 	clean_all_memory(&data.garb);
-	return (ft_error("exit"), 0);
+	free(data.tmp_path);
+	return (ft_error("exit"), data.status);
 }
