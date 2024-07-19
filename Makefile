@@ -6,13 +6,11 @@
 #    By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2024/05/29 14:44:06 by aoukouho          #+#    #+#              #
-#    Updated: 2024/07/11 11:38:39 by aerrfig          ###   ########.fr        #
+#    Updated: 2024/07/19 15:58:39 by aerrfig          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-CC = gcc
-
-CFLAGS = #-fsanitize=address -g -Wall -Werror -Wextra  
+CC = cc
 CFLAGS = -g -Wall -Werror -Wextra  
 
 FILES = builtins/cd.c builtins/echo.c builtins/env.c builtins/exit.c builtins/pwd.c \

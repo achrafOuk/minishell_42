@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 08:41:31 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 15:57:21 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,32 +51,31 @@ char	*get_current_path(t_minishell *data, int *exit_status)
 	return (current_dir);
 }
 
-int    cd(char *path, t_minishell *data)
+int	cd(char *path, t_minishell *data)
 {
-    char        *current_dir;
-    char        *new_dir;
-    char        *tmp;
-    int            exit_status;
+	char	*current_dir;
+	char	*new_dir;
+	char	*tmp;
+	int		exit_status;
 
-    exit_status = 0;
-    current_dir = get_current_path(data, &exit_status);
-    if (!path)
-        path = find_env_val(&(data)->exp, "HOME", &(data)->garb);
-    if (chdir(path) == 0)
-    {
-        new_dir = get_path(current_dir, data, path);
-        data->tmp_path = current_dir;
-    }
-    else
-    {
-        (perror("cd"), exit_status = 1);
-        new_dir = current_dir;
-    }
-    setpath("OLDPWD=", current_dir, &(data)->exp, &(data)->garb);
-    setpath("PWD=", new_dir, &(data)->exp, &(data)->garb);
-    tmp = data->tmp_path;
-    data->tmp_path = new_dir;
-    free(new_dir);
-    free(tmp);
-    return (exit_status);
+	exit_status = 0;
+	current_dir = get_current_path(data, &exit_status);
+	if (!path)
+		path = find_env_val(&(data)->exp, "HOME", &(data)->garb);
+	if (chdir(path) == 0)
+	{
+		new_dir = get_path(current_dir, data, path);
+		data->tmp_path = current_dir;
+	}
+	else
+	{
+		(perror("cd"), exit_status = 1);
+		new_dir = current_dir;
+	}
+	setpath("OLDPWD=", current_dir, &(data)->exp, &(data)->garb);
+	setpath("PWD=", new_dir, &(data)->exp, &(data)->garb);
+	tmp = data->tmp_path;
+	data->tmp_path = new_dir;
+	free(new_dir);
+	return (free(tmp), exit_status);
 }
