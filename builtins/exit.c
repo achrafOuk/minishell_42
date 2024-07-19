@@ -14,10 +14,16 @@
 
 int	count_nbr(char *str, int i, int nbr_count)
 {
-	if (i && is_space(str[i - 1]) && ('0' <= str[i] && str[i] <= '9'))
-		nbr_count++;
-	else if (!('0' > str[i] && str[i] > '9') && !is_space(str[i]))
-		nbr_count++;
+	while (str[i])
+	{
+		if (ft_isdigit(str[i]))
+		{
+			nbr_count++;
+			while (ft_isdigit(str[i + 1]))
+				i++;
+		}
+		i++;
+	}
 	return (nbr_count);
 }
 
@@ -43,12 +49,12 @@ int	is_valid_string(char *str)
 	nbr_count = 0;
 	if (!str)
 		return (1);
-	if (str[0] == '0' && !str[1])
+	if (str[0] == '\0' && !str[1])
 		return (1);
 	i = skip_space(str, i);
+	nbr_count = count_nbr(str, i, nbr_count);
 	while (str[i])
 	{
-		nbr_count = count_nbr(str, i, nbr_count);
 		if (('0' > str[i] && str[i] > '9') && !is_space(str[i]))
 			return (0);
 		(1) && (len++, i++);
