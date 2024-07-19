@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/13 09:20:43 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 16:43:13 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -176,6 +176,7 @@ typedef struct s_exanding
 	int		k;
 	int		is_w;
 	int		is_quoted;
+	int		is_split;
 }	t_exanding;
 
 typedef struct s_tree_data
@@ -355,9 +356,9 @@ void			execute(t_minishell *data, int *status);
 char			*ft_itoa(int n, t_gc **gc);
 char			*get_expanding_value(char *ex, t_minishell data);
 void			lst_add_back_expr(t_expression **head, t_expression *new_node);
-t_expression	*expandit(char **exp, t_minishell *data);
+t_expression	*expandit(char **exp, t_minishell *data, int is_split);
 t_expression	*create_expr(char *str, int wild, t_gc **gc);
-int				count_expressions(char *exp, t_minishell data);
+int				count_expressions(char *exp, t_minishell data, int is_split);
 void			init_expanding_data(t_exanding *t_expand);
 int				expand_wild_cards_counter(char *wild, char *dir);
 char			**expand_wild_card(char *wild, char *dir, t_gc **gc);

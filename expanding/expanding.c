@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 14:30:42 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 08:21:12 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 16:50:50 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ char	**replace_exp(char *exp, int split, t_minishell data, int expandit)
 	return (ex.rest);
 }
 
-int	count_expressions(char *exp, t_minishell data)
+int	count_expressions(char *exp, t_minishell data, int is_split)
 {
 	int			is_quoted;
 	int			counter;
@@ -66,7 +66,8 @@ int	count_expressions(char *exp, t_minishell data)
 		ex.s = ex.i;
 		find_exp_border(&ex, exp, is_quoted);
 		ex.substr = ft_substr(exp, ex.s, ex.e - ex.s, &data.garb);
-		result = replace_exp(ex.substr, !is_quoted, data, (is_quoted != 1));
+		result = replace_exp(ex.substr,
+				(!is_quoted * !is_split), data, (is_quoted != 1));
 		if (!is_quoted && ft_2dlen(result))
 			counter += ft_2dlen(result) - (ex.i != 0);
 		else if (is_quoted && !counter)
@@ -96,7 +97,7 @@ int	wild_in_q(char *str)
 	return ((dq % 2 != 0) + (sq % 2 != 0));
 }
 
-t_expression	*expandit(char **exp, t_minishell *data)
+t_expression	*expandit(char **exp, t_minishell *data, int is_split)
 {
 	int				counter;
 	char			**expressions;
@@ -104,15 +105,15 @@ t_expression	*expandit(char **exp, t_minishell *data)
 	t_exanding		ex;
 	t_expression	*exprs;
 
-	i = -1;
-	exprs = 0;
+	(1) && (i = -1, exprs = 0);
 	if (!exp || !*exp)
 		return (NULL);
 	while (exp[++i])
 	{
 		ex.is_w = !wild_in_q(exp[i]);
 		init_expanding_data(&ex);
-		counter = count_expressions(exp[i], *data);
+		counter = count_expressions(exp[i], *data, is_split);
+		ex.is_split = is_split;
 		if (!counter)
 			expressions = ft_calloc(2, sizeof(char *), &(*data).garb);
 		else

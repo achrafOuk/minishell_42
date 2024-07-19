@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/29 16:36:24 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/01 12:36:18 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 16:48:06 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,8 @@ char	**get_exps(t_exanding ex, char *exp, int counter, t_minishell data)
 		ex.s = ex.i;
 		find_exp_border(&ex, exp, ex.is_quoted);
 		ex.res = ft_substr(exp, ex.s, ex.e - ex.s, &data.garb);
-		ex.rest = replace_exp(ex.res, !ex.is_quoted, data, ex.is_quoted != 1);
+		ex.rest = replace_exp(ex.res,
+				(!ex.is_quoted && !ex.is_split), data, ex.is_quoted != 1);
 		if (!ex.is_quoted && ft_2dlen(ex.rest))
 		{
 			ex.k = 0;

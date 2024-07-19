@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/11 11:08:35 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 16:43:31 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@ char	*detect_inavlid_red(char *file_name, t_gc **gc, t_minishell *data)
 	char		*file;
 
 	init_expanding_data(&ex);
-	if (count_expressions(file_name, *data) != 1)
+	if (count_expressions(file_name, *data, 1) != 1)
 		return (0);
 	else
 	{

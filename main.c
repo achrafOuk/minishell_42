@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/19 08:34:46 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 16:49:40 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,18 +49,12 @@ void	execute(t_minishell *data, int *status)
 		(ft_error(SYNTAX_ERR), data->status = 258);
 }
 
-void f()
-{
-	system("leaks minishell");
-}
-
 int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
 	char		*msg;
 	char		*tmp;
 
-	atexit(f);
 	data.garb = NULL;
 	if (!isatty(0))
 		return (ft_error(TTY_ERR));
@@ -81,6 +75,5 @@ int	main(int argc, char **argv, char **env)
 	tcgetattr(0, &data.term);
 	readline_and_execute(msg, &data);
 	clean_all_memory(&data.garb);
-	free(tmp);
-	return (ft_error("exit"), data.status);
+	return (free(tmp), ft_error("exit"), data.status);
 }
