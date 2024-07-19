@@ -278,7 +278,7 @@ int				export_func(t_env **env, char **args, t_gc **gc);
 // builtins
 int				echo(char **input);
 int				print_env(t_env **env);
-int				pwd(t_env **env, t_gc **gc);
+int				pwd(t_minishell *data);
 int				cd(char *path, t_minishell *data);
 void			ft_exit(char **input, int status);
 int				unset(t_env **env, char **args);

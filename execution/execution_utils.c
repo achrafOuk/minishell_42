@@ -88,7 +88,7 @@ int	execute_builin(int builtin, t_cmd *cmd, t_minishell *data)
 	if (builtin == EXIT)
 		ft_exit(cmd->str + 1, data->status);
 	if (builtin == PWD)
-		status = pwd(&(data)->exp, &(data)->garb);
+		status = pwd(data);
 	if (builtin == EXPORT)
 		status = export_func(&(data)->exp, cmd->str + 1, &(data)->garb);
 	if (builtin == UNSET)

@@ -12,14 +12,14 @@
 
 #include "../minishell.h"
 
-int	pwd(t_env **env, t_gc **gc)
+int	pwd(t_minishell *data)
 {
 	char	*current_dir;
 
 	current_dir = getcwd(NULL, 0);
 	if (current_dir == NULL)
 	{
-		current_dir = find_env_val(env, "PWD", gc);
+		current_dir = data->tmp_path;
 	}
 	printf("%s\n", current_dir);
 	return (0);

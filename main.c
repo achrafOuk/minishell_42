@@ -49,11 +49,18 @@ void	execute(t_minishell *data, int *status)
 		(ft_error(SYNTAX_ERR), data->status = 258);
 }
 
+void f()
+{
+	system("leaks minishell");
+}
+
 int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
 	char		*msg;
+	char		*tmp;
 
+	atexit(f);
 	data.garb = NULL;
 	if (!isatty(0))
 		return (ft_error(TTY_ERR));
@@ -61,8 +68,8 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	data.status = 0;
 	msg = "aoukouho@minishell$ ";
-	data.tmp_path = getcwd(NULL, 0);
-	if (!data.tmp_path)
+	tmp = getcwd(NULL, 0);
+	if (!tmp)
 		return (perror(NULL), 1);
 	data.exp = dup_env(env, &data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))
@@ -74,6 +81,6 @@ int	main(int argc, char **argv, char **env)
 	tcgetattr(0, &data.term);
 	readline_and_execute(msg, &data);
 	clean_all_memory(&data.garb);
-	free(data.tmp_path);
+	free(tmp);
 	return (ft_error("exit"), data.status);
 }

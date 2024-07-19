@@ -12,7 +12,8 @@
 
 CC = gcc
 
-CFLAGS =-fsanitize=address -g -Wall -Werror -Wextra  
+CFLAGS = #-fsanitize=address -g -Wall -Werror -Wextra  
+CFLAGS = -g -Wall -Werror -Wextra  
 
 FILES = builtins/cd.c builtins/echo.c builtins/env.c builtins/exit.c builtins/pwd.c \
 		clean_memory/gc.c env_ops/env_ops.c env_ops/export.c env_ops/nodes_manage.c \
