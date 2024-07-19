@@ -55,7 +55,7 @@ int	is_valid_string(char *str)
 	nbr_count = count_nbr(str, i, nbr_count);
 	while (str[i])
 	{
-		if (('0' > str[i] && str[i] > '9') && !is_space(str[i]))
+		if (!ft_isdigit(str[i]) && !is_space(str[i]))
 			return (0);
 		(1) && (len++, i++);
 	}
