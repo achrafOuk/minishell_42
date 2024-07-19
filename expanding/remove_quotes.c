@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/25 15:06:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/02 11:00:37 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 08:32:38 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ int	*is_inside_quote(char *input, t_gc **gc, int len)
 	int		*flags;
 	char	quote;
 
-	(i = 0, start = 0, end = 0, quote = ' ');
+	(1) && (i = 0, start = 0, end = 0, quote = ' ');
 	flags = ft_calloc(len, sizeof(int), gc);
 	while (flags && input[i])
 	{

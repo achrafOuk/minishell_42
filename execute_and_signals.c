@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/30 09:04:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/13 09:20:29 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/19 08:35:06 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ void	sig_handler(int status)
 
 void	readline_and_execute(char *msg, t_minishell *data)
 {
+	catch_signals();
 	data->input = readline(msg);
 	while (data->input)
 	{
