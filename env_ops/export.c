@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:35 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/06/19 17:30:32 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/20 14:18:24 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,7 +110,7 @@ int	env_len(t_env **exp, t_gc **gc)
 	while (env)
 	{
 		result = find_env_val(exp, env->en, gc);
-		if (ft_strcmp(result, "_") && ft_strlen(result))
+		if (ft_strcmp(env->en, "_") && ft_strlen(result))
 			i++;
 		env = env->next;
 	}
@@ -132,7 +132,7 @@ char	**env_to_arr(t_env **env, t_gc **gc)
 	while (exp)
 	{
 		result = find_env_val(env, exp->en, gc);
-		if (ft_strcmp(result, "_") && ft_strlen(result))
+		if (ft_strcmp(exp->en, "_") && ft_strlen(result))
 			res[i++] = ft_strdup(exp->en, gc);
 		exp = exp->next;
 	}
