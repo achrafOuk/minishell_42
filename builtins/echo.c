@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   echo.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:05 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/06/12 16:12:05 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/22 10:49:37 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,11 +42,9 @@ int	echo(char **input)
 	}
 	while (input && input[i])
 	{
-		printf("%s", input[i]);
+		ft_putstr(input[i]);
 		if (input [i + 1])
-		{
-			printf(" ");
-		}
+			ft_putstr(" ");
 		i++;
 	}
 	if (has_newline)
