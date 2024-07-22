@@ -99,7 +99,7 @@ void	ft_exit(char **input, int status)
 
 	if (!input[0])
 		exit(status);
-	if (input[1] != NULL)
+	if (is_valid_string(input[0]) && input[1] != NULL)
 	{
 		ft_error("exit: too many arguments");
 		return ;
@@ -108,8 +108,10 @@ void	ft_exit(char **input, int status)
 	if (!is_valid_string(*input) || result.is_flow)
 	{
 		ft_error("numeric argument required");
+		rl_clear_history();
 		exit(255);
 	}
 	exit_input = (unsigned char)result.num;
+	rl_clear_history();
 	exit(exit_input);
 }

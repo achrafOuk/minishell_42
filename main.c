@@ -75,5 +75,6 @@ int	main(int argc, char **argv, char **env)
 	tcgetattr(0, &data.term);
 	readline_and_execute(msg, &data);
 	clean_all_memory(&data.garb);
+	rl_clear_history();
 	return (free(tmp), ft_error("exit"), data.status);
 }
