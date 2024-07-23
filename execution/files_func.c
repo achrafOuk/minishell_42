@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/08 15:25:29 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/19 16:43:31 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/23 15:20:58 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 char	*detect_inavlid_red(char *file_name, t_gc **gc, t_minishell *data)
 {

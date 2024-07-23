@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/03 10:01:13 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/11 08:37:32 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/23 15:20:56 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 void	init_io_rids(t_io_fd *fd_io, t_redirection **inp, t_redirection **out)
 {

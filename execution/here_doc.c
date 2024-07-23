@@ -6,11 +6,11 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/06 15:01:17 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/11 11:43:25 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/23 15:20:51 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "minishell.h"
+#include "../minishell.h"
 
 void	open_all_here_docs(t_cmd **cmds, t_gc **gc, t_minishell *data)
 {

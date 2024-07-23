@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:05 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/22 10:49:37 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/23 14:13:01 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ int	echo(char **input)
 	}
 	if (has_newline)
 	{
-		printf("\n");
+		ft_putstr("\n");
 	}
 	return (0);
 }

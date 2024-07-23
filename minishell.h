@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/19 16:43:13 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/23 15:21:36 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -187,8 +187,8 @@ typedef struct s_tree_data
 
 typedef struct s_num
 {
-	long long	num;
-	int			is_flow;
+	unsigned long long	num;
+	int					is_flow;
 }	t_num;
 
 enum e_builtins
@@ -367,5 +367,6 @@ char			*remove_quotes(char	*str, t_gc **gc);
 int				hd_open(char *del, t_minishell *data);
 void			search_and_destroy(t_env **env, char *arg);
 char			*get_next_line(int fd, t_gc **gc);
+void			setpath(char *key, char *value, t_env **env, t_gc **gc);
 
 #endif

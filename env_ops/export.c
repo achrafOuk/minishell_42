@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/05 16:56:35 by aerrfig           #+#    #+#             */
-/*   Updated: 2024/07/20 14:18:24 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/23 13:35:37 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ int	export_func(t_env **env, char **args, t_gc **gc)
 			}
 		}
 		else
-			printf("invalid identifier '%s'\n", args[i]);
+			ft_error("not a valid identifier");
 	}
 	return (err > 0);
 }

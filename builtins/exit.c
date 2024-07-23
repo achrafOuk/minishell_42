@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   exit.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/04 10:10:50 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/04 10:55:18 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/23 15:11:05 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,7 +85,7 @@ t_num	ft_atoi(const char *str)
 	{
 		res.num *= 10;
 		res.num += str[i] - '0';
-		if (res.num > 9223372036854775807 || res.num - 2 < -9223372036854775807)
+		if (res.num > 9223372036854775807 + (sign == -1))
 			res.is_flow = 1;
 		i++;
 	}
