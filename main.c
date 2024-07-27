@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/23 15:09:51 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/27 14:03:40 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,7 @@ int	main(int argc, char **argv, char **env)
 	tmp = getcwd(NULL, 0);
 	if (!tmp)
 		return (perror(NULL), 1);
+	data.tmp_dir = tmp;
 	data.exp = dup_env(env, &data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))
 	{

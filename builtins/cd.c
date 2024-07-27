@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   cd.c                                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
+/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/19 15:57:21 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/27 14:03:21 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+
 
 void	setpath(char *key, char *value, t_env **env, t_gc **gc)
 {
@@ -76,6 +77,7 @@ int	cd(char *path, t_minishell *data)
 	setpath("PWD=", new_dir, &(data)->exp, &(data)->garb);
 	tmp = data->tmp_path;
 	data->tmp_path = new_dir;
-	free(new_dir);
-	return (free(tmp), exit_status);
+	free(tmp);
+	return (exit_status);
 }
+
