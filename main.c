@@ -6,7 +6,7 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/27 14:03:40 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/27 14:13:49 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,7 +53,6 @@ int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
 	char		*msg;
-	char		*tmp;
 
 	data.garb = NULL;
 	if (!isatty(0))
@@ -62,10 +61,9 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	data.status = 0;
 	msg = "aoukouho@minishell$ ";
-	tmp = getcwd(NULL, 0);
-	if (!tmp)
+	data.tmp_path = getcwd(NULL, 0);
+	if (!data.tmp_path)
 		return (perror(NULL), 1);
-	data.tmp_dir = tmp;
 	data.exp = dup_env(env, &data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))
 	{
@@ -74,7 +72,7 @@ int	main(int argc, char **argv, char **env)
 	}
 	search_and_destroy(&data.exp, "OLDPWD");
 	setpath("OLDPWD", "", &data.exp, &data.garb);
-	tcgetattr(0, &data.term);
-	(readline_and_execute(msg, &data), clean_all_memory(&data.garb));
-	return (rl_clear_history(), free(tmp), ft_error("exit"), data.status);
+	(tcgetattr(0, &data.term), readline_and_execute(msg, &data), clean_all_memory(&data.garb));
+	return (rl_clear_history(),free(data.tmp_path), ft_error("exit"), data.status);
 }
+

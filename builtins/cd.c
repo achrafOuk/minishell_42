@@ -6,12 +6,11 @@
 /*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/27 14:03:21 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/27 14:12:44 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
-
 
 void	setpath(char *key, char *value, t_env **env, t_gc **gc)
 {
@@ -80,4 +79,3 @@ int	cd(char *path, t_minishell *data)
 	free(tmp);
 	return (exit_status);
 }
-
