@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:28:14 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 08:31:14 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/27 11:27:38 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,5 +22,6 @@ int	pwd(t_minishell *data)
 		current_dir = data->tmp_path;
 	}
 	printf("%s\n", current_dir);
+	free(current_dir);
 	return (0);
 }
