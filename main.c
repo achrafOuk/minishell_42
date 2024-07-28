@@ -53,6 +53,7 @@ int	main(int argc, char **argv, char **env)
 {
 	t_minishell	data;
 	char		*msg;
+	char		*tmp;
 
 	data.garb = NULL;
 	if (!isatty(0))
@@ -64,14 +65,16 @@ int	main(int argc, char **argv, char **env)
 	data.tmp_path = getcwd(NULL, 0);
 	if (!data.tmp_path)
 		return (perror(NULL), 1);
+	tmp = data.tmp_path;
 	data.exp = dup_env(env, &data.garb);
+	add_to_garbage_collector(data.tmp_path,&data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))
 	{
 		if (!find_and_rep_env(&data.exp, "PATH", DEF_PATH, &data.garb))
 			lst_add_back_env(&data.exp, create_env(DEF_PATH, &data.garb));
 	}
-	search_and_destroy(&data.exp, "OLDPWD");
 	setpath("OLDPWD", "", &data.exp, &data.garb);
+	free(tmp);
 	(tcgetattr(0, &data.term), readline_and_execute(msg, &data), clean_all_memory(&data.garb));
 	return (rl_clear_history(),free(data.tmp_path), ft_error("exit"), data.status);
 }

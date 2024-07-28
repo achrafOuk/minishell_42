@@ -22,17 +22,23 @@ void	setpath(char *key, char *value, t_env **env, t_gc **gc)
 	export_func(env, result, gc);
 }
 
-char	*get_path(char *current_dir, t_minishell *data, char *path)
+char *get_path(char *current_dir, t_minishell *data, char *path)
 {
-	char		*new_dir;
+    char *new_dir;
 
-	new_dir = getcwd(NULL, 0);
-	if (!new_dir)
-	{
-		new_dir = ft_strjoin(current_dir, "/", &(data)->garb);
-		new_dir = ft_strjoin(new_dir, path, &(data)->garb);
-	}
-	return (new_dir);
+    new_dir = getcwd(NULL, 0);
+    if (!new_dir)
+    {
+        new_dir = ft_strjoin(current_dir, "/", &(data)->garb);
+        new_dir = ft_strjoin(new_dir, path, &(data)->garb);
+    }
+    else
+    {
+        char *temp = new_dir;
+        new_dir = ft_strdup(new_dir, &(data)->garb);
+        free(temp);
+    }
+    return (new_dir);
 }
 
 char	*get_current_path(t_minishell *data, int *exit_status)
