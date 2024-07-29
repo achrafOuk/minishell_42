@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/23 15:21:36 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/29 17:44:13 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -368,5 +368,4 @@ int				hd_open(char *del, t_minishell *data);
 void			search_and_destroy(t_env **env, char *arg);
 char			*get_next_line(int fd, t_gc **gc);
 void			setpath(char *key, char *value, t_env **env, t_gc **gc);
-
 #endif

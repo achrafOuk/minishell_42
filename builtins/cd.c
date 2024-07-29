@@ -12,30 +12,24 @@
 
 #include "../minishell.h"
 
-void	setpath(char *key, char *value, t_env **env, t_gc **gc)
+char	*get_home_path(char *path, t_minishell *data)
 {
-	char	*path;
-	char	**result;
-
-	path = ft_strjoin(key, value, gc);
-	result = ft_split(path, "", gc);
-	export_func(env, result, gc);
+	if (!path)
+		path = find_env_val(&(data)->exp, "HOME", &(data)->garb);
+	return (path);
 }
 
-int	cd(char *path, t_minishell *data)
+void	update_pwds(char *new_dir, char *old_dir, t_minishell *data)
 {
-	char *current_dir;
-	char *new_path;
-	int is_freed;
+	setpath("PWD=", new_dir, &(data)->exp, &(data)->garb);
+	setpath("OLDPWD=", old_dir, &(data)->exp, &(data)->garb);
+}
 
-	if (!path)
-	{
-		path = find_env_val(&(data)->exp, "HOME", &(data)->garb);
-		if (!path)
-			return (perror(NULL), 1);
-	}
-	current_dir = getcwd(NULL, 0);
-	new_path = path;
+int	change_dir( char *current_dir, char *new_path, t_minishell *data)
+{
+	int	is_freed;
+	char	*path;
+
 	is_freed = 1;
 	if (chdir(new_path) == 0)
 	{
@@ -43,27 +37,31 @@ int	cd(char *path, t_minishell *data)
 		if (!path)
 		{
 			if (!current_dir)
-			{
-				current_dir = data->tmp_path;
-				is_freed = 0;
-			}
+				(1) && (current_dir = data->tmp_path, is_freed = 0);
 			path = ft_strjoin(current_dir, "/", &(data)->garb);
 			path = ft_strjoin(path, new_path, &(data)->garb);
 			data->tmp_path = ft_strdup(path, &(data)->garb);
+			update_pwds(path, current_dir, data);
 			if (is_freed)
 				free(current_dir);
 			return (perror(NULL), 1);
 		}
-		setpath("PWD=", path, &(data)->exp, &(data)->garb);
-		setpath("OLDPWD=", current_dir, &(data)->exp, &(data)->garb);
+		update_pwds(path, current_dir, data);
 		data->tmp_path = ft_strdup(path, &(data)->garb);
-		free(path);free(current_dir);
-		return (0);
+		return (free(path), free(current_dir), 0);
 	}
-	else
-	{
-		free(current_dir);
-		return (perror(NULL), 1);
-	}
-	return (0);
+	return (free(current_dir), perror(NULL), 1);
+}
+
+int	cd(char *path, t_minishell *data)
+{
+	char	*current_dir;
+	char	*new_path;
+
+	path = get_home_path(path, data);
+	if (!path)
+		return (ft_error(HOME_ERR), 1);
+	current_dir = getcwd(NULL, 0);
+	new_path = path;
+	return (change_dir(current_dir, new_path, data));
 }
