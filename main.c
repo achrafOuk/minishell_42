@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: aoukouho <aoukouho@student.42.fr>          +#+  +:+       +#+        */
+/*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/27 14:13:49 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/07/29 13:42:40 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,20 +62,19 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	data.status = 0;
 	msg = "aoukouho@minishell$ ";
-	data.tmp_path = getcwd(NULL, 0);
-	if (!data.tmp_path)
-		return (perror(NULL), 1);
-	tmp = data.tmp_path;
+	tmp= getcwd(NULL, 0);
+	if (!tmp)
+		perror(NULL);
+	free(tmp);
+	data.tmp_path = NULL;
 	data.exp = dup_env(env, &data.garb);
-	add_to_garbage_collector(data.tmp_path,&data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))
 	{
 		if (!find_and_rep_env(&data.exp, "PATH", DEF_PATH, &data.garb))
 			lst_add_back_env(&data.exp, create_env(DEF_PATH, &data.garb));
 	}
 	setpath("OLDPWD", "", &data.exp, &data.garb);
-	free(tmp);
 	(tcgetattr(0, &data.term), readline_and_execute(msg, &data), clean_all_memory(&data.garb));
-	return (rl_clear_history(),free(data.tmp_path), ft_error("exit"), data.status);
+	return (rl_clear_history(),ft_error("exit"), data.status);
 }
 

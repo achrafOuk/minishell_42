@@ -1,0 +1,17 @@
+Makefile
+builtins
+clean_memory
+env_ops
+execution
+expanding
+gnl
+lsd
+main.c
+main.o
+minishell
+minishell.h
+parser
+syntax_error
+tokenizer
+tree
+utils
