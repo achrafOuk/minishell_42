@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/29 14:56:31 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/29 15:35:45 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,8 @@ void	setpath(char *key, char *value, t_env **env, t_gc **gc)
 int	cd(char *path, t_minishell *data)
 {
 	char *current_dir;
-	
+	char *new_path;
+	int is_freed;
 
 	if (!path)
 	{
@@ -33,15 +34,25 @@ int	cd(char *path, t_minishell *data)
 		if (!path)
 			return (perror(NULL), 1);
 	}
-	current_dir = getcwd(NULL, 0); 
-	if (chdir(path) == 0)
+	current_dir = getcwd(NULL, 0);
+	new_path = path;
+	is_freed = 1;
+	if (chdir(new_path) == 0)
 	{
-		printf ("current dir %s\n", current_dir);
 		path = getcwd(NULL, 0);
 		if (!path)
 		{
-			printf ("JS is bad\n");
-			return (1);
+			if (!current_dir)
+			{
+				current_dir = data->tmp_path;
+				is_freed = 0;
+			}
+			path = ft_strjoin(current_dir, "/", &(data)->garb);
+			path = ft_strjoin(path, new_path, &(data)->garb);
+			data->tmp_path = ft_strdup(path, &(data)->garb);
+			if (is_freed)
+				free(current_dir);
+			return (perror(NULL), 1);
 		}
 		setpath("PWD=", path, &(data)->exp, &(data)->garb);
 		setpath("OLDPWD=", current_dir, &(data)->exp, &(data)->garb);

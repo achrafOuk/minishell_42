@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/29 13:42:40 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/07/29 15:03:57 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,6 @@ int	main(int argc, char **argv, char **env)
 	if (!tmp)
 		perror(NULL);
 	free(tmp);
-	data.tmp_path = NULL;
 	data.exp = dup_env(env, &data.garb);
 	if (!find_env_val(&data.exp, "PATH", &data.garb))
 	{
