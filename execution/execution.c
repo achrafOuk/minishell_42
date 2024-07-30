@@ -16,9 +16,7 @@ int	execute_single_cmd(t_tree *tree, t_env **env, t_gc **gc, t_minishell *data)
 {
 	int	status;
 	int	builtin_num;
-	int	is_split;
 
-	is_split = !ft_strcmp(tree->token->str[0], "export");
 	tree->token->fd_io = get_io_files(&tree->token->redirections, gc, data);
 	tree->token->expressions = expandit(tree->token->str, data,
 			!ft_strcmp(tree->token->str[0], "export"));

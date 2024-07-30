@@ -20,7 +20,7 @@ OBJS = $(FILES:.c=.o)
 HEADERS = minishell.h
 NAME = minishell
 
-READLINE_PATH = $(shell brew --prefix readline)
+#READLINE_PATH = $(shell brew --prefix readline)
 
 all: $(NAME)
 

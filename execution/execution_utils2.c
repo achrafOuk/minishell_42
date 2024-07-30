@@ -46,14 +46,41 @@ void	save_heredoc_result(t_tree *tree, t_minishell *data)
 	}
 }
 
+int	is_a_file(char *file)
+{
+	struct stat	file_opt;
+
+	if (!ft_strlen(file) || access(file, F_OK))
+		return (NOT_FOUND);
+	stat(file, &file_opt);
+	if (S_ISDIR(file_opt.st_mode))
+		return (IS_DIR);
+	return (0);
+}
+
 void	run_command(t_tree *tree, t_minishell *data)
 {
 	char	*error;
+	int		last_chr;
 
 	if (execve(tree->token->str[0], tree->token->str,
 			env_to_arr(&data->exp, &data->garb)) == -1)
 	{
 		(close(tree->pipe[0]), close(tree->pipe[1]));
+		last_chr = ft_strlen(tree->token->str[0]);
+		if (tree->token->str[0][last_chr - 1] == '/')
+		{
+			if (is_a_file(tree->token->str[0]) == -1)
+			{
+				error = ft_strjoin(tree->token->str[0], ": No such file or directory", &data->garb);
+				(ft_error(error), exit(127));
+			}
+			else if (is_a_file(tree->token->str[0]) == IS_DIR)
+			{
+				error = ft_strjoin(tree->token->str[0], ": Is a directory", &data->garb);
+				(ft_error(error), exit(126));
+			}
+		}
 		error = ft_strjoin(CMD_ERROR, tree->token->str[0], &data->garb);
 		(ft_error(error), exit(127));
 	}

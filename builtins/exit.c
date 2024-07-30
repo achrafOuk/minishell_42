@@ -85,7 +85,7 @@ t_num	ft_atoi(const char *str)
 	{
 		res.num *= 10;
 		res.num += str[i] - '0';
-		if (res.num > 9223372036854775807 + (sign == -1))
+		if (res.num > (unsigned long long) 9223372036854775807 + (sign == -1))
 			res.is_flow = 1;
 		i++;
 	}

@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "../minishell.h"
-#include <errno.h>
 
 char	*get_home_path(char *path, t_minishell *data)
 {

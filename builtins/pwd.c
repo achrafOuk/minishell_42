@@ -15,13 +15,17 @@
 int	pwd(t_minishell *data)
 {
 	char	*current_dir;
+	int		is_freed;
 
 	current_dir = getcwd(NULL, 0);
+	is_freed = 1;
 	if (current_dir == NULL)
 	{
 		current_dir = data->tmp_path;
+		is_freed = 0;
 	}
 	printf("%s\n", current_dir);
-	free(current_dir);
+	if (is_freed)
+		free(current_dir);
 	return (0);
 }

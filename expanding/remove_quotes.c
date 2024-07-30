@@ -32,7 +32,7 @@ int	*is_inside_quote(char *input, t_gc **gc, int len)
 	int		*flags;
 	char	quote;
 
-	(1) && (i = 0, start = 0, end = 0, quote = ' ');
+	(i = 0, start = 0, end = 0, quote = ' ');
 	flags = ft_calloc(len, sizeof(int), gc);
 	while (flags && input[i])
 	{
