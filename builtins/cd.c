@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../minishell.h"
+#include <errno.h>
 
 char	*get_home_path(char *path, t_minishell *data)
 {
@@ -44,13 +45,13 @@ int	change_dir( char *current_dir, char *new_path, t_minishell *data)
 			update_pwds(path, current_dir, data);
 			if (is_freed)
 				free(current_dir);
-			return (perror(NULL), 1);
+			return (ft_error(CD_NO_PATH_ERR), 1);
 		}
 		update_pwds(path, current_dir, data);
 		data->tmp_path = ft_strdup(path, &(data)->garb);
 		return (free(path), free(current_dir), 0);
 	}
-	return (free(current_dir), perror(NULL), 1);
+	return (free(current_dir), ft_error(CD_NO_PATH_ERR), 1);
 }
 
 int	cd(char *path, t_minishell *data)
