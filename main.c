@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/28 19:30:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/29 15:03:57 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/08/01 13:48:03 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,10 @@ void	fill_and_run_tree(t_minishell *data, int *status)
 			}
 			data->tree = fill_tree(data->cmds, &data->garb);
 			if (!data->hd_int)
+			{
 				travel_tree(data->tree, &data->exp, &data->garb, data);
+				tcsetattr(0, TCSANOW, &data->term);
+			}
 		}
 	}
 }
@@ -56,6 +59,7 @@ int	main(int argc, char **argv, char **env)
 	char		*tmp;
 
 	data.garb = NULL;
+	rl_catch_signals = 0;
 	if (!isatty(0))
 		return (ft_error(TTY_ERR));
 	(void)argc;
