@@ -6,11 +6,12 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 14:09:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/08/01 12:18:11 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/08/01 12:56:16 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../minishell.h"
+#include <unistd.h>
 
 t_io_file	get_tmp_file(void)
 {
@@ -85,6 +86,11 @@ void	run_command(t_tree *tree, t_minishell *data)
 		{
 			get_file_type(tree->token->str[0], data);
 			return ;
+		}
+		if (access(tree->token->str[0], X_OK))
+		{
+			error = ft_strjoin(NO_PERM, tree->token->str[0], &data->garb);
+			(ft_error(error), exit(126));
 		}
 		error = ft_strjoin(CMD_ERROR, tree->token->str[0], &data->garb);
 		(ft_error(error), exit(127));

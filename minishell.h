@@ -50,6 +50,7 @@
 getcwd: cannot access parent directories: No such file or directory"
 # define NO_PATH ": No such file or directory"
 # define IS_A_DIR ": Is a directory"
+# define NO_PERM "permession denied:"
 
 # define FIND_PIPE 0
 # define FIND_LOGICAL_OP 1
