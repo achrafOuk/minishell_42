@@ -62,7 +62,7 @@ int	main(int argc, char **argv, char **env)
 	(void)argv;
 	data.status = 0;
 	msg = "aoukouho@minishell$ ";
-	tmp= getcwd(NULL, 0);
+	tmp = getcwd(NULL, 0);
 	if (!tmp)
 		perror(NULL);
 	free(tmp);
@@ -72,8 +72,7 @@ int	main(int argc, char **argv, char **env)
 		if (!find_and_rep_env(&data.exp, "PATH", DEF_PATH, &data.garb))
 			lst_add_back_env(&data.exp, create_env(DEF_PATH, &data.garb));
 	}
-	setpath("OLDPWD", "", &data.exp, &data.garb);
-	(tcgetattr(0, &data.term), readline_and_execute(msg, &data), clean_all_memory(&data.garb));
-	return (rl_clear_history(),ft_error("exit"), data.status);
+	(setpath("OLDPWD", "", &data.exp, &data.garb), tcgetattr(0, &data.term));
+	(readline_and_execute(msg, &data), clean_all_memory(&data.garb));
+	return (rl_clear_history(), ft_error("exit"), data.status);
 }
-

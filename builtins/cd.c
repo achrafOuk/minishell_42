@@ -50,7 +50,7 @@ int	change_dir( char *current_dir, char *new_path, t_minishell *data)
 		data->tmp_path = ft_strdup(path, &(data)->garb);
 		return (free(path), free(current_dir), 0);
 	}
-	return (free(current_dir), ft_error(CD_NO_PATH_ERR), 1);
+	return (free(current_dir), perror(NULL), 1);
 }
 
 int	cd(char *path, t_minishell *data)

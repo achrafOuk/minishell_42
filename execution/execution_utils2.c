@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 14:09:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/11 11:24:22 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/08/01 12:18:11 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,40 +46,45 @@ void	save_heredoc_result(t_tree *tree, t_minishell *data)
 	}
 }
 
-int	is_a_file(char *file)
+void	get_file_type(char *path, t_minishell *data)
 {
-	struct stat	file_opt;
+	char	*error;
+	int	type;
 
-	if (!ft_strlen(file) || access(file, F_OK))
-		return (NOT_FOUND);
-	stat(file, &file_opt);
-	if (S_ISDIR(file_opt.st_mode))
-		return (IS_DIR);
-	return (0);
+	type = path_type(path);
+	if (path[ft_strlen(path) - 1] != '/')
+		path = ft_strjoin(path, "/", &data->garb);
+	if (type == -1)
+	{
+		error = ft_strjoin(path, NO_PATH, &data->garb);
+		(ft_error(error), exit(127));
+	}
+	else if (type == IS_DIR)
+	{
+		error = ft_strjoin(path, IS_A_DIR, &data->garb);
+		(ft_error(error), exit(126));
+	}
+	else
+	{
+		error = ft_strjoin(path, ":is not a directory", &data->garb);
+		(ft_error(error), exit(126));
+	}
 }
 
 void	run_command(t_tree *tree, t_minishell *data)
 {
 	char	*error;
-	int		last_chr;
+	int	last_chr;
 
 	if (execve(tree->token->str[0], tree->token->str,
 			env_to_arr(&data->exp, &data->garb)) == -1)
 	{
 		(close(tree->pipe[0]), close(tree->pipe[1]));
 		last_chr = ft_strlen(tree->token->str[0]);
-		if (tree->token->str[0][last_chr - 1] == '/')
+		if (last_chr && tree->token->str[0][last_chr - 1] == '/')
 		{
-			if (is_a_file(tree->token->str[0]) == -1)
-			{
-				error = ft_strjoin(tree->token->str[0], ": No such file or directory", &data->garb);
-				(ft_error(error), exit(127));
-			}
-			else if (is_a_file(tree->token->str[0]) == IS_DIR)
-			{
-				error = ft_strjoin(tree->token->str[0], ": Is a directory", &data->garb);
-				(ft_error(error), exit(126));
-			}
+			get_file_type(tree->token->str[0], data);
+			return ;
 		}
 		error = ft_strjoin(CMD_ERROR, tree->token->str[0], &data->garb);
 		(ft_error(error), exit(127));

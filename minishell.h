@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:34:38 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/29 17:44:13 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/08/01 12:16:53 by aoukouho         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,8 @@
 # define CMD_ERROR "cannot find command:"
 # define CD_NO_PATH_ERR "error retrieving current directory: \
 getcwd: cannot access parent directories: No such file or directory"
+# define NO_PATH ": No such file or directory"
+# define IS_A_DIR ": Is a directory"
 
 # define FIND_PIPE 0
 # define FIND_LOGICAL_OP 1
@@ -368,4 +370,6 @@ int				hd_open(char *del, t_minishell *data);
 void			search_and_destroy(t_env **env, char *arg);
 char			*get_next_line(int fd, t_gc **gc);
 void			setpath(char *key, char *value, t_env **env, t_gc **gc);
+size_t			ft_strlcpy(char *dst, char *src, size_t dstsize);
+int				path_type(char *file);
 #endif

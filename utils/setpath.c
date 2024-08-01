@@ -21,4 +21,3 @@ void	setpath(char *key, char *value, t_env **env, t_gc **gc)
 	result = ft_split(path, "", gc);
 	export_func(env, result, gc);
 }
-
