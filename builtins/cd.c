@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/16 15:09:17 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/07/29 15:35:45 by aerrfig          ###   ########.fr       */
+/*   Updated: 2024/08/02 09:06:31 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ void	update_pwds(char *new_dir, char *old_dir, t_minishell *data)
 
 int	change_dir( char *current_dir, char *new_path, t_minishell *data)
 {
-	int	is_freed;
+	int		is_freed;
 	char	*path;
 
 	is_freed = 1;

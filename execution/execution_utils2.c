@@ -6,7 +6,7 @@
 /*   By: aerrfig <aerrfig@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/06/11 14:09:32 by aoukouho          #+#    #+#             */
-/*   Updated: 2024/08/01 12:56:16 by aoukouho         ###   ########.fr       */
+/*   Updated: 2024/08/02 09:07:18 by aerrfig          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	save_heredoc_result(t_tree *tree, t_minishell *data)
 void	get_file_type(char *path, t_minishell *data)
 {
 	char	*error;
-	int	type;
+	int		type;
 
 	type = path_type(path);
 	if (path[ft_strlen(path) - 1] != '/')
@@ -75,7 +75,7 @@ void	get_file_type(char *path, t_minishell *data)
 void	run_command(t_tree *tree, t_minishell *data)
 {
 	char	*error;
-	int	last_chr;
+	int		last_chr;
 
 	if (execve(tree->token->str[0], tree->token->str,
 			env_to_arr(&data->exp, &data->garb)) == -1)
